@@ -71,7 +71,7 @@ function Footer() {
           </div>
           <div><h5>Learn</h5><ul><li><Link to="/courses">All courses</Link></li><li><Link to="/courses?type=bundle">Bundles</Link></li><li><Link to="/live">Live training</Link></li><li><Link to="/podcast">The Diago Podcast</Link></li></ul></div>
           <div><h5>Academy</h5><ul><li><Link to="/about">About</Link></li><li><Link to="/contact">Contact</Link></li><li><Link to="/contact?topic=advertise">Advertise with us</Link></li><li><Link to="/dashboard">My learning</Link></li></ul></div>
-          <div><h5>Legal</h5><ul><li><Link to="/privacy">Privacy policy</Link></li><li><Link to="/terms">Terms of use</Link></li><li><Link to="/disclaimer">Risk disclaimer</Link></li></ul></div>
+          <div><h5>Legal</h5><ul><li><Link to="/privacy">Privacy policy</Link></li><li><Link to="/terms">Terms of use</Link></li><li><Link to="/disclaimer">Risk disclaimer</Link></li><li><Link to="/admin/login">Staff login</Link></li></ul></div>
         </div>
         <div className="disc">
           <p><b style={{ color: 'var(--bone)', fontWeight: 500 }}>Educational disclaimer.</b> Content on this website is for general educational purposes only. It is not investment advice, a recommendation, a solicitation or a promise of returns. Financial markets involve risk, including possible loss of capital. Course outlines, schedules and fees shown are indicative and must be confirmed by Diago Academy.</p>

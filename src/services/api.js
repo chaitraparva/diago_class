@@ -35,6 +35,13 @@ const db = {
   },
 }
 
+/* ---------- editable catalogue (seeded from /src/data, edited from /admin) ---------- */
+const SEED = { courses: coursesData, bundles: bundlesData, mentors: mentorsData, live: liveData, podcast: podcastData, ads: adsData }
+const cms = k => db.get('cms_' + k, null) || SEED[k]
+const setCms = (k, v) => db.set('cms_' + k, v)
+const coursesAll = () => cms('courses')
+const pub = list => list.filter(x => !x.hidden)
+
 async function hash(text) {
   try {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
@@ -46,37 +53,37 @@ const publicUser = u => u && ({ id: u.id, email: u.email, name: u.name, phone: u
 /* ═════════════════ CATALOGUE ═════════════════ */
 export async function getCourses({ type, level, category, q } = {}) {
   await wait()
-  return coursesData.filter(c =>
+  return pub(coursesAll()).filter(c =>
     (!type || c.type === type) && (!level || c.level === level) && (!category || c.category === category) &&
     (!q || (c.title + c.shortDescription + c.category).toLowerCase().includes(q.toLowerCase())))
 }
-export async function getCourse(id) { await wait(); return coursesData.find(c => c.id === id) || null }
-export async function getBundles() { await wait(); return bundlesData }
-export async function getBundle(id) { await wait(); return bundlesData.find(b => b.id === id) || null }
-export async function getMentors() { await wait(); return mentorsData }
-export function getMentorSync(id) { return mentorsData.find(m => m.id === id) }
-export function getCourseSync(id) { return coursesData.find(c => c.id === id) }
-export function getBundleSync(id) { return bundlesData.find(b => b.id === id) }
-export function getLiveSessionSync(id) { return liveData.find(s => s.id === id) }
-export function bundlesFor(courseId) { return bundlesData.filter(b => b.courseIds.includes(courseId)) }
-export function getCategories() { return [...new Set(coursesData.map(c => c.category))] }
+export async function getCourse(id) { await wait(); return coursesAll().find(c => c.id === id) || null }
+export async function getBundles() { await wait(); return pub(cms('bundles')) }
+export async function getBundle(id) { await wait(); return cms('bundles').find(b => b.id === id) || null }
+export async function getMentors() { await wait(); return cms('mentors') }
+export function getMentorSync(id) { return cms('mentors').find(m => m.id === id) }
+export function getCourseSync(id) { return coursesAll().find(c => c.id === id) }
+export function getBundleSync(id) { return cms('bundles').find(b => b.id === id) }
+export function getLiveSessionSync(id) { return cms('live').find(s => s.id === id) }
+export function bundlesFor(courseId) { return pub(cms('bundles')).filter(b => b.courseIds.includes(courseId)) }
+export function getCategories() { return [...new Set(pub(coursesAll()).map(c => c.category))] }
 
 /* ═════════════════ LIVE SESSIONS ═════════════════ */
-export async function getLiveSessions() { await wait(); return [...liveData].sort((a, b) => a.date.localeCompare(b.date)) }
-export async function getLiveSession(id) { await wait(); return liveData.find(s => s.id === id) || null }
+export async function getLiveSessions() { await wait(); return pub(cms('live')).sort((a, b) => a.date.localeCompare(b.date)) }
+export async function getLiveSession(id) { await wait(); return cms('live').find(s => s.id === id) || null }
 
 /* ═════════════════ PODCAST ═════════════════ */
-export async function getSeasons() { await wait(); return podcastData }
+export async function getSeasons() { await wait(); return cms('podcast').map(s => ({ ...s, episodes: pub(s.episodes) })) }
 export async function getEpisode(id) {
   await wait()
-  for (const s of podcastData) { const e = s.episodes.find(x => x.id === id); if (e) return { ...e, seasonTitle: s.title } }
+  for (const s of cms('podcast')) { const e = s.episodes.find(x => x.id === id); if (e) return { ...e, seasonTitle: s.title } }
   return null
 }
-export function allEpisodesSync() { return podcastData.flatMap(s => s.episodes.map(e => ({ ...e, seasonTitle: s.title }))) }
+export function allEpisodesSync() { return cms('podcast').flatMap(s => pub(s.episodes).map(e => ({ ...e, seasonTitle: s.title }))) }
 
 /* ═════════════════ SITE CONTENT & ADS ═════════════════ */
 export function getSiteContent() { return siteData }
-export function getAds() { return adsData }
+export function getAds() { return cms('ads') }
 
 /* ═════════════════ AUTH (email → OTP → password) ═════════════════
  * PRODUCTION: move OTP generation + verification to your backend.
@@ -152,7 +159,7 @@ export function getEnrolments() { return mine('enrolments') } // [{productId, ty
 export function ownedCourseIds() {
   const ids = new Set()
   for (const e of getEnrolments()) {
-    if (e.type === 'bundle') bundlesData.find(b => b.id === e.productId)?.courseIds.forEach(i => ids.add(i))
+    if (e.type === 'bundle') cms('bundles').find(b => b.id === e.productId)?.courseIds.forEach(i => ids.add(i))
     else ids.add(e.productId)
   }
   return [...ids]
@@ -200,3 +207,85 @@ export async function submitEnquiry(data) {
   db.set('enquiries', [...db.get('enquiries', []), { ...data, createdAt: new Date().toISOString() }])
   return { ok: true }
 }
+
+/* ═════════════════ ADMIN ═════════════════
+ * DEMO ONLY. This admin runs entirely in the browser, so anyone who
+ * reads the JS bundle can see the default credentials, and edits are
+ * saved only in THIS browser's localStorage (visitors won't see them).
+ * PRODUCTION: check the admin login on your backend (role = 'admin' in
+ * the users table), and make every admin* function below call your API.
+ */
+const ADMIN_EMAIL = (import.meta.env.VITE_ADMIN_EMAIL || 'admin@diagoacademy.com').toLowerCase()
+const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || 'Diago@Admin2026'
+const ADMIN_HOURS = 8
+
+export async function adminLogin(email, password) {
+  await wait(400)
+  email = email.trim().toLowerCase()
+  const custom = db.get('admin_pw', null) // set from Admin → Settings
+  const ok = email === ADMIN_EMAIL && (custom ? custom === await hash(email + password) : password === ADMIN_PASSWORD)
+  if (!ok) throw new Error('Incorrect admin email or password.')
+  const s = { email, expires: Date.now() + ADMIN_HOURS * 3600e3 }
+  db.set('admin_session', s); return s
+}
+export function currentAdmin() { const s = db.get('admin_session', null); return s && s.expires > Date.now() ? s : null }
+export function adminLogout() { db.set('admin_session', null) }
+export async function adminChangePassword(current, next) {
+  const s = currentAdmin(); if (!s) throw new Error('Session expired.')
+  await adminLogin(s.email, current).catch(() => { throw new Error('Current password is wrong.') })
+  db.set('admin_pw', await hash(s.email + next)); return true
+}
+
+/* Catalogue CRUD. kind = courses | bundles | live | mentors */
+export function adminList(kind) { return cms(kind) }
+export function adminSave(kind, item) {
+  const list = [...cms(kind)], i = list.findIndex(x => x.id === item.id)
+  if (i >= 0) list[i] = item; else list.unshift(item)
+  if (kind === 'courses') item.lessonCount = item.modules.reduce((n, m) => n + m.lessons.length, 0)
+  setCms(kind, list); return item
+}
+export function adminDelete(kind, id) { setCms(kind, cms(kind).filter(x => x.id !== id)) }
+
+/* Podcast: seasons hold episodes */
+export function adminSeasons() { return cms('podcast') }
+export function adminSaveEpisode(ep) {
+  const seasons = structuredClone(cms('podcast'))
+  seasons.forEach(s => { s.episodes = s.episodes.filter(e => e.id !== ep.id) })
+  let s = seasons.find(x => x.number === Number(ep.season))
+  if (!s) { s = { id: 'season-' + ep.season, number: Number(ep.season), title: 'Season ' + ep.season, description: '', episodes: [] }; seasons.push(s); seasons.sort((a, b) => a.number - b.number) }
+  s.episodes.push({ ...ep, season: Number(ep.season), episode: Number(ep.episode) }); s.episodes.sort((a, b) => a.episode - b.episode)
+  setCms('podcast', seasons)
+}
+export function adminDeleteEpisode(id) { setCms('podcast', cms('podcast').map(s => ({ ...s, episodes: s.episodes.filter(e => e.id !== id) }))) }
+export function adminSaveSeason(season) { setCms('podcast', cms('podcast').map(s => s.id === season.id ? { ...s, ...season } : s)) }
+
+export function adminSaveAds(ads) { setCms('ads', ads) }
+
+/* People & money (read from this browser's demo data) */
+export function adminUsers() {
+  const users = Object.values(db.get('users', {})), enr = table('enrolments'), ord = table('orders')
+  return users.map(u => ({ ...publicUser(u), enrolments: (enr[u.email] || []).length, spent: (ord[u.email] || []).reduce((n, o) => n + o.amount, 0) }))
+}
+export function adminOrders() {
+  const ord = table('orders')
+  return Object.entries(ord).flatMap(([email, list]) => list.map(o => ({ ...o, email })))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}
+export function adminEnquiries() { return [...db.get('enquiries', [])].reverse() }
+export function adminDeleteUser(email) {
+  const users = db.get('users', {}); delete users[email]; db.set('users', users)
+  for (const t of ['enrolments', 'orders', 'progress', 'live_registrations', 'saved_episodes']) { const x = table(t); delete x[email]; db.set(t, x) }
+}
+export function adminStats() {
+  const orders = adminOrders()
+  return {
+    users: adminUsers().length, orders: orders.length, revenue: orders.reduce((n, o) => n + o.amount, 0),
+    courses: cms('courses').length, bundles: cms('bundles').length, live: cms('live').length,
+    episodes: cms('podcast').reduce((n, s) => n + s.episodes.length, 0), enquiries: db.get('enquiries', []).length,
+    seatsBooked: Object.values(table('live_registrations')).reduce((n, l) => n + l.length, 0),
+  }
+}
+export function adminExport() {
+  return { exportedAt: new Date().toISOString(), courses: cms('courses'), bundles: cms('bundles'), mentors: cms('mentors'), live: cms('live'), podcast: cms('podcast'), ads: cms('ads'), users: adminUsers(), orders: adminOrders(), enquiries: adminEnquiries() }
+}
+export function adminResetCatalogue() { for (const k of Object.keys(SEED)) db.set('cms_' + k, null) }

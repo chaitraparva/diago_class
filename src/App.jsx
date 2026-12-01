@@ -11,6 +11,7 @@ import { Login, Signup, ForgotPassword } from './pages/Auth'
 import Dashboard from './pages/Dashboard'
 import { About, Contact, Legal } from './pages/Static'
 import NotFound from './pages/NotFound'
+import { AdminLogin, AdminApp } from './pages/Admin'
 
 export default function App() {
   return (
@@ -19,6 +20,10 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
+
+      {/* Admin console (own layout) */}
+      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="/admin/:section?" element={<AdminApp />} />
 
       <Route element={<Layout />}>
         <Route index element={<Home />} />

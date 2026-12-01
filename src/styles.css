@@ -517,3 +517,125 @@ table.orders { width: 100%; border-collapse: collapse; font-size: 14.5px }
 .buybox .player { border-radius: 0 }
 .hero h1 .ln { padding-bottom: .14em; margin-bottom: -.14em }
 .brand .mark { flex: none }
+
+/* ═════════════ ADMIN ═════════════ */
+.adm-login { min-height: 100vh; display: grid; place-items: center; background: radial-gradient(ellipse at 30% 0%, #1d2119 0%, var(--noir) 60%); color: var(--bone); padding: 32px }
+.adm-login-card { width: 100%; max-width: 440px }
+.adm-login h1 { font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1; margin: 10px 0 36px }
+.adm-login h1 em { color: var(--gold) }
+.adm-login .field label { color: var(--mute-d) }
+.adm-login .field input { border-bottom-color: var(--noir-line); color: var(--bone) }
+.adm-login .field input:focus { outline: 0; border-bottom-color: var(--gold) }
+.adm-login .demo { color: var(--bone-2); background: rgba(200,169,106,.08); line-height: 1.7 }
+.adm-login .demo b { display: inline; font-size: 13.5px; letter-spacing: 0; color: var(--gold) }
+.pw-row { display: flex; gap: 12px; align-items: center }
+.pw-row input { flex: 1 }
+.pw-row .link { font-size: 12px; color: var(--mute-d) }
+
+.adm { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; background: var(--paper) }
+.adm-side { position: sticky; top: 0; height: 100vh; background: var(--noir); color: var(--bone); padding: 28px 18px; display: flex; flex-direction: column; gap: 28px; z-index: 60 }
+.adm-side .brand { padding: 0 10px; font-size: 18px }
+.adm-side nav { display: flex; flex-direction: column; gap: 2px; flex: 1; overflow: auto }
+.adm-side nav a { padding: 10px 12px; border-radius: var(--r); font-size: 14.5px; color: var(--mute-d); transition: .25s; border-left: 2px solid transparent }
+.adm-side nav a:hover { color: var(--bone); background: rgba(243,238,228,.04) }
+.adm-side nav a.active { color: var(--bone); background: rgba(200,169,106,.1); border-left-color: var(--gold) }
+.adm-who { display: flex; flex-direction: column; gap: 10px; padding: 16px 10px 0; border-top: 1px solid var(--noir-line) }
+.adm-who .mono { font-size: 11.5px; color: var(--mute-d); overflow: hidden; text-overflow: ellipsis }
+.adm-main { padding: 32px 44px 80px; min-width: 0 }
+.adm-top { display: flex; align-items: center; gap: 16px; margin-bottom: 14px }
+.adm-top h1 { font-family: var(--serif); font-weight: 400; font-size: 46px; line-height: 1.05; flex: 1 }
+.adm-burger { display: none; font-size: 22px; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: var(--r) }
+.adm-note { font-size: 12.5px; color: #6b5528; background: var(--gold-soft); border-radius: var(--r); padding: 9px 14px; margin-bottom: 28px }
+.adm-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px }
+.adm-stat { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px 22px; transition: .3s var(--ease) }
+.adm-stat:hover { border-color: var(--gold); transform: translateY(-2px) }
+.adm-stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.1; margin-top: 6px }
+.adm-two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start }
+.adm-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px 24px }
+.adm-card h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin-bottom: 14px }
+.adm-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; flex-wrap: wrap }
+.adm-bar .btn { margin-left: auto }
+.adm-bar .btn + .btn { margin-left: 0 }
+.adm-search { height: 40px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 0 18px; min-width: 260px; font-size: 14px }
+.adm-search:focus { outline: 0; border-color: var(--gold) }
+.adm-table-wrap { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow-x: auto }
+.adm-card .adm-table-wrap { border: 0 }
+.adm-table { width: 100%; border-collapse: collapse; font-size: 14px }
+.adm-table th { text-align: left; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); font-weight: 500; padding: 13px 16px; border-bottom: 1px solid var(--line); white-space: nowrap }
+.adm-table td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: middle }
+.adm-table tr:last-child td { border-bottom: 0 }
+.adm-table tbody tr:hover { background: #FCFAF6 }
+.adm-table.compact td { padding: 10px 4px }
+.small { font-size: 12.5px }
+.adm-acts { white-space: nowrap; text-align: right }
+.adm-act { font-size: 12.5px; padding: 5px 10px; border-radius: var(--r); color: var(--mute); transition: .2s }
+.adm-act:hover:not([disabled]) { color: var(--ink); background: var(--bone) }
+.adm-act[disabled] { opacity: .3; cursor: default }
+.adm-act.danger, .danger-btn { background: var(--ox); color: #fff }
+.adm-act.danger:hover { background: #7d3a31; color: #fff }
+.adm-pill { display: inline-block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-left: 6px }
+td > .adm-pill:first-child { margin-left: 0 }
+.adm-pill.on { background: rgba(62,124,90,.12); color: var(--sage) }
+.adm-pill.off { background: rgba(154,74,63,.1); color: var(--ox) }
+.adm-pill.gold { background: var(--gold-soft); color: #8a6d33 }
+.adm-empty { border: 1px dashed var(--line); border-radius: var(--r-lg); padding: 36px; text-align: center; color: var(--mute); font-size: 14px }
+.adm-editor { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px 32px }
+.adm-editor-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line) }
+.adm-editor-head h2 { font-family: var(--serif); font-weight: 400; font-size: 32px }
+.adm-editor-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px }
+.row-btns { display: flex; gap: 10px }
+.adm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px }
+.adm-grid .field.wide { grid-column: 1 / -1 }
+.adm .field input, .adm .field select, .adm .field textarea { font-size: 15px; padding: 9px 0 }
+.adm .field input:focus, .adm .field select:focus, .adm .field textarea:focus { outline: 0; border-bottom-color: var(--gold) }
+.adm .field input[type=color] { height: 40px; padding: 2px; border: 1px solid var(--line); width: 70px }
+.adm .field textarea { min-height: 84px }
+.adm-check { display: inline-flex !important; align-items: center; gap: 8px; text-transform: none !important; letter-spacing: 0 !important; font-family: var(--sans) !important; font-size: 14px !important; color: var(--ink) !important; cursor: pointer; margin: 0 !important }
+.adm-check input { width: auto !important; accent-color: var(--ink) }
+.adm-multi { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px 20px; padding-top: 6px }
+.adm-curr { margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--line) }
+.adm-curr-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px }
+.adm-curr-head h3 { font-family: var(--serif); font-weight: 400; font-size: 26px }
+.adm-mod { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; margin-bottom: 14px; background: var(--paper) }
+.adm-mod-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px }
+.adm-mod-head .mono { color: var(--gold-d); font-size: 12px }
+.adm-mod-head input { flex: 1; font-family: var(--serif); font-size: 21px; border: 0; background: transparent; border-bottom: 1px dashed transparent }
+.adm-mod-head input:focus { outline: 0; border-bottom-color: var(--gold) }
+.adm-lesson { display: grid; grid-template-columns: 2fr 80px 2fr auto auto; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line) }
+.adm-lesson input:not([type=checkbox]) { border: 0; background: transparent; padding: 6px 0; font-size: 14px; min-width: 0; border-bottom: 1px solid transparent }
+.adm-lesson input:focus { outline: 0; border-bottom-color: var(--gold) }
+.adm-add { font-size: 13px; color: var(--gold-d); padding: 8px 0 2px; font-weight: 500 }
+.adm-season { display: flex; gap: 10px; align-items: center; margin-bottom: 12px }
+.adm-season input { flex: 1; font-family: var(--serif); font-size: 26px; border: 0; border-bottom: 1px dashed transparent; background: transparent }
+.adm-season input:hover { border-bottom-color: var(--line) }
+.adm-season input:focus { outline: 0; border-bottom-color: var(--gold) }
+.adm-mentor { display: inline-flex; align-items: center; gap: 10px }
+.adm-mentor i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-style: normal; font-family: var(--serif); font-size: 16px }
+.adm-native { padding: 16px 0; border-bottom: 1px solid var(--line); margin-bottom: 14px }
+.adm-enqs { display: grid; gap: 14px }
+.adm-enq-head { display: flex; align-items: center; gap: 10px }
+.adm-enq-head .muted { margin-left: auto }
+.adm-enq-mini { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px }
+.adm-enq-mini:last-child { border-bottom: 0 }
+.adm-enq-mini p { color: var(--mute); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+@media (max-width: 1100px) {
+  .adm-stats { grid-template-columns: repeat(2, 1fr) }
+  .adm-two { grid-template-columns: 1fr }
+  .adm-grid { grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 760px) {
+  .adm { grid-template-columns: 1fr }
+  .adm-side { position: fixed; inset: 0 auto 0 0; width: 260px; transform: translateX(-100%); transition: transform .4s var(--ease) }
+  .adm-side.open { transform: none; box-shadow: 20px 0 60px rgba(0,0,0,.3) }
+  .adm-burger { display: grid; place-items: center }
+  .adm-main { padding: 20px 18px 60px }
+  .adm-top h1 { font-size: 34px }
+  .adm-top .btn { display: none }
+  .adm-grid { grid-template-columns: 1fr }
+  .adm-search { min-width: 0; flex: 1 }
+  .adm-lesson { grid-template-columns: 1fr 70px; }
+  .adm-lesson input:nth-child(3) { grid-column: 1 / -1 }
+  .adm-editor { padding: 20px 18px }
+  .adm-editor-head { flex-direction: column; align-items: flex-start }
+  .adm-login h1 { font-size: 48px }
+}

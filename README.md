@@ -109,3 +109,27 @@ To sell ad space directly, put the sponsor's creative in `src/data/ads.json`: th
 ---
 
 *Educational disclaimer: content is for education only and is not investment advice. Prices, dates, mentors, testimonials and episodes are placeholders until they're confirmed.*
+
+
+## Admin console
+
+Open **/admin/login** (also linked as "Staff login" in the footer).
+
+Demo login: `admin@diagoacademy.com` / `Diago@Admin2026`. Change it by setting `VITE_ADMIN_EMAIL` and `VITE_ADMIN_PASSWORD` in Vercel → Settings → Environment Variables, then redeploy.
+
+| Section | What you can do |
+|---|---|
+| Overview | Revenue, orders, learners, seats booked, latest orders and enquiries |
+| Courses | Add / edit / hide / delete courses, edit modules and lessons, mark free previews |
+| Bundles | Pick courses for a bundle (MRP is calculated), set price, mark featured |
+| Live sessions | Schedule sessions, seats, meeting link, recording link, restrict to a course |
+| Podcast | Add / edit episodes, rename seasons |
+| Mentors | Add / edit mentors |
+| Learners / Orders | View, search, export CSV, remove a learner |
+| Enquiries | Contact-form messages, reply by email |
+| Ads | Shows if AdSense / Ad Manager are connected; edit the sponsor pre-roll and sponsored cards |
+| Settings | Change admin password, export all data as JSON, reset catalogue |
+
+**Important — demo only.** Because the site has no backend yet, the admin login is checked in the browser and edits are saved in that browser's localStorage. Visitors will not see your edits, and the password ships inside the JS bundle. When the database is connected:
+1. Add a `role` column to `users` (`'learner' | 'admin'`) and check admin login on the server.
+2. Make the `admin*` functions in `src/services/api.js` call your API, and protect those API routes so only admins can use them.
