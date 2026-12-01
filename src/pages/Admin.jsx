@@ -55,7 +55,7 @@ export function AdminLogin() {
 /* ═════════════ SHELL ═════════════ */
 const SECTIONS = [
   ['', 'Overview'], ['courses', 'Courses'], ['bundles', 'Bundles'], ['live', 'Live sessions'], ['podcast', 'Podcast'],
-  ['mentors', 'Mentors'], ['learners', 'Learners'], ['orders', 'Orders'], ['enquiries', 'Enquiries'], ['ads', 'Ads'], ['settings', 'Settings'],
+  ['mentors', 'Mentors'], ['blogs', 'Blogs'], ['careers', 'Careers'], ['learners', 'Learners'], ['orders', 'Orders'], ['enquiries', 'Enquiries'], ['ads', 'Ads'], ['settings', 'Settings'],
 ]
 
 export function AdminApp() {
@@ -71,7 +71,7 @@ export function AdminApp() {
   if (!admin) return <Navigate to="/admin/login" replace />
   const done = text => { setV(x => x + 1); setMsg(text) }
   const props = { v, done }
-  const View = { '': Overview, courses: CoursesAdmin, bundles: BundlesAdmin, live: LiveAdmin, podcast: PodcastAdmin, mentors: MentorsAdmin,
+  const View = { '': Overview, courses: CoursesAdmin, bundles: BundlesAdmin, live: LiveAdmin, podcast: PodcastAdmin, mentors: MentorsAdmin, blogs: BlogsAdmin, careers: CareersAdmin,
     learners: Learners, orders: Orders, enquiries: Enquiries, ads: AdsAdmin, settings: Settings }[section]
   if (!View) return <Navigate to="/admin" replace />
   return (
@@ -155,7 +155,7 @@ function CrudPage({ kind, v, done, columns, fields, blank, titleOf, prepare = x 
   const list = useMemo(() => api.adminList(kind), [kind, v])
   const shown = list.filter(x => JSON.stringify(x).toLowerCase().includes(q.toLowerCase()))
   if (edit) return (
-    <Editor title={edit._new ? 'New ' + ({ courses: 'course', bundles: 'bundle', live: 'live session', mentors: 'mentor' }[kind]) : 'Edit · ' + titleOf(edit)} onCancel={() => setEdit(null)}
+    <Editor title={edit._new ? 'New ' + ({ courses: 'course', bundles: 'bundle', live: 'live session', mentors: 'mentor', blogs: 'article', careers: 'job opening' }[kind]) : 'Edit · ' + titleOf(edit)} onCancel={() => setEdit(null)}
       onSave={() => { const { _new, ...item } = edit; if (_new && !item.id) item.id = slug(titleOf(item)); api.adminSave(kind, prepare(item)); setEdit(null); done('Saved') }}>
       <Fields fields={fields} value={edit} set={setEdit} />
       {extraEditor && extraEditor(edit, setEdit)}
@@ -311,6 +311,32 @@ function MentorsAdmin(p) {
     columns={[['Mentor', m => <span className="adm-mentor"><i style={{ background: m.color }}>{(m.name || '?')[0]}</i><b>{m.name}</b></span>], ['Role', m => m.role]]}
     fields={[{ k: 'name', label: 'Name', required: true }, { k: 'role', label: 'Speciality' }, { k: 'color', label: 'Avatar colour', type: 'color' }, { k: 'bio', label: 'Bio', type: 'textarea' }]}
     blank={{ name: '', role: '', color: '#1F8A5B', bio: '' }} />
+}
+
+/* ═════════════ BLOGS & CAREERS ═════════════ */
+function BlogsAdmin(p) {
+  return <CrudPage {...p} kind="blogs" titleOf={b => b.title || 'article'}
+    columns={[['Article', b => <><b>{b.title}</b><div className="muted small">{b.excerpt}</div></>], ['Category', b => b.category], ['Date', b => fd(b.date)]]}
+    fields={[
+      { k: 'title', label: 'Title', required: true, wide: true },
+      { k: 'category', label: 'Category' }, { k: 'date', label: 'Publish date', type: 'date' }, { k: 'readTime', label: 'Read time' },
+      { k: 'author', label: 'Author' },
+      { k: 'excerpt', label: 'Excerpt (shown on cards)', type: 'textarea' },
+      { k: 'body', label: 'Article text (one paragraph per line)', type: 'lines' },
+      { k: 'hidden', label: 'Visibility', type: 'checkbox', hint: 'Hide from the website' }]}
+    blank={{ title: '', category: 'Risk', date: new Date().toISOString().slice(0, 10), readTime: '5 min read', author: 'Diago Academy', excerpt: '', body: [], cover: null }} />
+}
+function CareersAdmin(p) {
+  return <CrudPage {...p} kind="careers" titleOf={j => j.title || 'job'}
+    columns={[['Role', j => <><b>{j.title}</b><div className="muted small">{j.team}</div></>], ['Location', j => j.location], ['Type', j => j.type]]}
+    fields={[
+      { k: 'title', label: 'Job title', required: true, wide: true },
+      { k: 'team', label: 'Team' }, { k: 'location', label: 'Location' },
+      { k: 'type', label: 'Type', type: 'select', options: ['Full-time', 'Part-time', 'Internship', 'Contract'] },
+      { k: 'summary', label: 'Summary', type: 'textarea' },
+      { k: 'points', label: 'Responsibilities (one per line)', type: 'lines' },
+      { k: 'hidden', label: 'Visibility', type: 'checkbox', hint: 'Hide from the website' }]}
+    blank={{ title: '', team: '', location: 'Bengaluru', type: 'Full-time', summary: '', points: [] }} />
 }
 
 /* ═════════════ PODCAST ═════════════ */

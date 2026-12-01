@@ -9,18 +9,24 @@ export default function Checkout() {
   const { kind, id } = useParams(), nav = useNavigate(), { user, toast, refresh } = useApp()
   const [item, setItem] = useState(undefined), [method, setMethod] = useState('upi'), [busy, setBusy] = useState(false), [order, setOrder] = useState(null), [coupon, setCoupon] = useState(''), [off, setOff] = useState(0)
   useTitle('Checkout')
-  useEffect(() => { (kind === 'bundle' ? api.getBundle(id) : api.getCourse(id)).then(setItem) }, [kind, id])
+  useEffect(() => {
+    if (kind === 'cart') {
+      const items = api.cartItems()
+      setItem(items.length ? { title: items.length === 1 ? items[0].item.title : `${items.length} items`, price: items.reduce((n, i) => n + i.item.price, 0), mrp: items.reduce((n, i) => n + (i.item.mrp || i.item.price), 0), items } : null)
+    } else (kind === 'bundle' ? api.getBundle(id) : api.getCourse(id)).then(setItem)
+  }, [kind, id])
   useEffect(() => { if (!user) nav('/login?next=' + encodeURIComponent(`/checkout/${kind}/${id}`), { replace: true }) }, [user])
   if (!user || item === undefined) return <Loader />
   if (!item) return <NotFound />
 
   const gst = Math.round((item.price - off) * 0.18), total = item.price - off + gst
-  const already = kind === 'course' ? api.isEnrolled(id) : api.getEnrolments().some(e => e.productId === id)
-  const first = kind === 'course' ? item : api.getCourseSync(item.courseIds[0])
+  const already = kind === 'cart' ? false : kind === 'course' ? api.isEnrolled(id) : api.getEnrolments().some(e => e.productId === id)
+  const firstOf = (k, it) => k === 'course' ? it : api.getCourseSync(it.courseIds[0])
+  const first = kind === 'cart' ? firstOf(item.items[0].type, item.items[0].item) : firstOf(kind, item)
 
   const pay = async () => {
     setBusy(true)
-    const o = await api.checkout({ productId: id, type: kind, amount: total, method })
+    const o = kind === 'cart' ? (await api.checkoutCart({ method, discount: off }))[0] : await api.checkout({ productId: id, type: kind, amount: total, method })
     setBusy(false); setOrder(o); refresh(); toast('Payment successful. You are enrolled.')
   }
 
@@ -40,7 +46,7 @@ export default function Checkout() {
     <div className="wrap co">
       <div>
         <span className="kicker"><b>Checkout</b> · secure payment</span>
-        <h1>Complete your <em>enrolment.</em></h1>
+        <h1>Complete Your <em>Enrolment.</em></h1>
         {already && <div className="demo" style={{ marginBottom: 28 }}>You already own this. <Link to="/dashboard" className="link">Go to my learning →</Link></div>}
         <div className="demo">Demo mode: no real payment is taken. Connect Razorpay or Stripe in <span className="mono">services/api.js → checkout()</span>.</div>
         <span className="kicker">Payment method</span>
@@ -54,7 +60,7 @@ export default function Checkout() {
       <aside className="summary">
         <span className="kicker">Order summary</span>
         <h3 style={{ fontSize: 32, margin: '12px 0 4px' }}>{item.title}</h3>
-        <p className="muted" style={{ fontSize: 14, marginBottom: 20 }}>{kind === 'bundle' ? `${item.courseIds.length} courses` : `${item.type === 'live' ? 'Live cohort' : 'Recorded course'} · ${item.lessonCount} lessons`}</p>
+        <p className="muted" style={{ fontSize: 14, marginBottom: 20 }}>{kind === 'cart' ? item.items.map(i => i.item.title).join(' · ') : kind === 'bundle' ? `${item.courseIds.length} courses` : `${item.type === 'live' ? 'Live cohort' : 'Recorded course'} · ${item.lessonCount} lessons`}</p>
         <div className="row2"><span>Price</span><span><s className="muted" style={{ marginRight: 8 }}>{inr(item.mrp)}</s>{inr(item.price)}</span></div>
         {off > 0 && <div className="row2"><span>Coupon</span><span style={{ color: 'var(--sage)' }}>−{inr(off)}</span></div>}
         <div className="row2"><span>GST (18%)</span><span>{inr(gst)}</span></div>

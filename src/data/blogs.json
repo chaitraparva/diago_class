@@ -1,0 +1,98 @@
+[
+ {
+  "id": "what-is-a-candlestick",
+  "title": "How to read a candlestick, in five minutes",
+  "category": "Candlesticks",
+  "excerpt": "The open, high, low and close explained with simple examples, and why the body and wicks matter.",
+  "author": "Diago Academy",
+  "date": "2026-11-28",
+  "readTime": "4 min read",
+  "cover": null,
+  "body": [
+   "A candlestick shows four prices for one period: where the price opened, the highest and lowest points it reached, and where it closed.",
+   "The thick part is the body. If the close is above the open the body is usually drawn green; if below, red. The thin lines above and below are the wicks, showing how far price travelled before being pushed back.",
+   "One candle on its own says little. What matters is where it appears, for example at the end of a long move or near a level the market has respected before.",
+   "Start by marking the last few days of a stock you follow and describing each candle in a sentence. It is the fastest way to build the habit."
+  ]
+ },
+ {
+  "id": "position-sizing-basics",
+  "title": "Position sizing: the one skill beginners skip",
+  "category": "Risk",
+  "excerpt": "Why how much you trade matters more than what you trade, and a simple way to work it out.",
+  "author": "Diago Academy",
+  "date": "2026-11-24",
+  "readTime": "5 min read",
+  "cover": null,
+  "body": [
+   "Most beginners spend their time choosing what to buy. Experienced traders spend just as much time deciding how much.",
+   "A common starting rule is to risk only a small, fixed share of your capital on any single trade, so that a run of losses does not end your account.",
+   "To size a position, decide where your idea is proven wrong (your stop), measure the distance from your entry, and divide the amount you are willing to lose by that distance.",
+   "Write the numbers down before every trade. If you cannot say where you are wrong, you are not ready to place it."
+  ]
+ },
+ {
+  "id": "nse-vs-bse",
+  "title": "NSE and BSE: what's the difference?",
+  "category": "Indian Markets",
+  "excerpt": "India's two main stock exchanges, how they differ, and what it means for you as a learner.",
+  "author": "Diago Academy",
+  "date": "2026-11-20",
+  "readTime": "6 min read",
+  "cover": null,
+  "body": [
+   "India has two major stock exchanges: the National Stock Exchange (NSE) and the Bombay Stock Exchange (BSE). Many large companies are listed on both.",
+   "The NIFTY 50 is the NSE's headline index; the SENSEX is the BSE's. Both track a basket of large companies and are used as a quick read on the market.",
+   "For most learners the choice of exchange makes little practical difference. Your broker routes the order and prices on both are usually very close.",
+   "What matters more is understanding order types, market hours and how settlement works, which our foundations course covers step by step."
+  ]
+ },
+ {
+  "id": "trading-journal",
+  "title": "Why every trader should keep a journal",
+  "category": "Psychology",
+  "excerpt": "A simple journal format that helps you see your own patterns and learn faster.",
+  "author": "Diago Academy",
+  "date": "2026-11-16",
+  "readTime": "4 min read",
+  "cover": null,
+  "body": [
+   "Memory is a poor record keeper. After a few weeks most people remember their wins clearly and their mistakes vaguely.",
+   "A journal fixes that. For each trade, note the setup, your reason, entry, stop, target, result and how you felt.",
+   "Once a month, read it back. Look for the mistakes that repeat. They are usually behavioural rather than technical.",
+   "The goal is not a perfect record. It is a habit of honest review."
+  ]
+ },
+ {
+  "id": "forex-sessions",
+  "title": "The three forex sessions, explained",
+  "category": "Forex",
+  "excerpt": "Why currency markets move differently through the day, and what that means in Indian time.",
+  "author": "Diago Academy",
+  "date": "2026-11-12",
+  "readTime": "5 min read",
+  "cover": null,
+  "body": [
+   "The currency market trades around the clock on weekdays, but activity moves between regional sessions as the world wakes up.",
+   "The Asian, European and American sessions each have their own character. Overlaps between sessions often bring more activity.",
+   "Converting session times into IST helps you plan when to study charts and when to step away.",
+   "Our Forex & Currency Markets course walks through each session with examples."
+  ]
+ },
+ {
+  "id": "first-python-backtest",
+  "title": "Your first backtest in Python",
+  "category": "Algo Trading",
+  "excerpt": "A gentle introduction to testing a simple idea on historical data before risking money.",
+  "author": "Diago Academy",
+  "date": "2026-11-08",
+  "readTime": "6 min read",
+  "cover": null,
+  "body": [
+   "A backtest asks a simple question: if I had followed this rule in the past, what would have happened?",
+   "With a few lines of Python and a CSV of daily prices you can test a basic moving-average rule and see its trades.",
+   "Backtests are useful for rejecting bad ideas quickly. They are less reliable at proving good ones, because the past never repeats exactly.",
+   "Always account for costs and slippage, and be wary of rules that look perfect on past data."
+  ]
+ }
+]

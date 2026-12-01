@@ -20,6 +20,8 @@ import liveData from '../data/live-sessions.json'
 import podcastData from '../data/podcast.json'
 import adsData from '../data/ads.json'
 import siteData from '../data/site.json'
+import blogsData from '../data/blogs.json'
+import careersData from '../data/careers.json'
 
 const wait = (ms = 120) => new Promise(r => setTimeout(r, ms)) // simulates network latency
 
@@ -36,7 +38,7 @@ const db = {
 }
 
 /* ---------- editable catalogue (seeded from /src/data, edited from /admin) ---------- */
-const SEED = { courses: coursesData, bundles: bundlesData, mentors: mentorsData, live: liveData, podcast: podcastData, ads: adsData }
+const SEED = { courses: coursesData, bundles: bundlesData, mentors: mentorsData, live: liveData, podcast: podcastData, ads: adsData, blogs: blogsData, careers: careersData }
 const cms = k => db.get('cms_' + k, null) || SEED[k]
 const setCms = (k, v) => db.set('cms_' + k, v)
 const coursesAll = () => cms('courses')
@@ -61,6 +63,7 @@ export async function getCourse(id) { await wait(); return coursesAll().find(c =
 export async function getBundles() { await wait(); return pub(cms('bundles')) }
 export async function getBundle(id) { await wait(); return cms('bundles').find(b => b.id === id) || null }
 export async function getMentors() { await wait(); return cms('mentors') }
+export function getMentorsSync() { return cms('mentors') }
 export function getMentorSync(id) { return cms('mentors').find(m => m.id === id) }
 export function getCourseSync(id) { return coursesAll().find(c => c.id === id) }
 export function getBundleSync(id) { return cms('bundles').find(b => b.id === id) }
@@ -80,6 +83,11 @@ export async function getEpisode(id) {
   return null
 }
 export function allEpisodesSync() { return cms('podcast').flatMap(s => pub(s.episodes).map(e => ({ ...e, seasonTitle: s.title }))) }
+
+/* ═════════════════ BLOG & CAREERS ═════════════════ */
+export async function getBlogs({ category } = {}) { await wait(); return pub(cms('blogs')).filter(b => !category || b.category === category).sort((a, b) => b.date.localeCompare(a.date)) }
+export async function getBlog(id) { await wait(); return cms('blogs').find(b => b.id === id) || null }
+export async function getCareers() { await wait(); return pub(cms('careers')) }
 
 /* ═════════════════ SITE CONTENT & ADS ═════════════════ */
 export function getSiteContent() { return siteData }
@@ -118,7 +126,7 @@ export async function createAccount({ email, name, password, phone, experience }
   const users = db.get('users', {})
   const user = { id: 'u_' + Date.now(), email, name, phone: phone || '', experience, password: await hash(email + password), createdAt: new Date().toISOString() }
   users[email] = user; db.set('users', users); delete otps[email]
-  db.set('session', email)
+  db.set('session', email); mergeGuestCart()
   return publicUser(user)
 }
 export async function resetPassword(email, password) {
@@ -135,10 +143,18 @@ export async function login(email, password) {
   email = email.trim().toLowerCase()
   const u = db.get('users', {})[email]
   if (!u || u.password !== await hash(email + password)) throw new Error('Incorrect email or password.')
-  db.set('session', email)
+  db.set('session', email); mergeGuestCart()
   return publicUser(u)
 }
 export function logout() { db.set('session', null) }
+export async function changePassword(current, next) {
+  await wait(300)
+  const e = db.get('session', null), users = db.get('users', {})
+  if (!e || !users[e]) throw new Error('Please log in again.')
+  if (users[e].password !== await hash(e + current)) throw new Error('Your current password is incorrect.')
+  users[e].password = await hash(e + next); db.set('users', users)
+  return true
+}
 export function currentUser() { const e = db.get('session', null); return e ? publicUser(db.get('users', {})[e]) : null }
 export async function updateProfile(patch) {
   await wait()
@@ -175,6 +191,34 @@ export async function checkout({ productId, type, amount, method }) {
   return order
 }
 export function getOrders() { return mine('orders') }
+
+/* Cart: [{productId, type}] — kept per user, or for guests until they log in */
+const cartKey = () => uid() || 'guest'
+export function getCart() { return (table('cart')[cartKey()] || []).filter(i => (i.type === 'bundle' ? getBundleSync(i.productId) : getCourseSync(i.productId))) }
+function saveCart(list) { const t = table('cart'); t[cartKey()] = list; db.set('cart', t) }
+export function inCart(productId) { return getCart().some(i => i.productId === productId) }
+export function addToCart(productId, type = 'course') { if (!inCart(productId)) saveCart([...getCart(), { productId, type }]) }
+export function removeFromCart(productId) { saveCart(getCart().filter(i => i.productId !== productId)) }
+export function mergeGuestCart() { const t = table('cart'), g = t.guest || []; if (!g.length || !uid()) return; const mineNow = t[uid()] || []; t[uid()] = [...mineNow, ...g.filter(x => !mineNow.some(m => m.productId === x.productId))]; delete t.guest; db.set('cart', t) }
+export function cartItems() { return getCart().map(i => ({ ...i, item: i.type === 'bundle' ? getBundleSync(i.productId) : getCourseSync(i.productId) })) }
+/** PRODUCTION: one gateway order for the whole cart; enrol after the webhook confirms. */
+export async function checkoutCart({ method, discount = 0 }) {
+  await wait(1200)
+  const items = cartItems(), orders = []
+  for (const { productId, type, item } of items) {
+    const share = Math.round(item.price - discount * item.price / items.reduce((n, x) => n + x.item.price, 0))
+    const amount = share + Math.round(share * .18)
+    const order = { id: 'ORD' + Date.now().toString().slice(-7) + orders.length, productId, type, amount, method, status: 'paid', createdAt: new Date().toISOString() }
+    orders.push(order)
+    saveMine('enrolments', [...mine('enrolments'), { productId, type, orderId: order.id, enrolledAt: order.createdAt }])
+  }
+  saveMine('orders', [...mine('orders'), ...orders]); saveCart([])
+  return orders
+}
+
+/* Wishlist */
+export function getWishlist() { return mine('wishlist') }
+export function toggleWishlist(id) { const cur = mine('wishlist'), has = cur.includes(id); saveMine('wishlist', has ? cur.filter(x => x !== id) : [...cur, id]); return !has }
 
 export function getProgress(courseId) { return (table('progress')[uid()] || {})[courseId] || { completed: [], lastLessonId: null } }
 export function markLesson(courseId, lessonId, done = true) {
@@ -274,7 +318,7 @@ export function adminOrders() {
 export function adminEnquiries() { return [...db.get('enquiries', [])].reverse() }
 export function adminDeleteUser(email) {
   const users = db.get('users', {}); delete users[email]; db.set('users', users)
-  for (const t of ['enrolments', 'orders', 'progress', 'live_registrations', 'saved_episodes']) { const x = table(t); delete x[email]; db.set(t, x) }
+  for (const t of ['enrolments', 'orders', 'progress', 'live_registrations', 'saved_episodes', 'wishlist', 'cart']) { const x = table(t); delete x[email]; db.set(t, x) }
 }
 export function adminStats() {
   const orders = adminOrders()
@@ -286,6 +330,6 @@ export function adminStats() {
   }
 }
 export function adminExport() {
-  return { exportedAt: new Date().toISOString(), courses: cms('courses'), bundles: cms('bundles'), mentors: cms('mentors'), live: cms('live'), podcast: cms('podcast'), ads: cms('ads'), users: adminUsers(), orders: adminOrders(), enquiries: adminEnquiries() }
+  return { exportedAt: new Date().toISOString(), courses: cms('courses'), bundles: cms('bundles'), mentors: cms('mentors'), live: cms('live'), podcast: cms('podcast'), ads: cms('ads'), blogs: cms('blogs'), careers: cms('careers'), users: adminUsers(), orders: adminOrders(), enquiries: adminEnquiries() }
 }
 export function adminResetCatalogue() { for (const k of Object.keys(SEED)) db.set('cms_' + k, null) }

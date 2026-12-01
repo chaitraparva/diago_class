@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import * as api from '../services/api'
 import { useApp } from '../context/AppContext'
 import { Arrow, useTitle } from '../components/ui'
-import { Mark } from '../components/Layout'
+import { Brand } from '../components/Layout'
 
 function Shell({ children, quote = <>Markets reward the <em>patient</em> and the prepared.</> }) {
   return (
@@ -11,9 +11,9 @@ function Shell({ children, quote = <>Markets reward the <em>patient</em> and the
       <div className="auth-art dark">
         <video src="/media/videos/hero-loop.mp4" autoPlay muted loop playsInline />
         <div className="veil" />
-        <Link to="/" className="brand" style={{ color: 'var(--bone)' }}><Mark /> Diago <i style={{ color: 'var(--gold)' }}>ACADEMY</i></Link>
+        <Brand />
         <blockquote>{quote}</blockquote>
-        <span className="kicker">Live · Recorded · Podcast</span>
+        <span className="pill">Live · Recorded · Podcast</span>
       </div>
       <div className="auth-form"><div className="box">{children}</div></div>
     </div>

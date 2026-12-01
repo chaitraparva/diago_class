@@ -9,7 +9,11 @@ import { LiveList, LiveDetail } from './pages/Live'
 import { PodcastHome, Episode } from './pages/Podcast'
 import { Login, Signup, ForgotPassword } from './pages/Auth'
 import Dashboard from './pages/Dashboard'
-import { About, Contact, Legal } from './pages/Static'
+import { About, Contact, Legal, Leadership, Testimonials } from './pages/Static'
+import { BlogList, BlogPost } from './pages/Blog'
+import Careers from './pages/Careers'
+import Cart from './pages/Cart'
+import { UpdatePassword } from './pages/Account'
 import NotFound from './pages/NotFound'
 import { AdminLogin, AdminApp } from './pages/Admin'
 
@@ -37,6 +41,13 @@ export default function App() {
         <Route path="podcast/:id" element={<Episode />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="about" element={<About />} />
+        <Route path="leadership" element={<Leadership />} />
+        <Route path="testimonials" element={<Testimonials />} />
+        <Route path="blog" element={<BlogList />} />
+        <Route path="blog/:id" element={<BlogPost />} />
+        <Route path="careers" element={<Careers />} />
+        <Route path="cart" element={<Cart />} />
+        <Route path="account/password" element={<UpdatePassword />} />
         <Route path="contact" element={<Contact />} />
         <Route path="privacy" element={<Legal page="privacy" />} />
         <Route path="terms" element={<Legal page="terms" />} />
