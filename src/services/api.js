@@ -50,7 +50,7 @@ async function hash(text) {
     return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('')
   } catch { let h = 0; for (const c of text) h = (h * 31 + c.charCodeAt(0)) | 0; return 'x' + h }
 }
-const publicUser = u => u && ({ id: u.id, email: u.email, name: u.name, phone: u.phone, experience: u.experience, createdAt: u.createdAt })
+const publicUser = u => { if (!u) return u; const { password, passwordHash, ...rest } = u; return rest }
 
 /* ═════════════════ CATALOGUE ═════════════════ */
 export async function getCourses({ type, level, category, q } = {}) {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { isEnrolled } from '../services/api'
+import { courseMedia, img } from '../data/media'
 
 export const inr = n => '₹' + Number(n).toLocaleString('en-IN')
 export const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
@@ -58,12 +59,11 @@ function HoverVideo({ src, poster }) {
 
 export function CourseCard({ c, i = 0 }) {
   const nav = useNavigate(), owned = isEnrolled(c.id)
-  const firstVideo = c.modules[0].lessons[0].videoUrl
+  const m = c.thumbnail ? { photo: null, video: courseMedia(c.id).video } : courseMedia(c.id)
   return (
     <article className="ccard rv" onClick={() => nav('/courses/' + c.id)} tabIndex={0} onKeyDown={e => e.key === 'Enter' && nav('/courses/' + c.id)}>
       <div className="media">
-        <Art seed={c.id} />
-        <HoverVideo src={firstVideo} />
+        <HoverVideo src={m.video.src} poster={c.thumbnail || img(m.photo, 720, 480)} />
         <div className="top"><span className={'tag ' + (c.type === 'live' ? 'live' : 'rec')} style={{ background: 'rgba(5, 5, 5,.6)', borderColor: 'transparent' }}>{c.type === 'live' ? 'Live cohort' : 'Recorded'}</span>{owned && <span className="tag gold" style={{ background: 'rgba(5, 5, 5,.6)' }}>Enrolled</span>}</div>
         <span className="roman">{ROMAN[i % 12]}</span>
         <span className="prev">▶ Preview</span>
@@ -71,7 +71,7 @@ export function CourseCard({ c, i = 0 }) {
       <div className="meta"><span>{c.level}</span><span>·</span><span>{c.lessonCount} lessons</span><span>·</span><span>{c.duration}</span></div>
       <h3>{c.title}</h3>
       <p>{c.shortDescription}</p>
-      <div className="foot"><div><span className="price">{inr(c.price)}</span><s className="muted" style={{ fontSize: 13, marginLeft: 8 }}>{inr(c.mrp)}</s></div><span className="ind">{owned ? 'Continue →' : 'Indicative fee'}</span></div>
+      <div className="foot"><div><span className="price">{inr(c.price)}</span><s className="muted" style={{ fontSize: 13, marginLeft: 8 }}>{inr(c.mrp)}</s></div><span className="sel">{owned ? 'Continue →' : 'Select Course →'}</span></div>
     </article>
   )
 }

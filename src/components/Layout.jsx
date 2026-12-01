@@ -76,10 +76,16 @@ function LockIcon() {
 }
 
 function Footer() {
+  const { toast } = useApp(), [em, setEm] = useState('')
+  const sub = e => { e.preventDefault(); try { const l = JSON.parse(localStorage.getItem('diago_newsletter') || '[]'); localStorage.setItem('diago_newsletter', JSON.stringify([...new Set([...l, em])])) } catch {} setEm(''); toast('Subscribed — thank you!') }
   const col = (title, links) => <div><h5>{title}</h5><ul>{links.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}</ul></div>
   return (
     <footer>
       <div className="wrap">
+        <div className="fnews">
+          <div><h4>Stay ahead of the <em>markets.</em></h4><p>One short email a week: new lessons, live sessions and podcast episodes.</p></div>
+          <form onSubmit={sub}><input type="email" required placeholder="Enter your email" value={em} onChange={e => setEm(e.target.value)} aria-label="Email" /><button className="btn btn-gold">Subscribe</button></form>
+        </div>
         <div className="fgrid">
           <div>
             <Brand />
@@ -87,7 +93,7 @@ function Footer() {
             <div className="socials">{[['f', 'Facebook'], ['ig', 'Instagram'], ['in', 'LinkedIn'], ['▶', 'YouTube'], ['X', 'X']].map(([s, n]) => <a key={n} href="#" aria-label={n} onClick={e => e.preventDefault()} title={`${n} (link to be added)`}>{s}</a>)}</div>
           </div>
           {col('About', [['/about', 'About Diago'], ['/leadership', 'Leadership'], ['/testimonials', 'Testimonials'], ['/contact', 'Contact']])}
-          {col('Courses', [['/courses', 'All courses'], ['/courses?type=bundle', 'Bundles'], ['/live', 'Live training'], ['/podcast', 'Podcast']])}
+          {col('Products', [['/courses', 'All courses'], ['/courses?type=bundle', 'Bundles'], ['/live', 'Live training'], ['/contact?topic=apply', '1-on-1 Mentorship'], ['/podcast', 'Podcast']])}
           {col('Join Us?', [['/careers', 'Careers'], ['/contact?topic=advertise', 'Advertise with us'], ['/blog', 'Blogs']])}
           {col('Terms & Policy', [['/terms', 'Terms of use'], ['/privacy', 'Privacy policy'], ['/disclaimer', 'Risk disclaimer']])}
         </div>
@@ -96,6 +102,7 @@ function Footer() {
           <p style={{ textAlign: 'right' }}>© 2026 Diago Academy<br />All rights reserved.</p>
         </div>
       </div>
+      <div className="fword" aria-hidden="true">DIAGO</div>
     </footer>
   )
 }

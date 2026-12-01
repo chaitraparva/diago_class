@@ -14,6 +14,7 @@ import { BlogList, BlogPost } from './pages/Blog'
 import Careers from './pages/Careers'
 import Cart from './pages/Cart'
 import { UpdatePassword } from './pages/Account'
+import Profile from './pages/Profile'
 import NotFound from './pages/NotFound'
 import { AdminLogin, AdminApp } from './pages/Admin'
 
@@ -48,6 +49,7 @@ export default function App() {
         <Route path="careers" element={<Careers />} />
         <Route path="cart" element={<Cart />} />
         <Route path="account/password" element={<UpdatePassword />} />
+        <Route path="account/profile" element={<Profile />} />
         <Route path="contact" element={<Contact />} />
         <Route path="privacy" element={<Legal page="privacy" />} />
         <Route path="terms" element={<Legal page="terms" />} />

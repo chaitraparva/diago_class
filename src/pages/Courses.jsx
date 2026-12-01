@@ -2,66 +2,65 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import * as api from '../services/api'
 import { CourseCard, Arrow, inr, useTitle } from '../components/ui'
-import { AdSlot, NativeAd } from '../components/Ads'
+import { PageHero, SecHead, VideoTestimonials, ThreeThings, CtaBand, FormatsPricing } from '../components/Sections'
+import { V, P, img } from '../data/media'
 
 export default function Courses() {
   useTitle('Courses')
   const [params, setParams] = useSearchParams()
   const type = params.get('type') || '', level = params.get('level') || '', category = params.get('category') || ''
-  const [q, setQ] = useState(''), [courses, setCourses] = useState(null), [bundles, setBundles] = useState([])
+  const [q, setQ] = useState(''), [courses, setCourses] = useState(null), [bundles, setBundles] = useState([]), [show, setShow] = useState(6)
   useEffect(() => { api.getBundles().then(setBundles) }, [])
-  useEffect(() => { if (type !== 'bundle') api.getCourses({ type, level, category, q }).then(setCourses) }, [type, level, category, q])
+  useEffect(() => { if (type !== 'bundle') api.getCourses({ type, level, category, q }).then(setCourses); setShow(6) }, [type, level, category, q])
   const set = (k, v) => { const p = new URLSearchParams(params); v ? p.set(k, v) : p.delete(k); setParams(p, { replace: true }) }
-
-  const cards = []
-  ;(courses || []).forEach((c, i) => { cards.push(<CourseCard key={c.id} c={c} i={i} />); if (i === 2) cards.push(<NativeAd key="ad1" index={0} />); if (i === 6) cards.push(<NativeAd key="ad2" index={1} />) })
+  const BPH = [P.bookLaptop, P.multiScreens, P.goldCoins]
 
   return (
     <>
-      <header className="phead"><div className="wrap">
-        <span className="kicker"><b>Catalogue</b> · Indian &amp; international markets</span>
-        <h1>Courses <em>&amp; bundles.</em></h1>
-        <p>Live cohorts, recorded courses and value bundles across Indian and international markets. The first lesson of every course is free to preview.</p>
-      </div></header>
-      <div className="wrap">
-        <div className="filters">
-          {[['', 'All'], ['live', 'Live'], ['recorded', 'Recorded'], ['bundle', 'Bundles']].map(([v, l]) =>
-            <button key={l} className={'chip' + (type === v ? ' on' : '')} onClick={() => set('type', v)}>{l}</button>)}
-          {type !== 'bundle' && <>
-            <select value={level} onChange={e => set('level', e.target.value)} aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
-            <select value={category} onChange={e => set('category', e.target.value)} aria-label="Topic"><option value="">All topics</option>{api.getCategories().map(c => <option key={c}>{c}</option>)}</select>
-            <input className="search" placeholder="Search courses…" value={q} onChange={e => setQ(e.target.value)} aria-label="Search" />
-          </>}
-        </div>
+      <PageHero video={V.analyst} crumbs={[['/', 'Home'], [null, 'Courses']]}
+        title={<>Our Courses For<br /><em>Zero to Your First</em> Steps Of<br />Financial Learning.</>}
+        sub="Live cohorts, recorded courses and value bundles across Indian and international markets. The first lesson of every course is free to preview."
+        cta={<a href="#catalogue" className="btn btn-gold">Start Your Journey For Free <Arrow /></a>} />
 
-        <div className="layout-side">
+      <section className="sec" id="catalogue">
+        <div className="wrap">
+          <SecHead pill="Our Courses">Everything You Need To Launch<br />Your <em>First Successful Trade.</em></SecHead>
+          <div className="filters">
+            {[['', 'All'], ['live', 'Live'], ['recorded', 'Recorded'], ['bundle', 'Bundles']].map(([v, l]) =>
+              <button key={l} className={'chip' + (type === v ? ' on' : '')} onClick={() => set('type', v)}>{l}</button>)}
+            {type !== 'bundle' && <>
+              <select value={level} onChange={e => set('level', e.target.value)} aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+              <select value={category} onChange={e => set('category', e.target.value)} aria-label="Topic"><option value="">All topics</option>{api.getCategories().map(c => <option key={c}>{c}</option>)}</select>
+              <input className="search" placeholder="Search courses…" value={q} onChange={e => setQ(e.target.value)} aria-label="Search" />
+            </>}
+          </div>
+
           {type === 'bundle' ? (
-            <div className="cgrid" style={{ gridTemplateColumns: '1fr' }}>
-              {bundles.map(b => (
-                <div key={b.id} className="card rv" style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 32, alignItems: 'center', background: b.featured ? 'var(--noir)' : undefined, color: b.featured ? 'var(--bone)' : undefined }}>
-                  <div>
-                    <span className={'tag ' + (b.featured ? 'gold' : '')}>{b.featured ? 'Best value' : b.level}</span>
-                    <h3 style={{ fontSize: 40, margin: '14px 0 8px' }}>{b.title}</h3>
-                    <p style={{ opacity: .7 }}>{b.description}</p>
-                    <p className="mono" style={{ fontSize: 12, marginTop: 14, opacity: .7 }}>{b.courseIds.map(id => api.getCourseSync(id).title).join(' · ')}</p>
-                  </div>
-                  <div style={{ textAlign: 'right' }}>
-                    <div className="price" style={{ fontSize: 44 }}>{inr(b.price)}</div>
-                    <div className="ind" style={{ margin: '6px 0 18px' }}><s>{inr(b.mrp)}</s> · save {Math.round((1 - b.price / b.mrp) * 100)}%</div>
-                    <Link to={`/checkout/bundle/${b.id}`} className={'btn ' + (b.featured ? 'btn-gold' : 'btn-ink')}>Choose <Arrow /></Link>
+            <div className="bgrid">
+              {bundles.map((b, i) => (
+                <div key={b.id} className={'bundc rv' + (b.featured ? ' feat' : '')}>
+                  <div className="bph"><img src={img(BPH[i % 3], 700, 380)} alt="" loading="lazy" /><span className="tag gold">{b.featured ? 'Best value' : b.level}</span></div>
+                  <div className="bbd">
+                    <h3>{b.title}</h3>
+                    <p className="muted">{b.description}</p>
+                    <ul className="dotl">{b.courseIds.map(id => <li key={id}>{api.getCourseSync(id).title}</li>)}</ul>
+                    <div className="bfoot"><div><b className="price">{inr(b.price)}</b> <s className="muted">{inr(b.mrp)}</s><div className="ind">Save {Math.round((1 - b.price / b.mrp) * 100)}% · indicative fee</div></div>
+                      <Link to={`/checkout/bundle/${b.id}`} className={'btn btn-sm ' + (b.featured ? 'btn-gold' : 'btn-line')}>Choose <Arrow /></Link></div>
                   </div>
                 </div>))}
             </div>
           ) : courses === null ? <div className="loader">Loading…</div>
-            : <div className="cgrid">{cards.length ? cards : <div className="empty"><h3>No courses found</h3><p>Try a different filter or search.</p></div>}</div>}
-
-          <aside className="aside">
-            <div className="card"><span className="kicker">Not sure where to start?</span><h4 style={{ marginTop: 10 }}>The Beginner Bundle</h4><p className="muted" style={{ fontSize: 14.5, marginBottom: 18 }}>Market basics, candlesticks and risk management, together.</p><Link to="/checkout/bundle/beginner-bundle" className="btn btn-ink btn-sm">See bundle <Arrow /></Link></div>
-            <AdSlot type="box" />
-            <AdSlot type="box" />
-          </aside>
+            : courses.length ? <>
+              <div className="cgrid">{courses.slice(0, show).map((c, i) => <CourseCard key={c.id} c={c} i={i} />)}</div>
+              {show < courses.length && <div className="center" style={{ marginTop: 40 }}><button className="btn btn-gold" onClick={() => setShow(s => s + 6)}>Load More</button></div>}
+            </> : <div className="empty"><h3>No courses found</h3><p>Try a different filter or search.</p></div>}
         </div>
-      </div>
+      </section>
+
+      <VideoTestimonials />
+      <FormatsPricing />
+      <ThreeThings />
+      <CtaBand />
     </>
   )
 }

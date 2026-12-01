@@ -2,6 +2,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import * as api from '../services/api'
 import { useApp } from '../context/AppContext'
 import { Art, inr, useTitle } from '../components/ui'
+import { OtherCourses, CtaBand } from '../components/Sections'
+import { courseMedia, img, P } from '../data/media'
 
 export default function Cart() {
   useTitle('Cart')
@@ -11,7 +13,7 @@ export default function Cart() {
   const owned = items.filter(i => i.type === 'course' ? api.isEnrolled(i.productId) : api.getEnrolments().some(e => e.productId === i.productId))
   return (
     <>
-      <header className="phead" style={{ paddingBottom: 24 }}><div className="wrap">
+      <header className="phead stars" style={{ paddingBottom: 24 }}><div className="wrap">
         <div className="crumbs-f"><Link to="/">Home</Link> › <b>Cart</b></div>
         <h1>Your <em>Cart</em></h1>
       </div></header>
@@ -19,7 +21,7 @@ export default function Cart() {
         <div>
           {items.length ? items.map(({ productId, type, item }) => (
             <div className="citem" key={productId}>
-              <Link to={type === 'course' ? '/courses/' + productId : '/courses?type=bundle'} className="media"><Art seed={productId} w={320} h={200} /></Link>
+              <Link to={type === 'course' ? '/courses/' + productId : '/courses?type=bundle'} className="media"><img src={item.thumbnail || img(type === 'course' ? courseMedia(productId).photo : P.bookLaptop, 480, 300)} alt="" /></Link>
               <div>
                 <h4>{item.title}</h4>
                 <div className="m">{type === 'bundle' ? `Bundle · ${item.courseIds.length} courses` : `${item.type === 'live' ? 'Live cohort' : 'Recorded'} · ${item.level} · ${item.lessonCount} lessons`}</div>
@@ -41,6 +43,8 @@ export default function Cart() {
           <p className="muted" style={{ fontSize: 12.5, textAlign: 'center', marginTop: 14 }}>Fees are indicative until confirmed by Diago Academy.</p>
         </aside>}
       </div>
+      <OtherCourses exclude={items[0]?.productId} />
+      <CtaBand />
     </>
   )
 }

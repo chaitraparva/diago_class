@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import * as api from '../services/api'
-import { Art, Loader, useTitle } from '../components/ui'
+import { Art, Arrow, Loader, useTitle } from '../components/ui'
 import { AdSlot } from '../components/Ads'
+import { CtaBand, SecHead, BgVideo } from '../components/Sections'
+import { P, V, img, blogPhoto } from '../data/media'
 import { BlogCard } from './Home'
 import NotFound from './NotFound'
 
@@ -11,33 +13,54 @@ const fd = d => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'nu
 export function BlogList() {
   useTitle('Blogs')
   const [p, setP] = useSearchParams(), cat = p.get('category') || ''
-  const [all, setAll] = useState(null)
+  const [all, setAll] = useState(null), [q, setQ] = useState(''), [page, setPage] = useState(1)
   useEffect(() => { api.getBlogs().then(setAll) }, [])
+  useEffect(() => setPage(1), [cat, q])
   if (!all) return <Loader />
   const cats = [...new Set(all.map(b => b.category))]
-  const list = all.filter(b => !cat || b.category === cat)
-  const [feat, ...rest] = list
+  const list = all.filter(b => (!cat || b.category === cat) && (!q || (b.title + b.excerpt).toLowerCase().includes(q.toLowerCase())))
+  const per = 6, pages = Math.max(1, Math.ceil(list.length / per)), shown = list.slice((page - 1) * per, page * per)
+  const [f1, f2, f3] = all
+  const ph = b => b.image || img(blogPhoto(b.id), 900, 560)
   return (
     <>
-      <header className="phead stars"><div className="wrap">
-        <div className="crumbs-f"><Link to="/">Home</Link> › <b>Blogs</b></div>
-        <span className="pill">Blogs</span>
-        <h1 style={{ marginTop: 16 }}>Guides for the <em>Curious Trader.</em></h1>
-        <p>Short, practical articles on market basics, risk and trading psychology. Sample articles until the team publishes its own.</p>
-      </div></header>
-      <div className="wrap" style={{ paddingBottom: 96 }}>
-        <div className="cats">
-          <button className={'chip' + (!cat ? ' on' : '')} onClick={() => setP({})}>All</button>
-          {cats.map(c => <button key={c} className={'chip' + (cat === c ? ' on' : '')} onClick={() => setP({ category: c })}>{c}</button>)}
+      <header className="bhero">
+        <img className="bhero-bg" src={img(P.traderScreens, 1800)} alt="" />
+        <div className="bhero-shade" />
+        <div className="wrap bhero-in">
+          <div className="crumbs-f"><Link to="/">Home</Link> › <b>Blogs</b></div>
+          <h1>Market Insights.<br /><em>Smarter Decisions.</em></h1>
+          <p>Short, practical articles on market basics, risk and trading psychology for Indian and international markets.</p>
+          <a href="#articles" className="btn btn-gold">Explore Articles <Arrow /></a>
         </div>
-        {feat && <Link to={'/blog/' + feat.id} className="blog-feat rv">
-          <div className="media"><Art seed={feat.id} w={800} h={500} n={44} /></div>
-          <div className="in"><span className="pill">{feat.category}</span><h2>{feat.title}</h2><p>{feat.excerpt}</p><span className="muted" style={{ fontSize: 13 }}>{fd(feat.date)} · {feat.readTime}</span><span className="btn btn-ink btn-sm" style={{ marginTop: 22, alignSelf: 'flex-start' }}>Read Article</span></div>
-        </Link>}
-        <div className="blog-grid">{rest.map(b => <BlogCard key={b.id} b={b} />)}</div>
-        {!list.length && <div className="empty"><h3>No articles yet</h3></div>}
-        <AdSlot style={{ marginTop: 56 }} />
-      </div>
+      </header>
+
+      <section className="sec">
+        <div className="wrap">
+          <SecHead pill="Featured Posts">Insights, Ideas, Stories &amp; Inspiration<br />That <em>Spark New Perspectives.</em></SecHead>
+          {f1 && <div className="bfeat">
+            <Link to={'/blog/' + f1.id} className="bf-main rv"><img src={ph(f1)} alt="" /><div className="bf-in"><span className="bf-meta">{fd(f1.date)} · {f1.readTime}</span><h3>{f1.title}</h3><p>{f1.excerpt}</p><span className="link">Read Article →</span></div></Link>
+            <div className="bf-side">{[f2, f3].filter(Boolean).map(b => <Link key={b.id} to={'/blog/' + b.id} className="bf-s rv"><img src={ph(b)} alt="" /><div><span className="cat">{b.category}</span><h4>{b.title}</h4><span className="link">Read Article →</span></div></Link>)}</div>
+          </div>}
+        </div>
+      </section>
+
+      <section className="sec" id="articles" style={{ paddingTop: 20 }}>
+        <div className="wrap">
+          <SecHead pill="Explore By Category">Explore Stories That Interest You,<br />Broaden <em>Your Perspective.</em></SecHead>
+          <div className="bbar">
+            <div className="cats">
+              <button className={'chip' + (!cat ? ' on' : '')} onClick={() => setP({})}>All</button>
+              {cats.map(c => <button key={c} className={'chip' + (cat === c ? ' on' : '')} onClick={() => setP({ category: c })}>{c}</button>)}
+            </div>
+            <input className="search" placeholder="Search blogs…" value={q} onChange={e => setQ(e.target.value)} aria-label="Search blogs" />
+          </div>
+          <div className="blog-grid">{shown.map(b => <BlogCard key={b.id} b={b} />)}</div>
+          {!list.length && <div className="empty"><h3>No articles found</h3></div>}
+          {pages > 1 && <div className="pager"><button disabled={page === 1} onClick={() => setPage(page - 1)}>‹</button>{Array.from({ length: pages }, (_, i) => <button key={i} className={page === i + 1 ? 'on' : ''} onClick={() => setPage(i + 1)}>{i + 1}</button>)}<button disabled={page === pages} onClick={() => setPage(page + 1)}>›</button></div>}
+        </div>
+      </section>
+      <CtaBand />
     </>
   )
 }
@@ -59,18 +82,16 @@ export function BlogPost() {
       </div></header>
       <div className="wrap post">
         <article>
-          <div className="cover"><Art seed={b.id} w={1200} h={525} n={60} /></div>
+          <div className="cover"><img src={b.image || img(blogPhoto(b.id), 1400, 620)} alt="" /></div>
           <div className="prose">
             <p style={{ fontSize: 19, color: '#E8E8E8' }}>{b.excerpt}</p>
             {b.body.map((para, i) => <p key={i}>{para}</p>)}
-            {b.body.length > 2 && <AdSlot style={{ margin: '32px 0' }} />}
             <p style={{ fontSize: 13.5, color: 'var(--mute)', borderTop: '1px solid var(--line)', paddingTop: 18, marginTop: 32 }}>This article is for education only and is not investment advice. Markets involve risk, including possible loss of capital.</p>
           </div>
         </article>
         <aside>
           <div className="card"><h4>Learn this properly</h4><p className="muted" style={{ fontSize: 14, marginBottom: 16 }}>Our courses go deeper, with lessons on real charts and a free first lesson.</p><Link to="/courses" className="btn btn-ink btn-sm">Browse Courses</Link></div>
           <div className="card"><h4>More articles</h4>{more.map(m => <Link key={m.id} to={'/blog/' + m.id} className="mini">{m.title}<small>{m.category} · {m.readTime}</small></Link>)}</div>
-          <AdSlot type="box" />
         </aside>
       </div>
     </>

@@ -4,6 +4,8 @@ import * as api from '../services/api'
 import { Art, CourseCard, EpisodeCard, Scroller, Arrow, inr, useTitle } from '../components/ui'
 import { AdSlot } from '../components/Ads'
 import VideoPlayer from '../components/VideoPlayer'
+import { VideoTestimonials, FormatsPricing, ThreeThings, ConnectGallery, CtaBand } from '../components/Sections'
+import { V, P, img, blogPhoto } from '../data/media'
 import { LiveTicker, LiveChart, RiskCalc, PatternExplorer, MarketClock, VideoBento, CountUp, Tilt, useSpotlight, ScrollRise, PlatformMock, PathCards, WhyBars, GlowCard, TestiCarousel, ToolsGlobe } from '../components/Interactive'
 
 const SLIDES = [
@@ -31,11 +33,11 @@ export default function Home() {
   const S = SLIDES[slide]
   const spot = useSpotlight()
   const BENTO = [
-    { src: '/media/videos/chart-replay.mp4', poster: '/media/posters/chart-replay.jpg', tag: 'Recorded lessons', title: 'Replay real charts, bar by bar', sub: 'Entries, stops and targets planned before the trade' },
-    { src: '/media/videos/classroom-loop.mp4', poster: '/media/posters/classroom-loop.jpg', tag: 'Live training', title: 'Live classes with market educators', sub: 'Ask questions, see charts marked up in real time' },
-    { src: '/media/videos/heatmap-loop.mp4', poster: '/media/posters/heatmap-loop.jpg', tag: 'Market reading', title: 'Read the whole market at a glance', sub: 'Sectors, breadth and leaders' },
-    { src: '/media/videos/desk-loop.mp4', poster: '/media/posters/desk-loop.jpg', tag: 'Trading desk', title: 'Build your own trading workspace', sub: 'Charts, depth and sector views' },
-    { src: '/media/videos/podcast-1.mp4', poster: '/media/posters/podcast-1.jpg', tag: 'Podcast', title: 'Conversations with traders', sub: 'Wins, losses and lessons' },
+    { ...V.live, tag: 'Recorded lessons', title: 'Replay real charts, bar by bar', sub: 'Entries, stops and targets planned before the trade' },
+    { ...V.analyst, tag: 'Live training', title: 'Live classes with market educators', sub: 'Ask questions, see charts marked up in real time' },
+    { ...V.forexBoard, tag: 'Market reading', title: 'Read the whole market at a glance', sub: 'Indices, forex and commodities' },
+    { ...V.womanTablet, tag: 'Trading desk', title: 'Track your trades on any device', sub: 'Charts, watchlists and a trading journal' },
+    { ...V.bullion, tag: 'Gold & commodities', title: 'Learn how gold really moves', sub: 'MCX, global prices and the rupee' },
   ]
   const WWD = [
     ['Risk-First, Not Tip-Driven', 'Every course starts with protecting capital: position sizing, stop-losses and how much you can afford to lose. Strategy comes after.'],
@@ -78,8 +80,8 @@ export default function Home() {
       <section className="sec wm">
         <div className="wrap who">
           <div className="photo rv">
-            <video src="/media/videos/founder-loop.mp4" autoPlay muted loop playsInline poster="/media/posters/founder-loop.jpg" />
-            <span className="ph-note">Founder photo to be added</span>
+            <img src={img(P.founder, 900, 900)} alt="Founder, Diago Academy" />
+            <span className="ph-note">Sample photo · founder photo to be added</span>
           </div>
           <div className="rv">
             <span className="pill">Who is Diago Academy</span>
@@ -93,10 +95,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ TESTIMONIALS ═══ */}
-      <section className="sec tsec" style={{ paddingTop: 40 }}>
+      {/* ═══ VIDEO TESTIMONIALS (Figma) ═══ */}
+      <VideoTestimonials />
+
+      {/* ═══ MORE STORIES ═══ */}
+      <section className="sec tsec" style={{ paddingTop: 20 }}>
         <div className="wrap">
-          <div className="sh rv"><span className="pill">Testimonials</span><h2>What Our <em>Learners Say</em></h2><p>Sample stories until real learner testimonials are added.</p></div>
+          <div className="sh rv"><span className="pill">More Stories</span><h2>What Our <em>Learners Say</em></h2><p>Sample stories until real learner testimonials are added.</p></div>
           <TestiCarousel items={site.testimonials.map((t, k) => ({ ...t, video: k < 3 ? `/media/videos/testimonial-${k + 1}.mp4` : null }))} onPlay={setPlay} />
           <div className="center" style={{ marginTop: 30 }}><Link to="/testimonials" className="btn btn-line">See All Stories</Link></div>
         </div>
@@ -126,7 +131,7 @@ export default function Home() {
         <div className="wrap">
           <div className="sh rv"><span className="pill">Facts &amp; Figures</span><h2>The Academy <em>in Numbers</em></h2></div>
           <div className="nums nums-v rv">
-            <video src="/media/videos/heatmap-loop.mp4" autoPlay muted loop playsInline poster="/media/posters/heatmap-loop.jpg" />
+            <video src={V.realtime.src} autoPlay muted loop playsInline poster={V.realtime.poster} />
             <div><CountUp to={courses.length} /><span>Courses across Indian &amp; global markets</span></div>
             <div><CountUp to={courses.reduce((n, c) => n + c.lessonCount, 0)} suffix="+" /><span>Video lessons</span></div>
             <div><CountUp to={eps.length} /><span>Podcast episodes with traders</span></div>
@@ -186,7 +191,8 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="wrap"><AdSlot /></div>
+      {/* ═══ FORMATS (Figma) ═══ */}
+      <FormatsPricing />
 
       {/* ═══ BUNDLES ═══ */}
       <section className="sec">
@@ -244,27 +250,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ SOCIAL ═══ */}
-      <section className="sec" style={{ paddingTop: 40 }}>
-        <div className="wrap">
-          <div className="sh rv"><span className="pill">Social</span><h2>Connect With Us <em>To Stay Updated.</em></h2></div>
-          <div className="social rv">
-            {eps.slice(0, 4).map(e => <Link key={e.id} to={'/podcast/' + e.id}><img src={e.thumbnail} alt="" loading="lazy" /><span className="ov">▶ {e.title}</span></Link>)}
-            {courses.slice(3, 7).map(c => <Link key={c.id} to={'/courses/' + c.id}><Art seed={c.id} w={400} h={400} /><span className="ov">{c.title}</span></Link>)}
-          </div>
-          <p className="center muted" style={{ marginTop: 22, fontSize: 13.5 }}>Instagram and YouTube feeds can be embedded here once the handles are confirmed.</p>
-        </div>
-      </section>
+      {/* ═══ THREE THINGS (Figma) ═══ */}
+      <ThreeThings />
+
+      {/* ═══ SOCIAL (Figma) ═══ */}
+      <ConnectGallery />
 
       {/* ═══ CTA ═══ */}
-      <section className="bigcta stars">
-        <video className="bgv" src="/media/videos/desk-loop.mp4" autoPlay muted loop playsInline poster="/media/posters/desk-loop.jpg" />
-        <div className="wrap">
-          <h2 className="rv">Place Your First Informed Trade —<br /><em>in 90 Days.</em></h2>
-          <p>Apply for 1-on-1 mentorship and build a trading plan with a market educator. Limited spots each batch.</p>
-          <Link to="/contact?topic=apply" className="btn btn-ink">Apply for 1-on-1 Mentorship</Link>
-        </div>
-      </section>
+      <CtaBand />
 
       {play && <div className="video-modal" onClick={() => setPlay(null)}>
         <button className="x" aria-label="Close video">×</button>
@@ -277,7 +270,7 @@ export default function Home() {
 export function BlogCard({ b }) {
   return (
     <Link to={'/blog/' + b.id} className="bcard rv">
-      <div className="media"><Art seed={b.id} w={640} h={360} n={34} /><span className="cat">{b.category}</span></div>
+      <div className="media"><img src={b.image || img(blogPhoto(b.id), 760, 430)} alt="" loading="lazy" /><span className="cat">{b.category}</span></div>
       <div className="in">
         <div className="meta">{new Date(b.date + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} · {b.readTime}</div>
         <h3>{b.title}</h3><p>{b.excerpt}</p><span className="more">Read article →</span>

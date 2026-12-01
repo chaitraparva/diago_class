@@ -3,17 +3,45 @@ import { Link, useSearchParams } from 'react-router-dom'
 import * as api from '../services/api'
 import { useApp } from '../context/AppContext'
 import { Arrow, SectionHead, useTitle } from '../components/ui'
+import { PageHero, SecHead, StatsBand, TeamGrid, CtaBand, VideoTestimonials, ThreeThings, BgVideo } from '../components/Sections'
+import { P, V, img, TEAM } from '../data/media'
+
+const JOURNEY = [
+  ['2016', 'The first trading account', 'Our founder opens a first trading account with small savings and learns the hard way that tips are not a strategy.', [P.chartDark, P.deskNotes, P.phoneChart]],
+  ['2018', 'Learning the craft', 'Years of reading charts, journaling every trade and studying risk management, across Indian and global markets.', [P.traderScreens, P.bookLaptop, P.stylusChart]],
+  ['2021', 'Teaching friends', 'Weekend sessions for friends and colleagues grow into small study groups that meet every week.', [P.womenLaptop, P.meeting, P.laptops]],
+  ['2024', 'Workshops & podcast', 'In-person workshops and conversations with traders, recorded and shared as the Diago Podcast.', [P.presentation, P.lecture, P.presenter]],
+  ['2026', 'Diago Academy', 'Structured courses, live training and mentorship, for Indian and international markets, with a risk-first approach.', [P.lectureHall, P.teamCelebrate, P.huddle]],
+]
+
+function Journey() {
+  const [i, setI] = useState(JOURNEY.length - 1), [y, t, d, ph] = JOURNEY[i]
+  return (
+    <section className="sec">
+      <div className="wrap">
+        <SecHead pill="Who We Are">From a First Chart <em>to a Full Academy.</em></SecHead>
+        <div className="tl">{JOURNEY.map(([yy], k) => <button key={yy} className={k === i ? 'on' : k < i ? 'past' : ''} onClick={() => setI(k)}><i /><span>{yy}</span></button>)}</div>
+        <div className="jr" key={i}>
+          <div className="jr-ph"><img src={img(ph[0], 700, 520)} alt="" /><img src={img(ph[1], 500, 500)} alt="" /><img src={img(ph[2], 500, 360)} alt="" /></div>
+          <div className="jr-tx"><b className="jr-y">{y}</b><h3>{t}</h3><p>{d}</p>
+            <div className="jr-nav"><button disabled={i === 0} onClick={() => setI(i - 1)}>← Previous</button><button disabled={i === JOURNEY.length - 1} onClick={() => setI(i + 1)}>Next →</button></div></div>
+        </div>
+        <p className="center muted" style={{ fontSize: 12.5, marginTop: 20 }}>Sample timeline and photos, to be replaced with the academy's real story.</p>
+      </div>
+    </section>
+  )
+}
 
 export function About() {
   useTitle('About')
   return (
     <>
-      <header className="phead stars"><div className="wrap">
-        <div className="crumbs-f"><Link to="/">Home</Link> › <b>About</b></div>
-        <span className="pill">About Diago</span>
-        <h1 style={{ marginTop: 16 }}>Make the Markets <em>Understandable.</em></h1>
-        <p>Diago Academy is a financial markets education initiative. We help learners build a clear understanding of Indian and international markets, from how exchanges work to analysis methods and risk awareness.</p>
-      </div></header>
+      <PageHero video={V.online} crumbs={[['/', 'Home'], [null, 'About Us']]} pill="About Diago"
+        title={<>Make the Markets<br /><em>Understandable.</em></>}
+        sub="Diago Academy is a financial markets education initiative. We help learners build a clear understanding of Indian and international markets, from how exchanges work to analysis methods and risk awareness."
+        cta={<Link to="/courses" className="btn btn-gold">Start Your Journey For Free <Arrow /></Link>} />
+      <Journey />
+      <StatsBand items={[['9', 'Structured courses'], ['62+', 'Video lessons'], ['11', 'Podcast episodes']]} />
       <section className="sec" style={{ background: 'var(--paper)' }}>
         <div className="wrap">
           <p className="manifesto rv">Our aim is to make learning <em>accessible, practical and relevant</em> <span className="dim">for beginners and for people who want to strengthen what they already know.</span></p>
@@ -23,9 +51,15 @@ export function About() {
           </div>
         </div>
       </section>
-      <section className="sec-sm"><div className="wrap" style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-        <Link to="/leadership" className="btn btn-line">Meet the Leadership</Link><Link to="/testimonials" className="btn btn-line">Read Testimonials</Link></div></section>
-      <section className="bigcta stars"><div className="wrap"><h2>Learn With <em>Us.</em></h2><p>Start with a free lesson from any course.</p><Link to="/courses" className="btn btn-ink">Explore Courses</Link></div></section>
+      <section className="sec">
+        <div className="wrap">
+          <SecHead pill="Our Team">The Team Behind <em>Diago Academy.</em></SecHead>
+          <TeamGrid />
+          <div className="center" style={{ marginTop: 36, display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}><Link to="/leadership" className="btn btn-gold">Our Leadership <Arrow /></Link><Link to="/testimonials" className="btn btn-line">Read Testimonials</Link></div>
+          <p className="center muted" style={{ fontSize: 12.5, marginTop: 16 }}>Sample photos, to be replaced with the team's own.</p>
+        </div>
+      </section>
+      <CtaBand />
     </>
   )
 }
@@ -80,32 +114,52 @@ export function Legal({ page }) {
   )
 }
 
+const CHAPTERS = [
+  ['Chapter 1', 'Losing Money the Usual Way', 'Like most new traders, our founder started with tips, forums and over-sized positions. The account shrank, and the lesson was clear: without a process, the market wins.', P.chartDark],
+  ['Chapter 2', 'Building a Process', 'Years of journaling every trade, studying price action and putting risk first turned scattered trades into a written, repeatable plan.', P.teamLaptop],
+  ['Chapter 3', 'Teaching What Works', 'Friends asked for help, study groups became workshops, and workshops became Diago Academy: structured, honest market education.', P.selfie2],
+]
 export function Leadership() {
   useTitle('Leadership')
   const people = api.getSiteContent().leadership || []
   return (
     <>
-      <header className="phead stars"><div className="wrap">
-        <div className="crumbs-f"><Link to="/">Home</Link> › <Link to="/about">About</Link> › <b>Leadership</b></div>
-        <span className="pill">Leadership</span>
-        <h1 style={{ marginTop: 16 }}>The People <em>Behind Diago.</em></h1>
-        <p>Profiles and photos will be added once confirmed by the academy.</p>
-      </div></header>
+      <section className="lhero stars">
+        <div className="wrap">
+          <div className="crumbs-f"><Link to="/">Home</Link> › <Link to="/about">About</Link> › <b>Leadership</b></div>
+          <div className="lh-grid">
+            <div className="rv">
+              <span className="pill">Founder</span>
+              <h1>The Educator Who Has <em>Actually Lived</em> What He Teaches.</h1>
+              <blockquote>“I didn't learn trading from a course. I learned it by losing money, journaling every mistake and building a process. Diago is the course I wish I had.”</blockquote>
+              <p>Our founder has spent years trading Indian and international markets and teaching others to do it with a risk-first mindset: position sizing before strategy, a written plan before every trade, and a journal after it.</p>
+              <Link to="/contact?topic=apply" className="btn btn-gold">Apply for 1-on-1 Mentorship <Arrow /></Link>
+            </div>
+            <div className="lh-ph rv"><img src={img(P.founder, 900, 1000)} alt="Founder" /><span className="ph-note">Sample photo</span></div>
+          </div>
+          <div className="lstats">{[['YouTube', '50K+'], ['Learners', '5,400+'], ['Live sessions', '300+'], ['Mentorship', 'OPEN']].map(([l, n]) => <div key={l}><span>{l}</span><b>{n}</b></div>)}</div>
+          <p className="muted" style={{ fontSize: 12, marginTop: 10 }}>Sample figures, to be confirmed by the academy.</p>
+        </div>
+      </section>
+      <section className="sec">
+        <div className="wrap">
+          <SecHead pill="Who Is Our Founder">Three Chapters. <em>One Real Story.</em></SecHead>
+          {CHAPTERS.map(([c, h, p, ph], i) => (
+            <div className={'chap rv' + (i % 2 ? ' rev' : '')} key={c}>
+              <div className="chap-ph"><img src={img(ph, 900, 640)} alt="" loading="lazy" /></div>
+              <div><h3><em>{c}:</em> {h}</h3><p>{p}</p></div>
+            </div>))}
+        </div>
+      </section>
       <section className="sec-sm"><div className="wrap">
-        <div className="lead-grid">{people.map(m => (
-          <div className="lcard rv" key={m.id}>
-            <div className="ph" style={{ background: `linear-gradient(160deg, ${m.color}, #0C0C0C)` }}>{m.name[0]}</div>
-            <h4>{m.name}</h4><span>{m.role}</span><p>{m.bio}</p>
-          </div>))}</div>
+        <SecHead pill="Leadership">The People <em>Behind Diago.</em></SecHead>
+        <TeamGrid people={(people.length ? people : TEAM.slice(0, 3)).map((m, i) => ({ name: m.name, role: m.role, photo: TEAM[i % TEAM.length].photo }))} />
       </div></section>
       <section className="sec" style={{ paddingTop: 20 }}><div className="wrap">
-        <div className="sh"><span className="pill">Faculty</span><h2>Our <em>Mentors</em></h2></div>
-        <div className="lead-grid">{api.getMentorsSync().map(m => (
-          <div className="lcard rv" key={m.id}>
-            <div className="ph" style={{ background: `linear-gradient(160deg, ${m.color}, #0C0C0C)` }}>{m.initial || m.name[0]}</div>
-            <h4>{m.name}</h4><span>{m.role}</span><p>{m.bio}</p>
-          </div>))}</div>
+        <SecHead pill="Faculty">Our <em>Mentors</em></SecHead>
+        <TeamGrid people={api.getMentorsSync().map((m, i) => ({ name: m.name, role: m.role, photo: TEAM[(i + 1) % TEAM.length].photo }))} />
       </div></section>
+      <CtaBand />
     </>
   )
 }
@@ -121,6 +175,7 @@ export function Testimonials() {
         <h1 style={{ marginTop: 16 }}>What Our <em>Learners Say.</em></h1>
         <p>Sample quotes and videos, to be replaced with real learner stories once collected with their permission.</p>
       </div></header>
+      <VideoTestimonials pill="Video Stories" />
       <section className="sec-sm"><div className="wrap">
         <div className="tcards" style={{ marginBottom: 40 }}>{t.map((q, i) => (
           <div className="tcard rv" key={i}>

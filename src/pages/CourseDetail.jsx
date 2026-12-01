@@ -4,7 +4,8 @@ import * as api from '../services/api'
 import { useApp } from '../context/AppContext'
 import { Art, CourseCard, inr, Loader, useTitle } from '../components/ui'
 import VideoPlayer from '../components/VideoPlayer'
-import { AdSlot } from '../components/Ads'
+import { ThreeThings, CtaBand } from '../components/Sections'
+import { courseMedia, img } from '../data/media'
 import NotFound from './NotFound'
 
 const AUDIENCE = {
@@ -42,8 +43,8 @@ export default function CourseDetail() {
           <div className="cdf-grid">
             <div>
               <div className="cdf-media">
-                {trailer ? <VideoPlayer src={c.trailerUrl} poster="/media/posters/trailer.jpg" autoPlay />
-                  : <><Art seed={c.id} w={960} h={600} n={40} /><button className="play" onClick={() => setTrailer(true)} aria-label="Play trailer"><span /><em>▶ Watch the course trailer</em></button></>}
+                {trailer ? <VideoPlayer src={courseMedia(c.id).video.src} poster={courseMedia(c.id).video.poster} autoPlay />
+                  : <><img className="cdf-img" src={c.thumbnail || img(courseMedia(c.id).photo, 1200, 750)} alt={c.title} /><button className="play" onClick={() => setTrailer(true)} aria-label="Play trailer"><span /><em>▶ Watch the course trailer</em></button></>}
               </div>
             </div>
             <aside>
@@ -135,7 +136,6 @@ export default function CourseDetail() {
             <ul className="dotl" style={{ marginBottom: 14 }}>{api.bundlesFor(c.id).map(b => <li key={b.id}>{b.title} · {inr(b.price)}</li>)}</ul>
             <Link to="/courses?type=bundle" className="btn btn-line btn-sm">View Bundles</Link>
           </div></div>}
-          <AdSlot type="box" style={{ marginTop: 18 }} />
         </aside>
       </section>
 
@@ -145,6 +145,8 @@ export default function CourseDetail() {
           <div className="cgrid">{others.map((o, i) => <CourseCard key={o.id} c={o} i={i} />)}</div>
         </div>
       </section>
+      <ThreeThings />
+      <CtaBand />
     </>
   )
 }
