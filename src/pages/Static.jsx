@@ -94,7 +94,7 @@ export function Leadership() {
       <section className="sec-sm"><div className="wrap">
         <div className="lead-grid">{people.map(m => (
           <div className="lcard rv" key={m.id}>
-            <div className="ph" style={{ background: `linear-gradient(160deg, ${m.color}, #070A17)` }}>{m.name[0]}</div>
+            <div className="ph" style={{ background: `linear-gradient(160deg, ${m.color}, #08100D)` }}>{m.name[0]}</div>
             <h4>{m.name}</h4><span>{m.role}</span><p>{m.bio}</p>
           </div>))}</div>
       </div></section>
@@ -102,7 +102,7 @@ export function Leadership() {
         <div className="sh"><span className="pill">Faculty</span><h2>Our <em>Mentors</em></h2></div>
         <div className="lead-grid">{api.getMentorsSync().map(m => (
           <div className="lcard rv" key={m.id}>
-            <div className="ph" style={{ background: `linear-gradient(160deg, ${m.color}, #070A17)` }}>{m.initial || m.name[0]}</div>
+            <div className="ph" style={{ background: `linear-gradient(160deg, ${m.color}, #08100D)` }}>{m.initial || m.name[0]}</div>
             <h4>{m.name}</h4><span>{m.role}</span><p>{m.bio}</p>
           </div>))}</div>
       </div></section>

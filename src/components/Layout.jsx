@@ -8,10 +8,10 @@ import { useReveal } from './ui'
 export function Mark({ size = 38 }) {
   return (
     <svg className="mark" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-      <defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7D95FF" /><stop offset="1" stopColor="#3550E8" /></linearGradient></defs>
+      <defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#A1DBC6" /><stop offset="1" stopColor="#0FB37A" /></linearGradient></defs>
       <circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#mk)" strokeWidth="2" />
       <line x1="15" y1="10" x2="15" y2="30" stroke="#fff" strokeWidth="1.5" /><rect x="12" y="15" width="6" height="10" rx="1" fill="#fff" />
-      <line x1="25" y1="8" x2="25" y2="27" stroke="#7D95FF" strokeWidth="1.5" /><rect x="22" y="11" width="6" height="11" rx="1" fill="url(#mk)" />
+      <line x1="25" y1="8" x2="25" y2="27" stroke="#A1DBC6" strokeWidth="1.5" /><rect x="22" y="11" width="6" height="11" rx="1" fill="url(#mk)" />
     </svg>
   )
 }
@@ -53,6 +53,7 @@ function Nav() {
             {user
               ? <Link to="/dashboard" className="avatar" title="My learning">{user.name[0].toUpperCase()}</Link>
               : <Link to="/login" className="nav-login hide-m">Login</Link>}
+            <Link to="/admin/login" className="nav-lock" title="Admin login" aria-label="Admin login"><LockIcon /></Link>
             <button className="burger" onClick={() => setOpen(true)} aria-label="Open menu"><i /><i /></button>
           </div>
         </div>
@@ -70,6 +71,10 @@ function Nav() {
   )
 }
 
+function LockIcon() {
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" /><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" /></svg>
+}
+
 function Footer() {
   const col = (title, links) => <div><h5>{title}</h5><ul>{links.map(([to, l]) => <li key={to}><Link to={to}>{l}</Link></li>)}</ul></div>
   return (
@@ -84,7 +89,7 @@ function Footer() {
           {col('About', [['/about', 'About Diago'], ['/leadership', 'Leadership'], ['/testimonials', 'Testimonials'], ['/contact', 'Contact']])}
           {col('Courses', [['/courses', 'All courses'], ['/courses?type=bundle', 'Bundles'], ['/live', 'Live training'], ['/podcast', 'Podcast']])}
           {col('Join Us?', [['/careers', 'Careers'], ['/contact?topic=advertise', 'Advertise with us'], ['/blog', 'Blogs']])}
-          {col('Terms & Policy', [['/terms', 'Terms of use'], ['/privacy', 'Privacy policy'], ['/disclaimer', 'Risk disclaimer'], ['/admin/login', 'Staff login']])}
+          {col('Terms & Policy', [['/terms', 'Terms of use'], ['/privacy', 'Privacy policy'], ['/disclaimer', 'Risk disclaimer']])}
         </div>
         <div className="disc">
           <p><b style={{ color: 'var(--bone)', fontWeight: 600 }}>Educational disclaimer.</b> Content on this website is for general educational purposes only. It is not investment advice, a recommendation, a solicitation or a promise of returns. Financial markets involve risk, including possible loss of capital. Course outlines, schedules and fees shown are indicative and must be confirmed by Diago Academy.</p>
@@ -138,8 +143,14 @@ export default function Layout() {
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   useReveal()
   const bare = pathname.startsWith('/learn')
+  useEffect(() => {
+    const bar = document.querySelector('.sprog'); if (!bar) return
+    const f = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%' }
+    f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f)
+  }, [pathname])
   return (
     <>
+      <div className="sprog" aria-hidden="true" />
       <Nav />
       <main><Outlet /></main>
       {!bare && <Footer />}

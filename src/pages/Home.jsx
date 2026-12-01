@@ -4,6 +4,7 @@ import * as api from '../services/api'
 import { Art, CourseCard, EpisodeCard, Scroller, Arrow, inr, useTitle } from '../components/ui'
 import { AdSlot } from '../components/Ads'
 import VideoPlayer from '../components/VideoPlayer'
+import { LiveTicker, LiveChart, RiskCalc, PatternExplorer, MarketClock, VideoBento, CountUp, Tilt, useSpotlight } from '../components/Interactive'
 
 const SLIDES = [
   { h: <>The Path From<br /><em>Zero to Your First</em> Informed<br />Trade.</>, p: 'Structured courses, live sessions with market educators and honest conversations with traders, for Indian and international markets.', cta: ['Start Your Journey For Free', '/signup'] },
@@ -28,6 +29,14 @@ export default function Home() {
   const minPrice = l => l.length ? Math.min(...l.map(c => c.price)) : 0
   const featured = courses.slice(0, 3)
   const S = SLIDES[slide]
+  const spot = useSpotlight()
+  const BENTO = [
+    { src: '/media/videos/chart-replay.mp4', poster: '/media/posters/chart-replay.jpg', tag: 'Recorded lessons', title: 'Replay real charts, bar by bar', sub: 'Entries, stops and targets planned before the trade' },
+    { src: '/media/videos/classroom-loop.mp4', poster: '/media/posters/classroom-loop.jpg', tag: 'Live training', title: 'Live classes with market educators', sub: 'Ask questions, see charts marked up in real time' },
+    { src: '/media/videos/heatmap-loop.mp4', poster: '/media/posters/heatmap-loop.jpg', tag: 'Market reading', title: 'Read the whole market at a glance', sub: 'Sectors, breadth and leaders' },
+    { src: '/media/videos/desk-loop.mp4', poster: '/media/posters/desk-loop.jpg', tag: 'Trading desk', title: 'Build your own trading workspace', sub: 'Charts, depth and sector views' },
+    { src: '/media/videos/podcast-1.mp4', poster: '/media/posters/podcast-1.jpg', tag: 'Podcast', title: 'Conversations with traders', sub: 'Wins, losses and lessons' },
+  ]
   const WWD = [
     ['Risk-First, Not Tip-Driven', 'Every course starts with protecting capital: position sizing, stop-losses and how much you can afford to lose. Strategy comes after.'],
     ['Taught on Real Charts', 'Concepts are shown on real NSE, BSE, forex and commodity charts, not just slides, so you see how ideas behave in live markets.'],
@@ -36,16 +45,35 @@ export default function Home() {
 
   return (
     <>
-      {/* ═══ HERO (rotating slides) ═══ */}
-      <section className="fhero">
-        <video src="/media/videos/hero-loop.mp4" autoPlay muted loop playsInline poster="/media/posters/hero-loop.jpg" />
-        <div className="in" key={slide}>
-          <h1>{S.h}</h1>
-          <p>{S.p}</p>
-          <div className="btns"><Link to={S.cta[1]} className="btn btn-ink">{S.cta[0]}</Link></div>
+      {/* ═══ HERO ═══ */}
+      <section className="fhero fhero2" ref={spot}>
+        <video className="bgv" src="/media/videos/hero-loop.mp4" autoPlay muted loop playsInline poster="/media/posters/hero-loop.jpg" />
+        <div className="spot" aria-hidden="true" />
+        <div className="orb o1" aria-hidden="true" /><div className="orb o2" aria-hidden="true" />
+        <div className="wrap h2grid">
+          <div className="in" key={slide}>
+            <span className="pill"><i className="pulse" />India's risk-first trading academy</span>
+            <h1>{S.h}</h1>
+            <p>{S.p}</p>
+            <div className="btns"><Link to={S.cta[1]} className="btn btn-ink">{S.cta[0]} <Arrow /></Link><Link to="/courses" className="btn btn-line">Browse Courses</Link></div>
+            <div className="hero-proof">
+              <div><CountUp to={courses.length || 12} /><span>Courses</span></div>
+              <div><CountUp to={courses.reduce((n, c) => n + c.lessonCount, 0) || 90} suffix="+" /><span>Lessons</span></div>
+              <div><CountUp to={eps.length || 8} /><span>Podcast episodes</span></div>
+            </div>
+            <div className="dots">{SLIDES.map((_, i) => <button key={i} className={i === slide ? 'on' : ''} onClick={() => setSlide(i)} aria-label={`Slide ${i + 1}`} />)}</div>
+          </div>
+          <div className="h2vis">
+            <Tilt className="h2frame" max={6}>
+              <video src="/media/videos/desk-loop.mp4" autoPlay muted loop playsInline poster="/media/posters/desk-loop.jpg" />
+            </Tilt>
+            <div className="fcard fc-chart"><LiveChart compact height={150} /></div>
+            <div className="fcard fc-live"><span className="live-dot">LIVE</span><b>Price Action Batch</b><small>Session 7 · 132 learners</small></div>
+            <div className="fcard fc-risk"><span className="ic">🛡</span><div><b>1% rule</b><small>Risk-first, always</small></div></div>
+          </div>
         </div>
-        <div className="dots">{SLIDES.map((_, i) => <button key={i} className={i === slide ? 'on' : ''} onClick={() => setSlide(i)} aria-label={`Slide ${i + 1}`} />)}</div>
       </section>
+      <LiveTicker />
 
       {/* ═══ MARKETS MARQUEE ═══ */}
       <section className="marquee">
@@ -90,14 +118,35 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ═══ VIDEO BENTO ═══ */}
+      <section className="sec" style={{ paddingTop: 40 }}>
+        <div className="wrap">
+          <div className="sh rv"><span className="pill">Inside Diago</span><h2>See How We <em>Teach.</em></h2><p>Hover to preview, tap to watch.</p></div>
+          <VideoBento items={BENTO} />
+        </div>
+      </section>
+
+      {/* ═══ INTERACTIVE LAB ═══ */}
+      <section className="sec lab stars">
+        <div className="wrap">
+          <div className="sh rv"><span className="pill">Try It Now</span><h2>Learn by <em>Doing,</em> Right Here.</h2><p>A taste of the Diago classroom. Switch instruments and timeframes, hover the candles, then test your pattern reading.</p></div>
+          <div className="lab-grid">
+            <div className="lab-card rv"><LiveChart height={320} /></div>
+            <div className="lab-card rv"><PatternExplorer /></div>
+          </div>
+        </div>
+      </section>
+
       {/* ═══ NUMBERS ═══ */}
       <section className="sec-sm wm left">
         <div className="wrap">
           <div className="sh rv"><span className="pill">Facts &amp; Figures</span><h2>The Academy <em>in Numbers</em></h2></div>
-          <div className="nums stars rv">
-            <div><b>{courses.length}</b><span>Courses across Indian &amp; global markets</span></div>
-            <div><b>{courses.reduce((n, c) => n + c.lessonCount, 0)}+</b><span>Video lessons</span></div>
-            <div><b>{eps.length}</b><span>Podcast episodes with traders</span></div>
+          <div className="nums nums-v rv">
+            <video src="/media/videos/heatmap-loop.mp4" autoPlay muted loop playsInline poster="/media/posters/heatmap-loop.jpg" />
+            <div><CountUp to={courses.length} /><span>Courses across Indian &amp; global markets</span></div>
+            <div><CountUp to={courses.reduce((n, c) => n + c.lessonCount, 0)} suffix="+" /><span>Video lessons</span></div>
+            <div><CountUp to={eps.length} /><span>Podcast episodes with traders</span></div>
+            <div><CountUp to={6} /><span>Markets: equity, F&amp;O, forex, gold, crude, global</span></div>
           </div>
         </div>
       </section>
@@ -107,27 +156,27 @@ export default function Home() {
         <div className="wrap">
           <div className="sh rv"><span className="pill">Curated Plans</span><h2>Three Formats. <em>Pick Yours.</em></h2></div>
           <div className="plans">
-            <div className="plan rv">
+            <Tilt className="plan rv">
               <h3>Recorded Courses</h3><div className="lbl">Learn at your own pace</div>
               <div className="amt">{inr(minPrice(recorded))}<small>onwards</small></div>
               <h4>Learn by Watching</h4>
               <ul><li>Short, focused video lessons</li><li>First lesson of every course free</li><li>Lifetime access, watch on any device</li><li>Save more with bundles</li></ul>
               <Link to="/courses?type=recorded" className="btn btn-ink btn-sm">Select Option</Link>
-            </div>
-            <div className="plan feat rv">
+            </Tilt>
+            <Tilt className="plan feat rv">
               <h3>Live Training</h3><div className="lbl">Learn with a mentor · most popular</div>
               <div className="amt">{inr(minPrice(liveC))}<small>onwards</small></div>
               <h4>Learn by Doing</h4>
               <ul><li>Live batches with market educators</li><li>Ask questions in real time</li><li>Recordings after every session</li><li>Free open sessions every month</li></ul>
               <Link to="/live" className="btn btn-white btn-sm">Select Option</Link>
-            </div>
-            <div className="plan rv">
+            </Tilt>
+            <Tilt className="plan rv">
               <h3>The Diago Podcast</h3><div className="lbl">Learn from traders</div>
               <div className="amt">Free</div>
               <h4>Learn by Listening</h4>
               <ul><li>Candid conversations with traders</li><li>Wins, losses and lessons learned</li><li>New episodes every season</li><li>Save episodes to watch later</li></ul>
               <Link to="/podcast" className="btn btn-ink btn-sm">Select Option</Link>
-            </div>
+            </Tilt>
           </div>
         </div>
       </section>
@@ -142,7 +191,28 @@ export default function Home() {
                 <button onClick={() => setAcc(i)} aria-expanded={acc === i}>{t}<span className="ar">↗</span></button>
                 {acc === i && <div className="body">{d}</div>}
               </div>))}</div>
-            <div className="img rv"><video key={acc} src={`/media/videos/lesson-${acc + 4}.mp4`} autoPlay muted loop playsInline poster={`/media/posters/lesson-${acc + 4}.jpg`} /></div>
+            <div className="img rv"><video key={acc} src={['/media/videos/chart-replay.mp4', '/media/videos/classroom-loop.mp4', '/media/videos/globe-loop.mp4'][acc]} autoPlay muted loop playsInline poster={['/media/posters/chart-replay.jpg', '/media/posters/classroom-loop.jpg', '/media/posters/globe-loop.jpg'][acc]} /></div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ RISK CALCULATOR ═══ */}
+      <section className="sec" style={{ paddingTop: 40 }}>
+        <div className="wrap">
+          <div className="sh rv"><span className="pill">Risk-First Toolkit</span><h2>How Much Should You <em>Buy?</em></h2><p>The first thing every Diago learner masters. Move the sliders and see your position size, max loss and target update live.</p></div>
+          <div className="rv"><RiskCalc /></div>
+        </div>
+      </section>
+
+      {/* ═══ GLOBAL SESSIONS ═══ */}
+      <section className="sec globe-sec">
+        <div className="wrap globe-grid">
+          <div className="globe-v rv"><video src="/media/videos/globe-loop.mp4" autoPlay muted loop playsInline poster="/media/posters/globe-loop.jpg" /></div>
+          <div className="rv">
+            <span className="pill">Global Markets</span>
+            <h2>Which Markets Are <em>Open Right Now?</em></h2>
+            <p className="muted" style={{ margin: '14px 0 22px' }}>We teach Indian and international markets, so you learn when each session matters and how they move together.</p>
+            <MarketClock />
           </div>
         </div>
       </section>
@@ -228,6 +298,7 @@ export default function Home() {
 
       {/* ═══ CTA ═══ */}
       <section className="bigcta stars">
+        <video className="bgv" src="/media/videos/desk-loop.mp4" autoPlay muted loop playsInline poster="/media/posters/desk-loop.jpg" />
         <div className="wrap">
           <h2 className="rv">Place Your First Informed Trade —<br /><em>in 90 Days.</em></h2>
           <p>Apply for 1-on-1 mentorship and build a trading plan with a market educator. Limited spots each batch.</p>

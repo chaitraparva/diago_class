@@ -61,7 +61,7 @@ export function BlogPost() {
         <article>
           <div className="cover"><Art seed={b.id} w={1200} h={525} n={60} /></div>
           <div className="prose">
-            <p style={{ fontSize: 19, color: '#DDE2F2' }}>{b.excerpt}</p>
+            <p style={{ fontSize: 19, color: '#E3ECE9' }}>{b.excerpt}</p>
             {b.body.map((para, i) => <p key={i}>{para}</p>)}
             {b.body.length > 2 && <AdSlot style={{ margin: '32px 0' }} />}
             <p style={{ fontSize: 13.5, color: 'var(--mute)', borderTop: '1px solid var(--line)', paddingTop: 18, marginTop: 32 }}>This article is for education only and is not investment advice. Markets involve risk, including possible loss of capital.</p>
