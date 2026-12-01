@@ -20,7 +20,7 @@ export default function CourseDetail() {
   useTitle(c?.title)
   if (c === undefined) return <Loader />
   if (!c) return <NotFound />
-  const owned = api.isEnrolled(c.id), mentor = api.getMentorSync(c.mentorId) || { name: 'Mentor', role: '', color: '#0FB37A' }
+  const owned = api.isEnrolled(c.id), mentor = api.getMentorSync(c.mentorId) || { name: 'Mentor', role: '', color: '#BA962C' }
   const first = c.modules[0]?.lessons[0]
   const prog = api.getProgress(c.id), done = prog.completed.length, pct = Math.round(done / Math.max(1, c.lessonCount) * 100)
   const wished = user && api.getWishlist().includes(c.id), carted = api.inCart(c.id)
@@ -108,7 +108,7 @@ export default function CourseDetail() {
 
           {tab === 'reviews' && <div className="reviews">
             <p className="muted" style={{ fontSize: 14 }}>Reviews from enrolled learners will appear here. The examples below are placeholders.</p>
-            {api.getSiteContent().testimonials.map((t, i) => <div className="rv-c" key={i}><div className="stars-r">★★★★★</div><p style={{ margin: '8px 0', color: '#E3ECE9' }}>{t.quote}</p><span className="muted" style={{ fontSize: 13 }}>{t.name} · sample review</span></div>)}
+            {api.getSiteContent().testimonials.map((t, i) => <div className="rv-c" key={i}><div className="stars-r">★★★★★</div><p style={{ margin: '8px 0', color: '#E8E8E8' }}>{t.quote}</p><span className="muted" style={{ fontSize: 13 }}>{t.name} · sample review</span></div>)}
           </div>}
 
           {tab === 'qa' && <div className="qa">

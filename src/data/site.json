@@ -1,80 +1,95 @@
 {
- "faqs": [
-  {
-   "q": "Do I need prior market knowledge?",
-   "a": "No. Foundation courses start from zero. Intermediate and specialised courses assume familiarity with the basics."
+  "faqs": [
+    {
+      "q": "Do I need prior market knowledge?",
+      "a": "No. Foundation courses start from zero. Intermediate and specialised courses assume familiarity with the basics."
+    },
+    {
+      "q": "What's the difference between live and recorded?",
+      "a": "Live training runs in scheduled batches where you can ask questions in real time. Recorded courses can be watched any time, at your own pace."
+    },
+    {
+      "q": "Is the podcast free?",
+      "a": "Yes. Podcast episodes are free to watch with a free account."
+    },
+    {
+      "q": "Can I preview a course before buying?",
+      "a": "Yes. The first lesson of every course is a free preview."
+    },
+    {
+      "q": "Will I receive a certificate?",
+      "a": "Certificate availability depends on the programme. Please confirm with the academy before enrolling."
+    },
+    {
+      "q": "Do you give trading tips?",
+      "a": "No. Diago Academy is for education and market understanding. We do not give trade calls, guaranteed returns or personalised investment advice."
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "A structured way to understand Indian and international markets. The lessons are short and easy to follow.",
+      "name": "Sample learner",
+      "course": "Stock Market Foundations"
+    },
+    {
+      "quote": "The candlestick course finally made charts make sense to me.",
+      "name": "Sample learner",
+      "course": "Candlestick Trading Mastery"
+    },
+    {
+      "quote": "I like that every lesson starts with risk. It changed how I think about trading.",
+      "name": "Sample learner",
+      "course": "Capital & Risk Management"
+    },
+    {
+      "quote": "The risk calculator lessons changed how I size every trade. I finally stopped over-trading.",
+      "name": "Sample learner",
+      "course": "Capital & Risk Management"
+    },
+    {
+      "quote": "Live batches feel like a real classroom. The mentor marks up charts and answers every question.",
+      "name": "Sample learner",
+      "course": "Technical Analysis Pro"
+    },
+    {
+      "quote": "I listen to the podcast on my commute. Hearing real traders talk about losses was eye-opening.",
+      "name": "Sample listener",
+      "course": "The Diago Podcast"
+    }
+  ],
+  "contact": {
+    "email": "To be confirmed",
+    "phone": "To be confirmed",
+    "address": "To be confirmed"
   },
-  {
-   "q": "What's the difference between live and recorded?",
-   "a": "Live training runs in scheduled batches where you can ask questions in real time. Recorded courses can be watched any time, at your own pace."
-  },
-  {
-   "q": "Is the podcast free?",
-   "a": "Yes. Podcast episodes are free to watch with a free account."
-  },
-  {
-   "q": "Can I preview a course before buying?",
-   "a": "Yes. The first lesson of every course is a free preview."
-  },
-  {
-   "q": "Will I receive a certificate?",
-   "a": "Certificate availability depends on the programme. Please confirm with the academy before enrolling."
-  },
-  {
-   "q": "Do you give trading tips?",
-   "a": "No. Diago Academy is for education and market understanding. We do not give trade calls, guaranteed returns or personalised investment advice."
-  }
- ],
- "testimonials": [
-  {
-   "quote": "A structured way to understand Indian and international markets. The lessons are short and easy to follow.",
-   "name": "Sample learner",
-   "course": "Stock Market Foundations"
-  },
-  {
-   "quote": "The candlestick course finally made charts make sense to me.",
-   "name": "Sample learner",
-   "course": "Candlestick Trading Mastery"
-  },
-  {
-   "quote": "I like that every lesson starts with risk. It changed how I think about trading.",
-   "name": "Sample learner",
-   "course": "Capital & Risk Management"
-  }
- ],
- "contact": {
-  "email": "To be confirmed",
-  "phone": "To be confirmed",
-  "address": "To be confirmed"
- },
- "leadership": [
-  {
-   "id": "founder",
-   "name": "Founder",
-   "role": "Founder & Director",
-   "bio": "Profile and photo to be added once confirmed.",
-   "color": "#3C5BFF"
-  },
-  {
-   "id": "head-academics",
-   "name": "Head of Academics",
-   "role": "Curriculum & faculty",
-   "bio": "Profile and photo to be added once confirmed.",
-   "color": "#1F8A5B"
-  },
-  {
-   "id": "head-content",
-   "name": "Head of Content",
-   "role": "Podcast & video",
-   "bio": "Profile and photo to be added once confirmed.",
-   "color": "#9A4A3F"
-  },
-  {
-   "id": "head-ops",
-   "name": "Head of Operations",
-   "role": "Learner success",
-   "bio": "Profile and photo to be added once confirmed.",
-   "color": "#A8884B"
-  }
- ]
+  "leadership": [
+    {
+      "id": "founder",
+      "name": "Founder",
+      "role": "Founder & Director",
+      "bio": "Profile and photo to be added once confirmed.",
+      "color": "#3C5BFF"
+    },
+    {
+      "id": "head-academics",
+      "name": "Head of Academics",
+      "role": "Curriculum & faculty",
+      "bio": "Profile and photo to be added once confirmed.",
+      "color": "#1F8A5B"
+    },
+    {
+      "id": "head-content",
+      "name": "Head of Content",
+      "role": "Podcast & video",
+      "bio": "Profile and photo to be added once confirmed.",
+      "color": "#9A4A3F"
+    },
+    {
+      "id": "head-ops",
+      "name": "Head of Operations",
+      "role": "Learner success",
+      "bio": "Profile and photo to be added once confirmed.",
+      "color": "#A8884B"
+    }
+  ]
 }

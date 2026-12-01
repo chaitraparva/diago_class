@@ -8,10 +8,10 @@ import { useReveal } from './ui'
 export function Mark({ size = 38 }) {
   return (
     <svg className="mark" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-      <defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#A1DBC6" /><stop offset="1" stopColor="#0FB37A" /></linearGradient></defs>
+      <defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#C9C4B3" /><stop offset="1" stopColor="#BA962C" /></linearGradient></defs>
       <circle cx="20" cy="20" r="18.5" fill="none" stroke="url(#mk)" strokeWidth="2" />
       <line x1="15" y1="10" x2="15" y2="30" stroke="#fff" strokeWidth="1.5" /><rect x="12" y="15" width="6" height="10" rx="1" fill="#fff" />
-      <line x1="25" y1="8" x2="25" y2="27" stroke="#A1DBC6" strokeWidth="1.5" /><rect x="22" y="11" width="6" height="11" rx="1" fill="url(#mk)" />
+      <line x1="25" y1="8" x2="25" y2="27" stroke="#C9C4B3" strokeWidth="1.5" /><rect x="22" y="11" width="6" height="11" rx="1" fill="url(#mk)" />
     </svg>
   )
 }

@@ -310,7 +310,7 @@ function MentorsAdmin(p) {
     prepare={m => ({ ...m, initial: (m.name || '?')[0].toUpperCase() })}
     columns={[['Mentor', m => <span className="adm-mentor"><i style={{ background: m.color }}>{(m.name || '?')[0]}</i><b>{m.name}</b></span>], ['Role', m => m.role]]}
     fields={[{ k: 'name', label: 'Name', required: true }, { k: 'role', label: 'Speciality' }, { k: 'color', label: 'Avatar colour', type: 'color' }, { k: 'bio', label: 'Bio', type: 'textarea' }]}
-    blank={{ name: '', role: '', color: '#1F8A5B', bio: '' }} />
+    blank={{ name: '', role: '', color: '#BA962C', bio: '' }} />
 }
 
 /* ═════════════ BLOGS & CAREERS ═════════════ */

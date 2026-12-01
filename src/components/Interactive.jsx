@@ -105,16 +105,16 @@ export function LiveChart({ compact = false, height = 300 }) {
     g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1
     for (let i = 0; i < 5; i++) { const y = 6 + i * (ch - 6) / 4; g.beginPath(); g.moveTo(0, y); g.lineTo(W - pr, y); g.stroke() }
     // ema
-    let e = all[0].c; g.beginPath(); all.forEach((d, i) => { e = d.c * .15 + e * .85; const x = i * step + step / 2; i ? g.lineTo(x, Y(e)) : g.moveTo(x, Y(e)) }); g.strokeStyle = '#FFC43D'; g.lineWidth = 1.6; g.stroke()
+    let e = all[0].c; g.beginPath(); all.forEach((d, i) => { e = d.c * .15 + e * .85; const x = i * step + step / 2; i ? g.lineTo(x, Y(e)) : g.moveTo(x, Y(e)) }); g.strokeStyle = '#E8E8E8'; g.lineWidth = 1.6; g.stroke()
     all.forEach((d, i) => {
-      const x = i * step + step / 2, up = d.c >= d.o, col = up ? '#14D18F' : '#FF4D5E'
+      const x = i * step + step / 2, up = d.c >= d.o, col = up ? '#BA962C' : '#7A7A7A'
       g.strokeStyle = col; g.lineWidth = 1; g.beginPath(); g.moveTo(x, Y(d.h)); g.lineTo(x, Y(d.l)); g.stroke()
       g.fillStyle = col; const bw = Math.max(2, step * .62); g.fillRect(x - bw / 2, Y(Math.max(d.o, d.c)), bw, Math.max(1.5, Math.abs(Y(d.o) - Y(d.c))))
       g.globalAlpha = .28; g.fillRect(x - bw / 2, H - d.v * vh, bw, d.v * vh); g.globalAlpha = 1
     })
-    const L = all[all.length - 1], ly = Y(L.c), lc = L.c >= L.o ? '#14D18F' : '#FF4D5E'
+    const L = all[all.length - 1], ly = Y(L.c), lc = L.c >= L.o ? '#BA962C' : '#7A7A7A'
     g.setLineDash([3, 3]); g.strokeStyle = lc; g.beginPath(); g.moveTo(0, ly); g.lineTo(W - pr, ly); g.stroke(); g.setLineDash([])
-    g.fillStyle = lc; g.fillRect(W - pr + 2, ly - 10, pr - 2, 20); g.fillStyle = '#03130C'; g.font = '600 11px Roboto, sans-serif'
+    g.fillStyle = lc; g.fillRect(W - pr + 2, ly - 10, pr - 2, 20); g.fillStyle = '#0B0B0B'; g.font = '600 11px Roboto, sans-serif'
     g.fillText(fmt(L.c, L.c < 100 ? 3 : 1), W - pr + 6, ly + 4)
     if (hover) {
       g.strokeStyle = 'rgba(255,255,255,.35)'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(hover.x, 0); g.lineTo(hover.x, H); g.moveTo(0, hover.y); g.lineTo(W - pr, hover.y); g.stroke(); g.setLineDash([])
@@ -209,13 +209,13 @@ export function PatternExplorer() {
           <svg viewBox="0 0 240 200" key={P.n + quiz + q}>
             {[40, 80, 120, 160].map(y => <line key={y} x1="0" x2="240" y1={y} y2={y} stroke="rgba(255,255,255,.06)" />)}
             {P.c.map(([o, h, l, c], k) => {
-              const vals = P.c.flat(), mn = Math.min(...vals), mx = Math.max(...vals), Yv = v => 180 - (v - mn) / (mx - mn) * 160, X = 50 + k * 70, up = c >= o, col = k === 2 ? (up ? '#14D18F' : '#FF4D5E') : (up ? 'rgba(20,209,143,.45)' : 'rgba(255,77,94,.45)')
+              const vals = P.c.flat(), mn = Math.min(...vals), mx = Math.max(...vals), Yv = v => 180 - (v - mn) / (mx - mn) * 160, X = 50 + k * 70, up = c >= o, col = k === 2 ? (up ? '#BA962C' : '#7A7A7A') : (up ? 'rgba(186, 150, 44,.45)' : 'rgba(122,122,122,.45)')
               return <g key={k} className="px-c" style={{ animationDelay: `${k * .18}s` }}>
                 <line x1={X} x2={X} y1={Yv(h)} y2={Yv(l)} stroke={col} strokeWidth="3" />
                 <rect x={X - 18} width="36" y={Yv(Math.max(o, c))} height={Math.max(4, Math.abs(Yv(o) - Yv(c)))} rx="3" fill={col} />
               </g>
             })}
-            {(!quiz || ans) && <circle cx="190" cy="100" r="70" fill="none" stroke="#FFC43D" strokeWidth="2" strokeDasharray="6 5" className="px-ring" />}
+            {(!quiz || ans) && <circle cx="190" cy="100" r="70" fill="none" stroke="#E8E8E8" strokeWidth="2" strokeDasharray="6 5" className="px-ring" />}
           </svg>
         </div>
         <div className="px-info">
@@ -295,4 +295,150 @@ export function useSpotlight() {
     el.addEventListener('mousemove', m); return () => el.removeEventListener('mousemove', m)
   }, [])
   return ref
+}
+
+/* ═════════ Reference-style interactions (gold) ═════════ */
+
+/* Scroll-linked rise: element tilts back and straightens as you scroll */
+export function ScrollRise({ children, className = '' }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const el = ref.current; if (!el) return; let raf
+    const f = () => {
+      raf = null; const r = el.getBoundingClientRect(), vh = innerHeight
+      const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * .9)))
+      el.style.setProperty('--rx', `${(1 - p) * 26}deg`); el.style.setProperty('--sc', `${.86 + p * .14}`); el.style.setProperty('--ty', `${(1 - p) * 40}px`); el.style.setProperty('--op', `${.35 + p * .65}`)
+    }
+    const on = () => { raf ??= requestAnimationFrame(f) }
+    f(); addEventListener('scroll', on, { passive: true }); addEventListener('resize', on)
+    return () => { removeEventListener('scroll', on); removeEventListener('resize', on) }
+  }, [])
+  return <div className={'srise ' + className}><div ref={ref} className="srise-in">{children}</div></div>
+}
+
+/* Platform mock for the hero */
+const WATCH = [['NIFTY 50', 24320.5], ['BANKNIFTY', 52240.8], ['SENSEX', 80115.2], ['GOLD', 76840], ['SILVER', 91250], ['USD/INR', 84.62], ['CRUDE', 5920]]
+export function PlatformMock() {
+  const [rows, setRows] = useState(() => WATCH.map(([n, p]) => ({ n, p, b: p, d: 0 })))
+  useEffect(() => {
+    const t = setInterval(() => setRows(rs => rs.map(r => { const p = r.p * (1 + (Math.random() - .5) * .0014); return { ...r, p, d: Math.random() < .5 ? 0 : p > r.p ? 1 : -1 } })), 1100)
+    return () => clearInterval(t)
+  }, [])
+  return (
+    <div className="pmock">
+      <div className="pm-top">
+        <span className="pm-dots"><i /><i /><i /></span>
+        <span className="pm-search">⌕ Search instruments</span>
+        <span className="pm-tabs"><b>Chart</b><span>Journal</span><span>Risk</span><span>Lessons</span></span>
+        <span className="pm-user">Learner · Demo</span>
+      </div>
+      <div className="pm-body">
+        <aside className="pm-watch">
+          <div className="pm-h">Watchlist</div>
+          {rows.map(r => { const ch = (r.p / r.b - 1) * 100; return (
+            <div key={r.n} className={'pm-row ' + (r.d > 0 ? 'fu' : r.d < 0 ? 'fd' : '')}>
+              <span>{r.n}</span><b>{fmt(r.p, r.b < 100 ? 3 : 1)}</b><em className={ch >= 0 ? 'up' : 'dn'}>{ch >= 0 ? '+' : ''}{ch.toFixed(2)}%</em>
+            </div>) })}
+        </aside>
+        <div className="pm-chart"><LiveChart height={250} /></div>
+        <aside className="pm-side">
+          <div className="pm-h">Today's lesson</div>
+          <div className="pm-lesson"><span className="live-dot">LIVE</span><b>Price action: breakout & retest</b><small>Market Educator · 7:00 PM</small><div className="pm-prog"><i style={{ width: '62%' }} /></div></div>
+          <div className="pm-h" style={{ marginTop: 14 }}>Risk check</div>
+          <div className="pm-risk"><span>Risk / trade</span><b>1.0%</b></div>
+          <div className="pm-risk"><span>Reward : risk</span><b>2.0R</b></div>
+          <div className="pm-risk"><span>Journal streak</span><b>12 days</b></div>
+        </aside>
+      </div>
+    </div>
+  )
+}
+
+/* Learning paths (like the reference's funding programs) */
+const PATHS = {
+  Recorded: [
+    { t: 'Foundations', ph: 'Phase 1', d: 'How markets work, reading charts and protecting your capital before you place a trade.', bars: [['Lessons', 30, '30+'], ['Practice charts', 45, '45%'], ['Risk basics', 80, 'Core'], ['Pace', 100, 'Your own']] },
+    { t: 'Strategy', ph: 'Phase 2', d: 'Price action, candlestick patterns and building a simple, written trading plan you can test.', bars: [['Lessons', 55, '40+'], ['Practice charts', 70, '70%'], ['Risk basics', 90, 'Applied'], ['Pace', 100, 'Your own']], feat: true },
+    { t: 'Mastery', ph: 'Phase 3', d: 'Derivatives, multi-market analysis and reviewing your own trades with a journal.', bars: [['Lessons', 75, '50+'], ['Practice charts', 90, '90%'], ['Risk basics', 100, 'Advanced'], ['Pace', 100, 'Your own']] },
+  ],
+  'Live Training': [
+    { t: 'Open Session', ph: 'Step 1', d: 'Join a free live session, meet a market educator and see how a Diago class runs.', bars: [['Live hours', 10, '1 hr'], ['Q&A time', 40, '20 min'], ['Batch size', 100, 'Open'], ['Recording', 100, 'Yes']] },
+    { t: 'Live Batch', ph: 'Step 2', d: 'A multi-week batch with a mentor: live charts, homework and questions answered in real time.', bars: [['Live hours', 70, '20+ hrs'], ['Q&A time', 80, 'Every class'], ['Batch size', 40, '40 seats'], ['Recording', 100, 'Yes']], feat: true },
+    { t: '1-on-1 Mentorship', ph: 'Step 3', d: 'Build and review your personal trading plan with a market educator. Limited spots each batch.', bars: [['Live hours', 90, 'Custom'], ['Q&A time', 100, 'Unlimited'], ['Batch size', 8, '1 learner'], ['Recording', 100, 'Yes']] },
+  ],
+}
+export function PathCards({ onPick }) {
+  const [tab, setTab] = useState('Recorded'), ref = useRef(null), seen = useInView(ref, .2)
+  return (
+    <div ref={ref} className={'paths' + (seen ? ' in' : '')}>
+      <div className="pt-tabs">{Object.keys(PATHS).map(k => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{k}</button>)}</div>
+      <div className="pt-grid" key={tab}>{PATHS[tab].map((p, i) => (
+        <div key={p.t} className={'pt-card' + (p.feat ? ' feat' : '')} style={{ animationDelay: `${i * .08}s` }}>
+          <div className="pt-head"><span>{p.t}</span></div>
+          <div className="pt-body">
+            <div className="pt-ph">{p.ph}</div>
+            <p>{p.d}</p>
+            {p.bars.map(([l, v, lab], k) => (
+              <div className="pt-bar" key={l}><div className="pt-l"><i />{l}<b>{lab}</b></div><div className="pt-track"><span style={{ width: seen ? v + '%' : 0, transitionDelay: `${.2 + k * .12 + i * .1}s` }} /></div></div>
+            ))}
+          </div>
+        </div>))}</div>
+      <div className="center" style={{ marginTop: 34 }}>{onPick}</div>
+    </div>
+  )
+}
+
+/* Why Diago card with 3D bars + light sweep */
+export function WhyBars() {
+  const ref = useRef(null), seen = useInView(ref, .3)
+  const H = [34, 46, 40, 58, 52, 70, 64, 86, 100]
+  return (
+    <div ref={ref} className={'wbars' + (seen ? ' in' : '')} aria-hidden="true">
+      {H.map((h, i) => <span key={i} style={{ height: seen ? h + '%' : '6%', transitionDelay: `${i * .07}s` }} className={i === H.length - 1 ? 'hi' : ''} />)}
+      <i className="sweep" />
+      {Array.from({ length: 18 }).map((_, i) => <em key={i} style={{ left: `${(i * 37) % 100}%`, top: `${(i * 53) % 90}%`, animationDelay: `${i * .3}s` }} />)}
+    </div>
+  )
+}
+
+/* Feature tile with cursor-follow glow border */
+export function GlowCard({ icon, title, children }) {
+  const ref = useRef(null)
+  const m = e => { const r = ref.current.getBoundingClientRect(); ref.current.style.setProperty('--gx', `${e.clientX - r.left}px`); ref.current.style.setProperty('--gy', `${e.clientY - r.top}px`) }
+  return <div ref={ref} className="gcard" onMouseMove={m}><span className="gc-ic">{icon}</span><div><b>{title}</b><p>{children}</p></div></div>
+}
+
+/* Testimonials carousel — centre card in focus */
+export function TestiCarousel({ items, onPlay }) {
+  const [i, setI] = useState(0), n = items.length, hold = useRef(false)
+  useEffect(() => { const t = setInterval(() => { if (!hold.current) setI(x => (x + 1) % n) }, 5000); return () => clearInterval(t) }, [n])
+  const go = d => setI(x => (x + d + n) % n)
+  let sx = null
+  return (
+    <div className="tcar" onMouseEnter={() => hold.current = true} onMouseLeave={() => hold.current = false}
+      onTouchStart={e => sx = e.touches[0].clientX} onTouchEnd={e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); sx = null }}>
+      <div className="tc-stage">{items.map((t, k) => {
+        let off = k - i; if (off > n / 2) off -= n; if (off < -n / 2) off += n
+        const vis = Math.abs(off) <= 1
+        return (
+          <div key={k} className={'tc-card' + (off === 0 ? ' on' : '')} style={{ transform: `translateX(${off * 104}%) scale(${off === 0 ? 1 : .9})`, opacity: vis ? (off === 0 ? 1 : .35) : 0, pointerEvents: vis ? 'auto' : 'none' }} onClick={() => off !== 0 && setI(k)}>
+            <q>{t.quote}</q>
+            <div className="tc-who"><span className="tc-av">{t.name[0]}</span><div><b>{t.name}</b><small>{t.course}</small></div>
+              {t.video && <button className="tc-play" onClick={e => { e.stopPropagation(); onPlay?.(t.video) }} aria-label="Play video testimonial">▶ Watch</button>}</div>
+          </div>)
+      })}</div>
+      <div className="tc-ctl"><button onClick={() => go(-1)} aria-label="Previous">‹</button><span>{items.map((_, k) => <i key={k} className={k === i ? 'on' : ''} onClick={() => setI(k)} />)}</span><button onClick={() => go(1)} aria-label="Next">›</button></div>
+    </div>
+  )
+}
+
+/* Globe with connected tools */
+export function ToolsGlobe() {
+  const tools = ['Live chart', 'Risk calculator', 'Trading journal', 'Market clock', 'Pattern quiz']
+  return (
+    <div className="tglobe">
+      <video src="/media/videos/globe-loop.mp4" autoPlay muted loop playsInline poster="/media/posters/globe-loop.jpg" />
+      <div className="tg-nodes">{tools.map((t, i) => <span key={t} className="tg-node" style={{ top: `${14 + i * 17}%`, animationDelay: `${i * .4}s` }}><i />{t}</span>)}</div>
+    </div>
+  )
 }
