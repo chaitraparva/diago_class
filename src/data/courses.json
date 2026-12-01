@@ -1,0 +1,877 @@
+[
+  {
+    "id": "stock-market-foundations",
+    "title": "Stock Market Foundations",
+    "type": "recorded",
+    "level": "Beginner",
+    "category": "Indian Markets",
+    "price": 2499,
+    "mrp": 3999,
+    "mentorId": "market-educator",
+    "shortDescription": "How NSE and BSE work, order types, market participants and reading a stock quote.",
+    "description": "How NSE and BSE work, order types, market participants and reading a stock quote. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "4 hours",
+    "lessonCount": 9,
+    "rating": 4.5,
+    "learners": 120,
+    "outcomes": [
+      "Understand how exchanges work",
+      "Apply order types explained",
+      "Practise building your first watchlist",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "No prior experience needed",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "Getting started",
+        "lessons": [
+          {
+            "id": "stock-market-foundations-m1-l1",
+            "title": "How exchanges work",
+            "duration": "8:00",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": true
+          },
+          {
+            "id": "stock-market-foundations-m1-l2",
+            "title": "Shares, indices and market caps",
+            "duration": "11:17",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": false
+          },
+          {
+            "id": "stock-market-foundations-m1-l3",
+            "title": "Opening a demat account",
+            "duration": "14:34",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "title": "Placing orders",
+        "lessons": [
+          {
+            "id": "stock-market-foundations-m2-l1",
+            "title": "Order types explained",
+            "duration": "17:51",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          },
+          {
+            "id": "stock-market-foundations-m2-l2",
+            "title": "How an order is executed",
+            "duration": "20:08",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          },
+          {
+            "id": "stock-market-foundations-m2-l3",
+            "title": "Reading a stock quote",
+            "duration": "9:25",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "title": "The market ecosystem",
+        "lessons": [
+          {
+            "id": "stock-market-foundations-m3-l1",
+            "title": "Market participants",
+            "duration": "12:42",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": false
+          },
+          {
+            "id": "stock-market-foundations-m3-l2",
+            "title": "SEBI and regulation",
+            "duration": "15:59",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": false
+          },
+          {
+            "id": "stock-market-foundations-m3-l3",
+            "title": "Building your first watchlist",
+            "duration": "18:16",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "candlestick-trading-mastery",
+    "title": "Candlestick Trading Mastery",
+    "type": "recorded",
+    "level": "Beginner",
+    "category": "Technical Analysis",
+    "price": 2999,
+    "mrp": 4999,
+    "mentorId": "market-educator",
+    "shortDescription": "Read price action through candlesticks: single and multi-candle patterns, context and confirmation.",
+    "description": "Read price action through candlesticks: single and multi-candle patterns, context and confirmation. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "5 hours",
+    "lessonCount": 9,
+    "rating": 4.6,
+    "learners": 205,
+    "outcomes": [
+      "Understand anatomy of a candle",
+      "Apply doji, hammer and shooting star",
+      "Practise common mistakes to avoid",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "No prior experience needed",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "Candle basics",
+        "lessons": [
+          {
+            "id": "candlestick-trading-mastery-m1-l1",
+            "title": "Anatomy of a candle",
+            "duration": "21:33",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": true
+          },
+          {
+            "id": "candlestick-trading-mastery-m1-l2",
+            "title": "Bullish and bearish candles",
+            "duration": "10:50",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": false
+          },
+          {
+            "id": "candlestick-trading-mastery-m1-l3",
+            "title": "Wicks and what they mean",
+            "duration": "13:07",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "title": "Patterns",
+        "lessons": [
+          {
+            "id": "candlestick-trading-mastery-m2-l1",
+            "title": "Doji, hammer and shooting star",
+            "duration": "16:24",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          },
+          {
+            "id": "candlestick-trading-mastery-m2-l2",
+            "title": "Engulfing patterns",
+            "duration": "19:41",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          },
+          {
+            "id": "candlestick-trading-mastery-m2-l3",
+            "title": "Morning and evening stars",
+            "duration": "8:58",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "title": "Context",
+        "lessons": [
+          {
+            "id": "candlestick-trading-mastery-m3-l1",
+            "title": "Support and resistance",
+            "duration": "11:15",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": false
+          },
+          {
+            "id": "candlestick-trading-mastery-m3-l2",
+            "title": "Volume confirmation",
+            "duration": "14:32",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": false
+          },
+          {
+            "id": "candlestick-trading-mastery-m3-l3",
+            "title": "Common mistakes to avoid",
+            "duration": "17:49",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "capital-risk-management",
+    "title": "Capital & Risk Management",
+    "type": "recorded",
+    "level": "Beginner",
+    "category": "Risk",
+    "price": 1999,
+    "mrp": 2999,
+    "mentorId": "risk-coach",
+    "shortDescription": "Position sizing, stop-losses, risk-reward and protecting your capital through drawdowns.",
+    "description": "Position sizing, stop-losses, risk-reward and protecting your capital through drawdowns. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "6 hours",
+    "lessonCount": 7,
+    "rating": 4.7,
+    "learners": 290,
+    "outcomes": [
+      "Understand why most traders lose capital",
+      "Apply position sizing",
+      "Practise building a trading plan",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "No prior experience needed",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "Why capital matters",
+        "lessons": [
+          {
+            "id": "capital-risk-management-m1-l1",
+            "title": "Why most traders lose capital",
+            "duration": "20:06",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": true
+          },
+          {
+            "id": "capital-risk-management-m1-l2",
+            "title": "The maths of losses",
+            "duration": "9:23",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "title": "Controlling risk",
+        "lessons": [
+          {
+            "id": "capital-risk-management-m2-l1",
+            "title": "Position sizing",
+            "duration": "12:40",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          },
+          {
+            "id": "capital-risk-management-m2-l2",
+            "title": "Stop-loss placement",
+            "duration": "15:57",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          },
+          {
+            "id": "capital-risk-management-m2-l3",
+            "title": "Risk-reward ratios",
+            "duration": "18:14",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "title": "Staying in the game",
+        "lessons": [
+          {
+            "id": "capital-risk-management-m3-l1",
+            "title": "Handling drawdowns",
+            "duration": "21:31",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": false
+          },
+          {
+            "id": "capital-risk-management-m3-l2",
+            "title": "Building a trading plan",
+            "duration": "10:48",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "technical-analysis-pro",
+    "title": "Technical Analysis Pro",
+    "type": "live",
+    "level": "Intermediate",
+    "category": "Technical Analysis",
+    "price": 7999,
+    "mrp": 11999,
+    "mentorId": "market-educator",
+    "shortDescription": "A live six-week cohort covering trends, indicators, chart patterns and multi-timeframe analysis.",
+    "description": "A live six-week cohort covering trends, indicators, chart patterns and multi-timeframe analysis. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "6 weeks",
+    "lessonCount": 6,
+    "rating": 4.8,
+    "learners": 375,
+    "outcomes": [
+      "Understand trend structure",
+      "Apply rsi and macd",
+      "Practise live market walkthrough",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "Basic market knowledge",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "Week 1–2: Structure",
+        "lessons": [
+          {
+            "id": "technical-analysis-pro-m1-l1",
+            "title": "Trend structure",
+            "duration": "13:05",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": true
+          },
+          {
+            "id": "technical-analysis-pro-m1-l2",
+            "title": "Trends and moving averages",
+            "duration": "16:22",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "title": "Week 3–4: Tools",
+        "lessons": [
+          {
+            "id": "technical-analysis-pro-m2-l1",
+            "title": "RSI and MACD",
+            "duration": "19:39",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          },
+          {
+            "id": "technical-analysis-pro-m2-l2",
+            "title": "Chart patterns",
+            "duration": "8:56",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "title": "Week 5–6: Putting it together",
+        "lessons": [
+          {
+            "id": "technical-analysis-pro-m3-l1",
+            "title": "Multi-timeframe analysis",
+            "duration": "11:13",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          },
+          {
+            "id": "technical-analysis-pro-m3-l2",
+            "title": "Live market walkthrough",
+            "duration": "14:30",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "futures-options-fundamentals",
+    "title": "Futures & Options Fundamentals",
+    "type": "live",
+    "level": "Intermediate",
+    "category": "Derivatives",
+    "price": 8999,
+    "mrp": 12999,
+    "mentorId": "financial-educator",
+    "shortDescription": "Contracts, margins, option Greeks and why leverage needs careful risk control.",
+    "description": "Contracts, margins, option Greeks and why leverage needs careful risk control. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "6 weeks",
+    "lessonCount": 7,
+    "rating": 4.9,
+    "learners": 460,
+    "outcomes": [
+      "Understand what derivatives are",
+      "Apply calls and puts",
+      "Practise live q&a recording",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "Basic market knowledge",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "Derivatives basics",
+        "lessons": [
+          {
+            "id": "futures-options-fundamentals-m1-l1",
+            "title": "What derivatives are",
+            "duration": "17:47",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": true
+          },
+          {
+            "id": "futures-options-fundamentals-m1-l2",
+            "title": "Futures contracts and margin",
+            "duration": "20:04",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "title": "Options",
+        "lessons": [
+          {
+            "id": "futures-options-fundamentals-m2-l1",
+            "title": "Calls and puts",
+            "duration": "9:21",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": false
+          },
+          {
+            "id": "futures-options-fundamentals-m2-l2",
+            "title": "Option pricing and Greeks",
+            "duration": "12:38",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": false
+          },
+          {
+            "id": "futures-options-fundamentals-m2-l3",
+            "title": "Basic option strategies",
+            "duration": "15:55",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "title": "Risk",
+        "lessons": [
+          {
+            "id": "futures-options-fundamentals-m3-l1",
+            "title": "Leverage and risk",
+            "duration": "18:12",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          },
+          {
+            "id": "futures-options-fundamentals-m3-l2",
+            "title": "Live Q&A recording",
+            "duration": "21:29",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "forex-currency-markets",
+    "title": "Forex & Currency Markets",
+    "type": "recorded",
+    "level": "Beginner",
+    "category": "International",
+    "price": 2999,
+    "mrp": 4499,
+    "mentorId": "global-specialist",
+    "shortDescription": "Currency pairs, pips and lots, trading sessions and the economic events that move currencies.",
+    "description": "Currency pairs, pips and lots, trading sessions and the economic events that move currencies. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "4 hours",
+    "lessonCount": 6,
+    "rating": 4.5,
+    "learners": 545,
+    "outcomes": [
+      "Understand the global currency market",
+      "Apply pips, lots and leverage",
+      "Practise risk in forex",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "No prior experience needed",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "How forex works",
+        "lessons": [
+          {
+            "id": "forex-currency-markets-m1-l1",
+            "title": "The global currency market",
+            "duration": "10:46",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": true
+          },
+          {
+            "id": "forex-currency-markets-m1-l2",
+            "title": "Currency pairs",
+            "duration": "13:03",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "title": "Mechanics",
+        "lessons": [
+          {
+            "id": "forex-currency-markets-m2-l1",
+            "title": "Pips, lots and leverage",
+            "duration": "16:20",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": false
+          },
+          {
+            "id": "forex-currency-markets-m2-l2",
+            "title": "Trading sessions",
+            "duration": "19:37",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "title": "Drivers",
+        "lessons": [
+          {
+            "id": "forex-currency-markets-m3-l1",
+            "title": "The economic calendar",
+            "duration": "8:54",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": false
+          },
+          {
+            "id": "forex-currency-markets-m3-l2",
+            "title": "Risk in forex",
+            "duration": "11:11",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gold-oil-commodities",
+    "title": "Gold, Oil & Commodities",
+    "type": "recorded",
+    "level": "Intermediate",
+    "category": "International",
+    "price": 2499,
+    "mrp": 3999,
+    "mentorId": "global-specialist",
+    "shortDescription": "What drives gold, silver and crude oil prices, and how commodity markets are structured.",
+    "description": "What drives gold, silver and crude oil prices, and how commodity markets are structured. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "5 hours",
+    "lessonCount": 6,
+    "rating": 4.6,
+    "learners": 630,
+    "outcomes": [
+      "Understand commodity market structure",
+      "Apply gold and silver drivers",
+      "Practise managing commodity risk",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "Basic market knowledge",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "Commodity markets",
+        "lessons": [
+          {
+            "id": "gold-oil-commodities-m1-l1",
+            "title": "Commodity market structure",
+            "duration": "14:28",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": true
+          },
+          {
+            "id": "gold-oil-commodities-m1-l2",
+            "title": "MCX and global exchanges",
+            "duration": "17:45",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "title": "Key commodities",
+        "lessons": [
+          {
+            "id": "gold-oil-commodities-m2-l1",
+            "title": "Gold and silver drivers",
+            "duration": "20:02",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": false
+          },
+          {
+            "id": "gold-oil-commodities-m2-l2",
+            "title": "Crude oil and supply",
+            "duration": "9:19",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "title": "Approach",
+        "lessons": [
+          {
+            "id": "gold-oil-commodities-m3-l1",
+            "title": "Seasonality",
+            "duration": "12:36",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": false
+          },
+          {
+            "id": "gold-oil-commodities-m3-l2",
+            "title": "Managing commodity risk",
+            "duration": "15:53",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trading-psychology-journaling",
+    "title": "Trading Psychology & Journaling",
+    "type": "live",
+    "level": "Advanced",
+    "category": "Risk",
+    "price": 5999,
+    "mrp": 7999,
+    "mentorId": "risk-coach",
+    "shortDescription": "Discipline, emotions and building a trading journal that helps you improve.",
+    "description": "Discipline, emotions and building a trading journal that helps you improve. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "6 weeks",
+    "lessonCount": 6,
+    "rating": 4.7,
+    "learners": 715,
+    "outcomes": [
+      "Understand fear, greed and bias",
+      "Apply journal templates",
+      "Practise your improvement plan",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "Basic market knowledge",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "The mind",
+        "lessons": [
+          {
+            "id": "trading-psychology-journaling-m1-l1",
+            "title": "Fear, greed and bias",
+            "duration": "18:10",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": true
+          },
+          {
+            "id": "trading-psychology-journaling-m1-l2",
+            "title": "Discipline routines",
+            "duration": "21:27",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "title": "The journal",
+        "lessons": [
+          {
+            "id": "trading-psychology-journaling-m2-l1",
+            "title": "Journal templates",
+            "duration": "10:44",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          },
+          {
+            "id": "trading-psychology-journaling-m2-l2",
+            "title": "Reviewing your trades",
+            "duration": "13:01",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "title": "Improvement",
+        "lessons": [
+          {
+            "id": "trading-psychology-journaling-m3-l1",
+            "title": "Group review session",
+            "duration": "16:18",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": false
+          },
+          {
+            "id": "trading-psychology-journaling-m3-l2",
+            "title": "Your improvement plan",
+            "duration": "19:35",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "algo-trading-python",
+    "title": "Algo Trading with Python",
+    "type": "recorded",
+    "level": "Advanced",
+    "category": "Technology",
+    "price": 4999,
+    "mrp": 7999,
+    "mentorId": "market-educator",
+    "shortDescription": "Use Python to fetch market data, test strategies on history and understand automation.",
+    "description": "Use Python to fetch market data, test strategies on history and understand automation. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "7 hours",
+    "lessonCount": 6,
+    "rating": 4.8,
+    "learners": 800,
+    "outcomes": [
+      "Understand setting up python",
+      "Apply indicators in code",
+      "Practise from backtest to paper trading",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "Basic market knowledge",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "Python for markets",
+        "lessons": [
+          {
+            "id": "algo-trading-python-m1-l1",
+            "title": "Setting up Python",
+            "duration": "8:52",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": true
+          },
+          {
+            "id": "algo-trading-python-m1-l2",
+            "title": "Working with price data",
+            "duration": "11:09",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "title": "Strategies",
+        "lessons": [
+          {
+            "id": "algo-trading-python-m2-l1",
+            "title": "Indicators in code",
+            "duration": "14:26",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": false
+          },
+          {
+            "id": "algo-trading-python-m2-l2",
+            "title": "Backtesting in Python",
+            "duration": "17:43",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "title": "Going further",
+        "lessons": [
+          {
+            "id": "algo-trading-python-m3-l1",
+            "title": "Avoiding overfitting",
+            "duration": "20:00",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          },
+          {
+            "id": "algo-trading-python-m3-l2",
+            "title": "From backtest to paper trading",
+            "duration": "9:17",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  }
+]

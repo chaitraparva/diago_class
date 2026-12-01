@@ -1,0 +1,202 @@
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  Diago Academy — data service (MOCK DATABASE)
+ * ─────────────────────────────────────────────────────────────
+ *  Every page reads and writes data ONLY through these functions.
+ *  Right now they read the JSON files in /src/data and keep user
+ *  data (accounts, enrolments, progress) in the browser's
+ *  localStorage.
+ *
+ *  To connect a real database later, replace the body of each
+ *  function with a call to your API / database client. Keep the
+ *  same function names and return shapes, and no page needs to
+ *  change. See database/DATABASE.md for the tables.
+ * ─────────────────────────────────────────────────────────────
+ */
+import coursesData from '../data/courses.json'
+import bundlesData from '../data/bundles.json'
+import mentorsData from '../data/mentors.json'
+import liveData from '../data/live-sessions.json'
+import podcastData from '../data/podcast.json'
+import adsData from '../data/ads.json'
+import siteData from '../data/site.json'
+
+const wait = (ms = 120) => new Promise(r => setTimeout(r, ms)) // simulates network latency
+
+/* ---------- tiny localStorage "table" helper ---------- */
+const mem = {}
+const db = {
+  get(key, fallback) {
+    try { const v = localStorage.getItem('diago_' + key); return v ? JSON.parse(v) : fallback }
+    catch { return key in mem ? mem[key] : fallback }
+  },
+  set(key, value) {
+    try { localStorage.setItem('diago_' + key, JSON.stringify(value)) } catch { mem[key] = value }
+  },
+}
+
+async function hash(text) {
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('')
+  } catch { let h = 0; for (const c of text) h = (h * 31 + c.charCodeAt(0)) | 0; return 'x' + h }
+}
+const publicUser = u => u && ({ id: u.id, email: u.email, name: u.name, phone: u.phone, experience: u.experience, createdAt: u.createdAt })
+
+/* ═════════════════ CATALOGUE ═════════════════ */
+export async function getCourses({ type, level, category, q } = {}) {
+  await wait()
+  return coursesData.filter(c =>
+    (!type || c.type === type) && (!level || c.level === level) && (!category || c.category === category) &&
+    (!q || (c.title + c.shortDescription + c.category).toLowerCase().includes(q.toLowerCase())))
+}
+export async function getCourse(id) { await wait(); return coursesData.find(c => c.id === id) || null }
+export async function getBundles() { await wait(); return bundlesData }
+export async function getBundle(id) { await wait(); return bundlesData.find(b => b.id === id) || null }
+export async function getMentors() { await wait(); return mentorsData }
+export function getMentorSync(id) { return mentorsData.find(m => m.id === id) }
+export function getCourseSync(id) { return coursesData.find(c => c.id === id) }
+export function getBundleSync(id) { return bundlesData.find(b => b.id === id) }
+export function getLiveSessionSync(id) { return liveData.find(s => s.id === id) }
+export function bundlesFor(courseId) { return bundlesData.filter(b => b.courseIds.includes(courseId)) }
+export function getCategories() { return [...new Set(coursesData.map(c => c.category))] }
+
+/* ═════════════════ LIVE SESSIONS ═════════════════ */
+export async function getLiveSessions() { await wait(); return [...liveData].sort((a, b) => a.date.localeCompare(b.date)) }
+export async function getLiveSession(id) { await wait(); return liveData.find(s => s.id === id) || null }
+
+/* ═════════════════ PODCAST ═════════════════ */
+export async function getSeasons() { await wait(); return podcastData }
+export async function getEpisode(id) {
+  await wait()
+  for (const s of podcastData) { const e = s.episodes.find(x => x.id === id); if (e) return { ...e, seasonTitle: s.title } }
+  return null
+}
+export function allEpisodesSync() { return podcastData.flatMap(s => s.episodes.map(e => ({ ...e, seasonTitle: s.title }))) }
+
+/* ═════════════════ SITE CONTENT & ADS ═════════════════ */
+export function getSiteContent() { return siteData }
+export function getAds() { return adsData }
+
+/* ═════════════════ AUTH (email → OTP → password) ═════════════════
+ * PRODUCTION: move OTP generation + verification to your backend.
+ * The OTP must be emailed (e.g. via Resend, SendGrid, AWS SES or
+ * EmailJS) and NEVER returned to the browser. `demoOtp` below exists
+ * only so the flow can be shown without an email service.
+ */
+const otps = {}
+export async function requestOtp(email, purpose = 'signup') {
+  await wait(400)
+  email = email.trim().toLowerCase()
+  const users = db.get('users', {})
+  if (purpose === 'signup' && users[email]) throw new Error('This email already has an account. Please log in.')
+  if (purpose === 'reset' && !users[email]) throw new Error("We couldn't find an account with that email.")
+  const code = String(Math.floor(100000 + Math.random() * 900000))
+  otps[email] = { code, purpose, expires: Date.now() + 10 * 60 * 1000 }
+  return { sent: true, demoOtp: code }
+}
+export async function verifyOtp(email, code) {
+  await wait(300)
+  const o = otps[email.trim().toLowerCase()]
+  if (!o) throw new Error('Please request a new code.')
+  if (Date.now() > o.expires) throw new Error('This code has expired. Please resend.')
+  if (o.code !== code) throw new Error("That code isn't right. Please try again.")
+  o.verified = true
+  return { verified: true }
+}
+export async function createAccount({ email, name, password, phone, experience }) {
+  await wait(300)
+  email = email.trim().toLowerCase()
+  if (!otps[email]?.verified) throw new Error('Please verify your email first.')
+  const users = db.get('users', {})
+  const user = { id: 'u_' + Date.now(), email, name, phone: phone || '', experience, password: await hash(email + password), createdAt: new Date().toISOString() }
+  users[email] = user; db.set('users', users); delete otps[email]
+  db.set('session', email)
+  return publicUser(user)
+}
+export async function resetPassword(email, password) {
+  await wait(300)
+  email = email.trim().toLowerCase()
+  if (!otps[email]?.verified) throw new Error('Please verify your email first.')
+  const users = db.get('users', {})
+  users[email].password = await hash(email + password); db.set('users', users); delete otps[email]
+  db.set('session', email)
+  return publicUser(users[email])
+}
+export async function login(email, password) {
+  await wait(300)
+  email = email.trim().toLowerCase()
+  const u = db.get('users', {})[email]
+  if (!u || u.password !== await hash(email + password)) throw new Error('Incorrect email or password.')
+  db.set('session', email)
+  return publicUser(u)
+}
+export function logout() { db.set('session', null) }
+export function currentUser() { const e = db.get('session', null); return e ? publicUser(db.get('users', {})[e]) : null }
+export async function updateProfile(patch) {
+  await wait()
+  const e = db.get('session', null), users = db.get('users', {})
+  Object.assign(users[e], patch); db.set('users', users)
+  return publicUser(users[e])
+}
+
+/* ═════════════════ LEARNER DATA ═════════════════
+ * Tables: enrolments, orders, progress, live_registrations, saved_episodes
+ */
+const uid = () => db.get('session', null)
+const table = name => db.get(name, {})
+const mine = name => table(name)[uid()] || []
+const saveMine = (name, value) => { const t = table(name); t[uid()] = value; db.set(name, t) }
+
+export function getEnrolments() { return mine('enrolments') } // [{productId, type, orderId, enrolledAt}]
+export function ownedCourseIds() {
+  const ids = new Set()
+  for (const e of getEnrolments()) {
+    if (e.type === 'bundle') bundlesData.find(b => b.id === e.productId)?.courseIds.forEach(i => ids.add(i))
+    else ids.add(e.productId)
+  }
+  return [...ids]
+}
+export function isEnrolled(courseId) { return ownedCourseIds().includes(courseId) }
+
+/** PRODUCTION: create the order on your backend and open Razorpay/Stripe checkout; enrol only after the payment webhook confirms. */
+export async function checkout({ productId, type, amount, method }) {
+  await wait(1200)
+  const order = { id: 'ORD' + Date.now().toString().slice(-8), productId, type, amount, method, status: 'paid', createdAt: new Date().toISOString() }
+  saveMine('orders', [...mine('orders'), order])
+  saveMine('enrolments', [...mine('enrolments'), { productId, type, orderId: order.id, enrolledAt: order.createdAt }])
+  return order
+}
+export function getOrders() { return mine('orders') }
+
+export function getProgress(courseId) { return (table('progress')[uid()] || {})[courseId] || { completed: [], lastLessonId: null } }
+export function markLesson(courseId, lessonId, done = true) {
+  const t = table('progress'), all = t[uid()] || {}, p = all[courseId] || { completed: [], lastLessonId: null }
+  p.completed = done ? [...new Set([...p.completed, lessonId])] : p.completed.filter(x => x !== lessonId)
+  p.lastLessonId = lessonId; all[courseId] = p; t[uid()] = all; db.set('progress', t)
+  return p
+}
+export function setLastLesson(courseId, lessonId) {
+  const t = table('progress'), all = t[uid()] || {}, p = all[courseId] || { completed: [], lastLessonId: null }
+  p.lastLessonId = lessonId; all[courseId] = p; t[uid()] = all; db.set('progress', t)
+}
+
+export function getLiveRegistrations() { return mine('live_registrations') }
+export function toggleLiveRegistration(sessionId) {
+  const cur = mine('live_registrations'), has = cur.includes(sessionId)
+  saveMine('live_registrations', has ? cur.filter(x => x !== sessionId) : [...cur, sessionId])
+  return !has
+}
+export function getSavedEpisodes() { return mine('saved_episodes') }
+export function toggleSavedEpisode(id) {
+  const cur = mine('saved_episodes'), has = cur.includes(id)
+  saveMine('saved_episodes', has ? cur.filter(x => x !== id) : [...cur, id])
+  return !has
+}
+
+/* ═════════════════ ENQUIRIES (contact form) ═════════════════ */
+export async function submitEnquiry(data) {
+  await wait(600)
+  db.set('enquiries', [...db.get('enquiries', []), { ...data, createdAt: new Date().toISOString() }])
+  return { ok: true }
+}
