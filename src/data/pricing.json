@@ -1,0 +1,145 @@
+{
+  "plans": [
+    {
+      "tag": "SELF-PACED",
+      "title": "Course access",
+      "text": "Structured lessons, topic exercises and a learning checklist for your chosen course.",
+      "price": "Fee on request",
+      "cta": "Request pricing",
+      "includes": [
+        {
+          "title": "Course lessons",
+          "points": [
+            "Selected course topics",
+            "Study sequence"
+          ]
+        },
+        {
+          "title": "Learning materials",
+          "points": [
+            "Reading guides",
+            "Glossary"
+          ]
+        },
+        {
+          "title": "Practice exercises",
+          "points": [
+            "Chart observations",
+            "Review questions"
+          ]
+        },
+        {
+          "title": "Progress tracking",
+          "points": [
+            "Completed lessons",
+            "Remaining lessons"
+          ]
+        },
+        {
+          "title": "Journal templates",
+          "points": [
+            "Journal fields",
+            "Reflection prompts"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "GUIDED",
+      "title": "Mentor support",
+      "text": "Course study with scheduled discussion sessions and feedback on learning exercises.",
+      "price": "Fee on request",
+      "cta": "Request pricing",
+      "includes": [
+        {
+          "title": "Structured course access",
+          "points": [
+            "Course selection",
+            "Learning objectives"
+          ]
+        },
+        {
+          "title": "Mentor sessions",
+          "points": [
+            "Session format",
+            "Availability"
+          ]
+        },
+        {
+          "title": "Chart review exercises",
+          "points": [
+            "Chart context",
+            "Written observations"
+          ]
+        },
+        {
+          "title": "Learning feedback",
+          "points": [
+            "Exercise review",
+            "Study suggestions"
+          ]
+        },
+        {
+          "title": "Progress discussions",
+          "points": [
+            "Learning milestones",
+            "Next topics"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "GROUP",
+      "title": "Team training",
+      "text": "Custom topic selection and group sessions planned around your team’s learning goals.",
+      "price": "Custom quote",
+      "cta": "Request a quote",
+      "includes": [
+        {
+          "title": "Customized curriculum",
+          "points": [
+            "Team objectives",
+            "Topic selection"
+          ]
+        },
+        {
+          "title": "Group workshops",
+          "points": [
+            "Group size",
+            "Workshop schedule"
+          ]
+        },
+        {
+          "title": "Instructor-led sessions",
+          "points": [
+            "Instructor availability",
+            "Session format"
+          ]
+        },
+        {
+          "title": "Training materials",
+          "points": [
+            "Study notes",
+            "Exercise sheets"
+          ]
+        },
+        {
+          "title": "Learning assessments",
+          "points": [
+            "Knowledge checks",
+            "Group feedback"
+          ]
+        }
+      ]
+    }
+  ],
+  "confirm": [
+    "Fee and currency",
+    "Included lessons",
+    "Course duration",
+    "Access period",
+    "Mentor session availability",
+    "Payment options",
+    "Cancellation and refund terms"
+  ]
+}

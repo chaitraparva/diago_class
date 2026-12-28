@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Parva Academy emblem</title>
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#263a72"/>
+      <stop offset="1" stop-color="#111a39"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e0e7ff"/>
+      <stop offset=".55" stop-color="#9daaff"/>
+      <stop offset="1" stop-color="#6d87ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="url(#base)" stroke="#5368a5" stroke-width="1.5"/>
+  <path d="M17 47V17h20c7 0 12 5 12 12s-5 12-12 12H27v6H17zm10-15h9c3 0 5-1 5-4s-2-4-5-4h-9v8z" fill="url(#mark)" fill-rule="evenodd"/>
+  <path d="m17 47 10-7v7H17z" fill="#51dfca"/>
+  <path d="M45 17h5v5" fill="none" stroke="#63e4cf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

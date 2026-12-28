@@ -1,0 +1,211 @@
+{
+  "privacy": {
+    "title": "Privacy notice",
+    "sections": [
+      [
+        "Student accounts",
+        "In this version your name, email, a hashed form of your password and your lesson progress are stored in this browser only. They do not move to other devices."
+      ],
+      [
+        "Lesson videos",
+        "Videos are embedded from YouTube. Opening a lesson connects to YouTube, which has its own privacy terms."
+      ],
+      [
+        "Your choices",
+        "You can clear learning progress using the dashboard reset button or by clearing this site’s browser data. If you share a downloaded enquiry, check the recipient and contents first."
+      ],
+      [
+        "Before launch",
+        "The academy must publish its actual data practices, contact details, retention periods and applicable privacy rights before collecting information online."
+      ],
+      [
+        "Information collected",
+        "The enquiry form asks for contact details and learning interests. In this preview it prepares a local file or an email for you to review."
+      ],
+      [
+        "Purpose of collection",
+        "Information shared with the academy can be used to respond to the enquiry. Confirm the purposes of any future account or payment processing before launch."
+      ],
+      [
+        "Data storage and retention",
+        "The learning preview keeps completion marks in the current browser when available. The academy must specify retention periods for information it receives."
+      ],
+      [
+        "Third-party services",
+        "List any actual email, payment, analytics or course providers that receive visitor information."
+      ],
+      [
+        "Your choices",
+        "Students can reset their learning progress. Provide a contact route for applicable access, correction and deletion requests."
+      ],
+      [
+        "Privacy contact",
+        "Add the official contact responsible for privacy enquiries before publishing."
+      ]
+    ]
+  },
+  "terms": {
+    "title": "Terms of use",
+    "sections": [
+      [
+        "Educational purpose",
+        "The material is provided for learning and general information. It does not provide personalized financial advice or a recommendation to trade."
+      ],
+      [
+        "Course arrangements",
+        "Course scope, fees, access periods and mentor availability should be confirmed in a written offer before enrollment."
+      ],
+      [
+        "Before launch",
+        "These draft terms require review and completion by the academy for its actual services and jurisdiction."
+      ],
+      [
+        "Website purpose",
+        "This site presents educational information about financial markets."
+      ],
+      [
+        "Educational content",
+        "Examples are for study and do not constitute personalized financial advice."
+      ],
+      [
+        "Course enrollment",
+        "Confirm the course scope, availability and enrollment requirements in writing."
+      ],
+      [
+        "Fees and payments",
+        "State the price, currency, payment arrangements and any applicable charges in the offer."
+      ],
+      [
+        "Course access",
+        "Specify the access period and materials included with each course."
+      ],
+      [
+        "Intellectual property",
+        "Identify the permitted use of course materials and any restrictions on redistribution."
+      ],
+      [
+        "Student responsibilities",
+        "Learners should use the materials responsibly and review the risks of trading."
+      ],
+      [
+        "Changes to services",
+        "Explain how changes to schedules or course availability will be communicated."
+      ],
+      [
+        "Complaints and contact",
+        "Provide a contact and a clear process for raising concerns."
+      ]
+    ]
+  },
+  "refund": {
+    "title": "Refund information",
+    "sections": [
+      [
+        "Before enrolling",
+        "Ask for the written refund and cancellation terms that apply to your course. Review eligibility, deadlines, any deductions and the method for making a request before paying."
+      ],
+      [
+        "Requesting a review",
+        "Contact the academy with your enrollment reference and the reason for your request. The academy should explain the applicable terms and next steps."
+      ],
+      [
+        "Policy status",
+        "The academy must supply its final refund policy before accepting payments."
+      ],
+      [
+        "Eligibility for refunds",
+        "Specify which purchases and circumstances qualify for a refund."
+      ],
+      [
+        "Cancellation deadlines",
+        "State the applicable deadlines and how they are calculated."
+      ],
+      [
+        "Course access conditions",
+        "Explain how access to course materials affects cancellation requests."
+      ],
+      [
+        "Mentor session cancellations",
+        "State how scheduled sessions can be rescheduled or cancelled."
+      ],
+      [
+        "How to request a refund",
+        "Provide the contact method and the enrollment information needed to review a request."
+      ],
+      [
+        "Processing method and timeframe",
+        "Publish the actual processing method and expected timeframe."
+      ],
+      [
+        "Contact information",
+        "Add the official contact for refund enquiries."
+      ]
+    ]
+  },
+  "risk": {
+    "title": "Trading risk notice",
+    "sections": [
+      [
+        "Risk of loss",
+        "Currency and leveraged products involve substantial risk. Leverage can magnify losses, and some products can expose you to losses beyond your initial deposit."
+      ],
+      [
+        "Educational material",
+        "Examples and sample prices are illustrative. Past or simulated performance does not guarantee future results. Consider your circumstances and seek qualified independent advice when appropriate."
+      ],
+      [
+        "Possibility of loss",
+        "Trading can result in loss of capital."
+      ],
+      [
+        "Leverage and exposure",
+        "Leverage can magnify losses as well as gains."
+      ],
+      [
+        "Changing market conditions",
+        "Prices and execution conditions can change rapidly."
+      ],
+      [
+        "Limits of simulated results",
+        "Practice results cannot reproduce all conditions of live trading."
+      ],
+      [
+        "No guarantee of profits",
+        "Education and historical performance cannot guarantee future returns."
+      ]
+    ]
+  },
+  "affiliate": {
+    "title": "Affiliate disclosure",
+    "sections": [
+      [
+        "Partner relationships",
+        "If the academy receives a commission for referrals, it should identify the partner and explain the relationship beside the relevant link."
+      ],
+      [
+        "Current preview",
+        "This website preview contains no broker referral links. Any future partnership disclosure should reflect the actual arrangement."
+      ],
+      [
+        "Partner name",
+        "Identify each actual partner beside its relevant link."
+      ],
+      [
+        "Nature of the relationship",
+        "Explain the commercial relationship where one exists."
+      ],
+      [
+        "Referral commission",
+        "Disclose whether the academy receives compensation for referrals."
+      ],
+      [
+        "Relevant terms",
+        "Describe material conditions of the actual arrangement."
+      ],
+      [
+        "Independent evaluation",
+        "Visitors should review a provider’s terms and suitability for their circumstances."
+      ]
+    ]
+  }
+}

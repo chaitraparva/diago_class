@@ -1,95 +1,212 @@
 {
-  "faqs": [
-    {
-      "q": "Do I need prior market knowledge?",
-      "a": "No. Foundation courses start from zero. Intermediate and specialised courses assume familiarity with the basics."
+  "settings": {
+    "businessName": "Parva Academy",
+    "businessEmail": "",
+    "phone": "",
+    "whatsapp": "",
+    "address": "",
+    "openingHours": "",
+    "courseCurrency": "USD",
+    "socialLinks": {
+      "Instagram": "",
+      "YouTube": "",
+      "Facebook": "",
+      "LinkedIn": "",
+      "WhatsApp": ""
     },
-    {
-      "q": "What's the difference between live and recorded?",
-      "a": "Live training runs in scheduled batches where you can ask questions in real time. Recorded courses can be watched any time, at your own pace."
-    },
-    {
-      "q": "Is the podcast free?",
-      "a": "Yes. Podcast episodes are free to watch with a free account."
-    },
-    {
-      "q": "Can I preview a course before buying?",
-      "a": "Yes. The first lesson of every course is a free preview."
-    },
-    {
-      "q": "Will I receive a certificate?",
-      "a": "Certificate availability depends on the programme. Please confirm with the academy before enrolling."
-    },
-    {
-      "q": "Do you give trading tips?",
-      "a": "No. Diago Academy is for education and market understanding. We do not give trade calls, guaranteed returns or personalised investment advice."
-    }
-  ],
-  "testimonials": [
-    {
-      "quote": "A structured way to understand Indian and international markets. The lessons are short and easy to follow.",
-      "name": "Sample learner",
-      "course": "Stock Market Foundations"
-    },
-    {
-      "quote": "The candlestick course finally made charts make sense to me.",
-      "name": "Sample learner",
-      "course": "Candlestick Trading Mastery"
-    },
-    {
-      "quote": "I like that every lesson starts with risk. It changed how I think about trading.",
-      "name": "Sample learner",
-      "course": "Capital & Risk Management"
-    },
-    {
-      "quote": "The risk calculator lessons changed how I size every trade. I finally stopped over-trading.",
-      "name": "Sample learner",
-      "course": "Capital & Risk Management"
-    },
-    {
-      "quote": "Live batches feel like a real classroom. The mentor marks up charts and answers every question.",
-      "name": "Sample learner",
-      "course": "Technical Analysis Pro"
-    },
-    {
-      "quote": "I listen to the podcast on my commute. Hearing real traders talk about losses was eye-opening.",
-      "name": "Sample listener",
-      "course": "The Diago Podcast"
-    }
-  ],
-  "contact": {
-    "email": "To be confirmed",
-    "phone": "To be confirmed",
-    "address": "To be confirmed"
+    "mentorName": "",
+    "mentorCredentials": "",
+    "mentorBio": ""
   },
-  "leadership": [
-    {
-      "id": "founder",
-      "name": "Founder",
-      "role": "Founder & Director",
-      "bio": "Profile and photo to be added once confirmed.",
-      "color": "#3C5BFF"
-    },
-    {
-      "id": "head-academics",
-      "name": "Head of Academics",
-      "role": "Curriculum & faculty",
-      "bio": "Profile and photo to be added once confirmed.",
-      "color": "#1F8A5B"
-    },
-    {
-      "id": "head-content",
-      "name": "Head of Content",
-      "role": "Podcast & video",
-      "bio": "Profile and photo to be added once confirmed.",
-      "color": "#9A4A3F"
-    },
-    {
-      "id": "head-ops",
-      "name": "Head of Operations",
-      "role": "Learner success",
-      "bio": "Profile and photo to be added once confirmed.",
-      "color": "#A8884B"
-    }
+  "banners": {
+    "announcements": [
+      "Free Forex Fundamentals course",
+      "Explore free Risk Management lessons",
+      "Trading Psychology learning path",
+      "Discover paid advanced courses",
+      "Enquire about mentor guidance"
+    ],
+    "learning": [
+      "Technical Analysis",
+      "Fundamental Analysis",
+      "Trading Journal Templates",
+      "Market Conditions",
+      "Market Insights",
+      "Forex Glossary"
+    ]
+  },
+  "faq": [
+    [
+      "Do I need trading experience?",
+      "No. Forex Fundamentals starts with currency pairs, quotes and the structure of the market."
+    ],
+    [
+      "How long does a course take?",
+      "Each course lists its proposed study duration. Your pace will depend on how much time you spend on the exercises."
+    ],
+    [
+      "Are classes online or in person?",
+      "Self-paced lessons are designed for online study. Ask about the availability and format of mentor or group sessions."
+    ],
+    [
+      "Will I receive a certificate?",
+      "Certificate availability and completion requirements should be confirmed with the academy before enrollment."
+    ],
+    [
+      "Is mentorship included?",
+      "Mentor support is a separate option unless your written course offer includes it."
+    ],
+    [
+      "Can I practice with a demo account?",
+      "A demo account can help you explore a platform using simulated funds. Conditions may differ from live trading."
+    ],
+    [
+      "Does training guarantee trading profits?",
+      "No. Forex trading involves substantial risk and losses are possible. Education cannot guarantee results."
+    ],
+    [
+      "How do I request a refund?",
+      "Contact the academy with your enrollment details. Review the applicable written refund terms before paying for a course."
+    ],
+    [
+      "Can I speak with a mentor before enrolling?",
+      "Prepare a consultation enquiry to discuss course topics and available learning formats."
+    ],
+    [
+      "How do I enroll?",
+      "Choose a course and enquire about availability, fees and enrollment requirements. Review the written offer before enrolling."
+    ]
+  ],
+  "benefits": [
+    [
+      "Structured education",
+      "Follow a clear learning path from beginner to advanced concepts."
+    ],
+    [
+      "Practical learning",
+      "Explore chart exercises and simulated practice."
+    ],
+    [
+      "Mentor guidance",
+      "Discuss difficult concepts and review study questions."
+    ],
+    [
+      "Risk awareness",
+      "Learn to recognize exposure and the possibility of loss."
+    ],
+    [
+      "Flexible learning",
+      "Organize your study around your own schedule."
+    ]
+  ],
+  "values": [
+    [
+      "Education",
+      "Clear explanations and structured learning."
+    ],
+    [
+      "Integrity",
+      "Transparent information and responsible communication."
+    ],
+    [
+      "Discipline",
+      "Consistent study and thoughtful decision-making."
+    ],
+    [
+      "Community",
+      "Respectful support for learners at every level."
+    ],
+    [
+      "Risk awareness",
+      "Understanding the possibility of losses."
+    ]
+  ],
+  "whyChoose": [
+    "Courses organized by experience level",
+    "Practical chart-reading exercises",
+    "Dedicated risk management education",
+    "Clear learning objectives",
+    "Mentor support options",
+    "Downloadable study resources"
+  ],
+  "founder": [
+    "Founder or mentor name: to be added",
+    "Professional designation: to be added",
+    "Relevant qualifications and experience: to be added",
+    "Areas of expertise: to be added",
+    "Biography and approved photograph: to be added"
+  ],
+  "portal": [
+    [
+      "My courses",
+      "Course descriptions",
+      "Continue learning",
+      "Enrollment status"
+    ],
+    [
+      "Learning progress",
+      "Completed lessons",
+      "Remaining lessons",
+      "Completion percentage"
+    ],
+    [
+      "Lesson viewer",
+      "Lesson notes",
+      "Practice prompts",
+      "Completion marks"
+    ],
+    [
+      "Study materials",
+      "Course notes",
+      "Glossary",
+      "Journal templates"
+    ],
+    [
+      "Mentor support",
+      "Consultation requests",
+      "Learning questions",
+      "Session availability"
+    ],
+    [
+      "Certificates",
+      "Completion requirements",
+      "Eligibility review",
+      "Download when available"
+    ]
+  ],
+  "reviewFields": [
+    "Student name with permission",
+    "Course completed",
+    "Review text",
+    "Review date",
+    "Verified rating, if available"
+  ],
+  "sessions": [
+    [
+      "Asian session",
+      "Tokyo and other Asian financial centers",
+      "Regional announcements",
+      "Changes in market activity"
+    ],
+    [
+      "European session",
+      "London and other European financial centers",
+      "European economic releases",
+      "Overlap with other sessions"
+    ],
+    [
+      "New York session",
+      "US financial markets",
+      "US economic announcements",
+      "Overlap with the European session"
+    ]
+  ],
+  "events": [
+    "Interest rate decisions",
+    "Inflation reports",
+    "Employment data",
+    "GDP reports",
+    "Central bank speeches",
+    "Consumer confidence reports"
   ]
 }
