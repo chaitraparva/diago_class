@@ -1,0 +1,27 @@
+{
+  "_note": "Dummy ad creatives. Replace with your ad network (e.g. Google AdSense) or sponsor data from the database.",
+  "preroll": {
+    "videoUrl": "/media/videos/ad-preroll.mp4",
+    "skipAfter": 5,
+    "clickUrl": "#",
+    "advertiser": "Sample advertiser"
+  },
+  "native": [
+    {
+      "id": "native-1",
+      "advertiser": "Sample broker",
+      "title": "Open a demo trading account",
+      "body": "Practise with virtual money before you risk real capital.",
+      "cta": "Learn more",
+      "url": "#"
+    },
+    {
+      "id": "native-2",
+      "advertiser": "Sample charting tool",
+      "title": "Advanced charts, free for 30 days",
+      "body": "Sponsored placement shown between course cards.",
+      "cta": "Try it",
+      "url": "#"
+    }
+  ]
+}

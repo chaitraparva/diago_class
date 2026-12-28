@@ -1,0 +1,161 @@
+[
+  {
+    "id": "season-1",
+    "number": 1,
+    "title": "Season 1 · The Traders' Table",
+    "description": "Honest conversations with traders about wins, losses and lessons.",
+    "episodes": [
+      {
+        "id": "s1e1",
+        "season": 1,
+        "episode": 1,
+        "title": "From a salaried job to full-time trading",
+        "guest": "Arjun · Guest trader, Mumbai",
+        "duration": "48 min",
+        "description": "Arjun · Guest trader joins us to talk about from a salaried job to full-time trading. A candid conversation about what really happens in the markets, and what listeners can learn from it.",
+        "videoUrl": "/media/videos/podcast-1.mp4",
+        "thumbnail": "/media/posters/podcast-1.jpg",
+        "publishedAt": "2026-10-01",
+        "views": 1200
+      },
+      {
+        "id": "s1e2",
+        "season": 1,
+        "episode": 2,
+        "title": "What a 30% drawdown taught me",
+        "guest": "Meera · Guest trader, Bengaluru",
+        "duration": "41 min",
+        "description": "Meera · Guest trader joins us to talk about what a 30% drawdown taught me. A candid conversation about what really happens in the markets, and what listeners can learn from it.",
+        "videoUrl": "/media/videos/podcast-2.mp4",
+        "thumbnail": "/media/posters/podcast-2.jpg",
+        "publishedAt": "2026-10-06",
+        "views": 1540
+      },
+      {
+        "id": "s1e3",
+        "season": 1,
+        "episode": 3,
+        "title": "Reading the opening bell",
+        "guest": "Market Educator",
+        "duration": "35 min",
+        "description": "Market Educator joins us to talk about reading the opening bell. A candid conversation about what really happens in the markets, and what listeners can learn from it.",
+        "videoUrl": "/media/videos/podcast-3.mp4",
+        "thumbnail": "/media/posters/podcast-3.jpg",
+        "publishedAt": "2026-10-11",
+        "views": 1880
+      },
+      {
+        "id": "s1e4",
+        "season": 1,
+        "episode": 4,
+        "title": "The F&O myths beginners believe",
+        "guest": "Rohit · Guest trader, Delhi",
+        "duration": "52 min",
+        "description": "Rohit · Guest trader joins us to talk about the F&O myths beginners believe. A candid conversation about what really happens in the markets, and what listeners can learn from it.",
+        "videoUrl": "/media/videos/podcast-4.mp4",
+        "thumbnail": "/media/posters/podcast-4.jpg",
+        "publishedAt": "2026-10-16",
+        "views": 2220
+      },
+      {
+        "id": "s1e5",
+        "season": 1,
+        "episode": 5,
+        "title": "Risk first: sizing every trade",
+        "guest": "Risk Coach",
+        "duration": "39 min",
+        "description": "Risk Coach joins us to talk about risk first: sizing every trade. A candid conversation about what really happens in the markets, and what listeners can learn from it.",
+        "videoUrl": "/media/videos/podcast-1.mp4",
+        "thumbnail": "/media/posters/podcast-1.jpg",
+        "publishedAt": "2026-10-21",
+        "views": 2560
+      },
+      {
+        "id": "s1e6",
+        "season": 1,
+        "episode": 6,
+        "title": "My worst trade, explained",
+        "guest": "Kavya · Guest trader, Pune",
+        "duration": "44 min",
+        "description": "Kavya · Guest trader joins us to talk about my worst trade, explained. A candid conversation about what really happens in the markets, and what listeners can learn from it.",
+        "videoUrl": "/media/videos/podcast-2.mp4",
+        "thumbnail": "/media/posters/podcast-2.jpg",
+        "publishedAt": "2026-10-26",
+        "views": 2900
+      }
+    ]
+  },
+  {
+    "id": "season-2",
+    "number": 2,
+    "title": "Season 2 · Global Markets Stories",
+    "description": "Traders from around the world on currencies, gold and global events.",
+    "episodes": [
+      {
+        "id": "s2e1",
+        "season": 2,
+        "episode": 1,
+        "title": "Gold in uncertain times",
+        "guest": "Global Markets Specialist",
+        "duration": "46 min",
+        "description": "Global Markets Specialist joins us to talk about gold in uncertain times. A candid conversation about what really happens in the markets, and what listeners can learn from it.",
+        "videoUrl": "/media/videos/podcast-3.mp4",
+        "thumbnail": "/media/posters/podcast-3.jpg",
+        "publishedAt": "2026-11-01",
+        "views": 3240
+      },
+      {
+        "id": "s2e2",
+        "season": 2,
+        "episode": 2,
+        "title": "Inside a forex trader's day",
+        "guest": "Faisal · Guest trader, Dubai",
+        "duration": "50 min",
+        "description": "Faisal · Guest trader joins us to talk about inside a forex trader's day. A candid conversation about what really happens in the markets, and what listeners can learn from it.",
+        "videoUrl": "/media/videos/podcast-4.mp4",
+        "thumbnail": "/media/posters/podcast-4.jpg",
+        "publishedAt": "2026-11-06",
+        "views": 3580
+      },
+      {
+        "id": "s2e3",
+        "season": 2,
+        "episode": 3,
+        "title": "How institutions move price",
+        "guest": "Guest analyst",
+        "duration": "43 min",
+        "description": "Guest analyst joins us to talk about how institutions move price. A candid conversation about what really happens in the markets, and what listeners can learn from it.",
+        "videoUrl": "/media/videos/podcast-1.mp4",
+        "thumbnail": "/media/posters/podcast-1.jpg",
+        "publishedAt": "2026-11-11",
+        "views": 3920
+      },
+      {
+        "id": "s2e4",
+        "season": 2,
+        "episode": 4,
+        "title": "Crude oil and the news cycle",
+        "guest": "Wei · Guest trader, Singapore",
+        "duration": "38 min",
+        "description": "Wei · Guest trader joins us to talk about crude oil and the news cycle. A candid conversation about what really happens in the markets, and what listeners can learn from it.",
+        "videoUrl": "/media/videos/podcast-2.mp4",
+        "thumbnail": "/media/posters/podcast-2.jpg",
+        "publishedAt": "2026-11-16",
+        "views": 4260
+      },
+      {
+        "id": "s2e5",
+        "season": 2,
+        "episode": 5,
+        "title": "Building a trading journal that works",
+        "guest": "Risk Coach",
+        "duration": "36 min",
+        "description": "Risk Coach joins us to talk about building a trading journal that works. A candid conversation about what really happens in the markets, and what listeners can learn from it.",
+        "videoUrl": "/media/videos/podcast-3.mp4",
+        "thumbnail": "/media/posters/podcast-3.jpg",
+        "publishedAt": "2026-11-21",
+        "views": 4600
+      }
+    ]
+  }
+]

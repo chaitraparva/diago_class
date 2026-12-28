@@ -1,0 +1,34 @@
+[
+  {
+    "id": "market-educator",
+    "name": "Market Educator",
+    "role": "Technical analysis",
+    "initial": "M",
+    "color": "#1F8A5B",
+    "bio": "Profile to be added once confirmed."
+  },
+  {
+    "id": "financial-educator",
+    "name": "Financial Educator",
+    "role": "Derivatives & fundamentals",
+    "initial": "F",
+    "color": "#B8924A",
+    "bio": "Profile to be added once confirmed."
+  },
+  {
+    "id": "global-specialist",
+    "name": "Global Markets Specialist",
+    "role": "Forex & commodities",
+    "initial": "G",
+    "color": "#22364E",
+    "bio": "Profile to be added once confirmed."
+  },
+  {
+    "id": "risk-coach",
+    "name": "Risk Coach",
+    "role": "Capital management & psychology",
+    "initial": "R",
+    "color": "#C0504D",
+    "bio": "Profile to be added once confirmed."
+  }
+]

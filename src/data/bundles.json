@@ -1,0 +1,52 @@
+[
+  {
+    "id": "beginner-bundle",
+    "title": "Beginner Bundle",
+    "level": "Beginner",
+    "price": 5499,
+    "featured": false,
+    "description": "Everything you need to start: market basics, candlesticks and risk management.",
+    "courseIds": [
+      "stock-market-foundations",
+      "candlestick-trading-mastery",
+      "capital-risk-management"
+    ],
+    "mrp": 11997,
+    "thumbnail": null
+  },
+  {
+    "id": "complete-trader-bundle",
+    "title": "Complete Trader Bundle",
+    "level": "All levels",
+    "price": 24999,
+    "featured": true,
+    "description": "Every recorded course plus all live cohorts. Our most complete package.",
+    "courseIds": [
+      "stock-market-foundations",
+      "candlestick-trading-mastery",
+      "capital-risk-management",
+      "technical-analysis-pro",
+      "futures-options-fundamentals",
+      "forex-currency-markets",
+      "gold-oil-commodities",
+      "trading-psychology-journaling",
+      "algo-trading-python"
+    ],
+    "mrp": 61491,
+    "thumbnail": null
+  },
+  {
+    "id": "global-markets-bundle",
+    "title": "Global Markets Bundle",
+    "level": "Beginner",
+    "price": 4999,
+    "featured": false,
+    "description": "Forex, gold, oil and commodity markets in one package.",
+    "courseIds": [
+      "forex-currency-markets",
+      "gold-oil-commodities"
+    ],
+    "mrp": 8498,
+    "thumbnail": null
+  }
+]

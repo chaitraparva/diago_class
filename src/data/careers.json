@@ -1,0 +1,54 @@
+[
+ {
+  "id": "market-educator",
+  "title": "Market Educator (Technical Analysis)",
+  "team": "Faculty",
+  "location": "Bengaluru / Hybrid",
+  "type": "Full-time",
+  "summary": "Teach live cohorts and record lessons on chart reading, price action and risk management.",
+  "points": [
+   "Deliver live sessions and answer learner questions",
+   "Record and update course lessons",
+   "Review assignments and journals"
+  ]
+ },
+ {
+  "id": "content-producer",
+  "title": "Video & Podcast Producer",
+  "team": "Content",
+  "location": "Bengaluru",
+  "type": "Full-time",
+  "summary": "Produce course videos and the Diago Podcast, from shoot to final edit.",
+  "points": [
+   "Plan and shoot lessons and podcast episodes",
+   "Edit, colour and mix audio",
+   "Manage the video library"
+  ]
+ },
+ {
+  "id": "learner-success",
+  "title": "Learner Success Associate",
+  "team": "Operations",
+  "location": "Remote (India)",
+  "type": "Full-time",
+  "summary": "Help learners choose the right course and support them through it.",
+  "points": [
+   "Answer enquiries by call, chat and email",
+   "Onboard new learners",
+   "Collect feedback for the course team"
+  ]
+ },
+ {
+  "id": "frontend-intern",
+  "title": "Frontend Developer Intern",
+  "team": "Technology",
+  "location": "Bengaluru / Hybrid",
+  "type": "Internship",
+  "summary": "Work on the academy website and learning platform in React.",
+  "points": [
+   "Build and improve pages in React",
+   "Fix bugs and improve performance",
+   "Work with the design team on new features"
+  ]
+ }
+]

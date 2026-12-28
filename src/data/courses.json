@@ -1,912 +1,875 @@
 [
   {
-    "slug": "forex-fundamentals",
-    "title": "Forex Fundamentals",
+    "id": "stock-market-foundations",
+    "title": "Stock Market Foundations",
+    "type": "recorded",
     "level": "Beginner",
-    "duration": "4 weeks",
-    "icon": "layers",
-    "price": 0,
-    "description": "Build a foundation in currency markets, quotes and trading terminology.",
-    "outcome": "Explain how currency pairs are quoted and describe the risks of leveraged trading.",
-    "lessons": [
-      {
-        "title": "Currency pairs",
-        "text": "A currency pair expresses the value of one currency in another. In EUR/USD, EUR is the base currency and USD is the quote currency. A quote of 1.10 means one euro is valued at 1.10 US dollars.",
-        "video": "https://www.youtube.com/watch?v=w3AooTZwLjo"
-      },
-      {
-        "title": "Bid, ask and spread",
-        "text": "The bid is the price at which a dealer buys the base currency and the ask is the price at which the dealer sells it. The difference is the spread. Other costs may include commissions and overnight financing.",
-        "video": "https://www.youtube.com/watch?v=4Ikh_oVGxxI"
-      },
-      {
-        "title": "Market sessions",
-        "text": "Forex activity is often grouped into Asian, European and North American sessions. Participation changes throughout the day and around holidays. Session hours can shift with daylight saving time.",
-        "video": "https://www.youtube.com/watch?v=rVcFljogZVk"
-      },
-      {
-        "title": "Demo practice",
-        "text": "A demo account uses simulated funds. Practice locating quotes, recording an observation and reviewing the platform’s order descriptions. Simulated results cannot predict live performance.",
-        "video": "https://www.youtube.com/watch?v=JRoS3Vc1a-o"
-      }
+    "category": "Indian Markets",
+    "price": 2499,
+    "mrp": 3999,
+    "mentorId": "market-educator",
+    "shortDescription": "How NSE and BSE work, order types, market participants and reading a stock quote.",
+    "description": "How NSE and BSE work, order types, market participants and reading a stock quote. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "4 hours",
+    "lessonCount": 9,
+    "rating": 4.5,
+    "learners": 120,
+    "outcomes": [
+      "Understand how exchanges work",
+      "Apply order types explained",
+      "Practise building your first watchlist",
+      "Approach the markets with a risk-first mindset"
     ],
-    "syllabus": [
+    "requirements": [
+      "No prior experience needed",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
       {
-        "title": "Introduction to forex",
-        "points": [
-          "What forex means",
-          "Why currencies exchange",
-          "Common market participants"
+        "id": "m1",
+        "title": "Getting started",
+        "lessons": [
+          {
+            "id": "stock-market-foundations-m1-l1",
+            "title": "How exchanges work",
+            "duration": "8:00",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": true
+          },
+          {
+            "id": "stock-market-foundations-m1-l2",
+            "title": "Shares, indices and market caps",
+            "duration": "11:17",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": false
+          },
+          {
+            "id": "stock-market-foundations-m1-l3",
+            "title": "Opening a demat account",
+            "duration": "14:34",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "How currency markets work",
-        "points": [
-          "Decentralized trading",
-          "Dealer quotes",
-          "Market hours and holidays"
+        "id": "m2",
+        "title": "Placing orders",
+        "lessons": [
+          {
+            "id": "stock-market-foundations-m2-l1",
+            "title": "Order types explained",
+            "duration": "17:51",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          },
+          {
+            "id": "stock-market-foundations-m2-l2",
+            "title": "How an order is executed",
+            "duration": "20:08",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          },
+          {
+            "id": "stock-market-foundations-m2-l3",
+            "title": "Reading a stock quote",
+            "duration": "9:25",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Major, minor and exotic pairs",
-        "points": [
-          "Major pair examples",
-          "Cross currency pairs",
-          "Emerging-market considerations"
-        ]
-      },
-      {
-        "title": "Base and quote currencies",
-        "points": [
-          "Base currency identification",
-          "Quote currency identification",
-          "Reading a quote aloud"
-        ]
-      },
-      {
-        "title": "Bid, ask and spread",
-        "points": [
-          "Bid price",
-          "Ask price",
-          "Spread and transaction costs"
-        ]
-      },
-      {
-        "title": "Pips and lot sizes",
-        "points": [
-          "Pip conventions",
-          "Standard, mini and micro lots",
-          "Calculating a price change"
-        ]
-      },
-      {
-        "title": "Market sessions",
-        "points": [
-          "Asian session",
-          "European session",
-          "New York session and overlaps"
-        ]
-      },
-      {
-        "title": "Leverage and margin",
-        "points": [
-          "Leveraged exposure",
-          "Margin requirements",
-          "Margin calls and liquidation risk"
-        ]
-      },
-      {
-        "title": "Demo accounts",
-        "points": [
-          "Simulated funds",
-          "Platform navigation",
-          "Limits of demo results"
-        ]
-      },
-      {
-        "title": "Basic trading terminology",
-        "points": [
-          "Order types",
-          "Long and short positions",
-          "Trading journal terminology"
+        "id": "m3",
+        "title": "The market ecosystem",
+        "lessons": [
+          {
+            "id": "stock-market-foundations-m3-l1",
+            "title": "Market participants",
+            "duration": "12:42",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": false
+          },
+          {
+            "id": "stock-market-foundations-m3-l2",
+            "title": "SEBI and regulation",
+            "duration": "15:59",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": false
+          },
+          {
+            "id": "stock-market-foundations-m3-l3",
+            "title": "Building your first watchlist",
+            "duration": "18:16",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": false
+          }
         ]
       }
     ]
   },
   {
-    "slug": "technical-analysis",
-    "title": "Technical Analysis",
+    "id": "candlestick-trading-mastery",
+    "title": "Candlestick Trading Mastery",
+    "type": "recorded",
+    "level": "Beginner",
+    "category": "Technical Analysis",
+    "price": 2999,
+    "mrp": 4999,
+    "mentorId": "market-educator",
+    "shortDescription": "Read price action through candlesticks: single and multi-candle patterns, context and confirmation.",
+    "description": "Read price action through candlesticks: single and multi-candle patterns, context and confirmation. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "5 hours",
+    "lessonCount": 9,
+    "rating": 4.6,
+    "learners": 205,
+    "outcomes": [
+      "Understand anatomy of a candle",
+      "Apply doji, hammer and shooting star",
+      "Practise common mistakes to avoid",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "No prior experience needed",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "Candle basics",
+        "lessons": [
+          {
+            "id": "candlestick-trading-mastery-m1-l1",
+            "title": "Anatomy of a candle",
+            "duration": "21:33",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": true
+          },
+          {
+            "id": "candlestick-trading-mastery-m1-l2",
+            "title": "Bullish and bearish candles",
+            "duration": "10:50",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": false
+          },
+          {
+            "id": "candlestick-trading-mastery-m1-l3",
+            "title": "Wicks and what they mean",
+            "duration": "13:07",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "title": "Patterns",
+        "lessons": [
+          {
+            "id": "candlestick-trading-mastery-m2-l1",
+            "title": "Doji, hammer and shooting star",
+            "duration": "16:24",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          },
+          {
+            "id": "candlestick-trading-mastery-m2-l2",
+            "title": "Engulfing patterns",
+            "duration": "19:41",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          },
+          {
+            "id": "candlestick-trading-mastery-m2-l3",
+            "title": "Morning and evening stars",
+            "duration": "8:58",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "title": "Context",
+        "lessons": [
+          {
+            "id": "candlestick-trading-mastery-m3-l1",
+            "title": "Support and resistance",
+            "duration": "11:15",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": false
+          },
+          {
+            "id": "candlestick-trading-mastery-m3-l2",
+            "title": "Volume confirmation",
+            "duration": "14:32",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": false
+          },
+          {
+            "id": "candlestick-trading-mastery-m3-l3",
+            "title": "Common mistakes to avoid",
+            "duration": "17:49",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "capital-risk-management",
+    "title": "Capital & Risk Management",
+    "type": "recorded",
+    "level": "Beginner",
+    "category": "Risk",
+    "price": 1999,
+    "mrp": 2999,
+    "mentorId": "risk-coach",
+    "shortDescription": "Position sizing, stop-losses, risk-reward and protecting your capital through drawdowns.",
+    "description": "Position sizing, stop-losses, risk-reward and protecting your capital through drawdowns. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "6 hours",
+    "lessonCount": 7,
+    "rating": 4.7,
+    "learners": 290,
+    "outcomes": [
+      "Understand why most traders lose capital",
+      "Apply position sizing",
+      "Practise building a trading plan",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "No prior experience needed",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "Why capital matters",
+        "lessons": [
+          {
+            "id": "capital-risk-management-m1-l1",
+            "title": "Why most traders lose capital",
+            "duration": "20:06",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": true
+          },
+          {
+            "id": "capital-risk-management-m1-l2",
+            "title": "The maths of losses",
+            "duration": "9:23",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "title": "Controlling risk",
+        "lessons": [
+          {
+            "id": "capital-risk-management-m2-l1",
+            "title": "Position sizing",
+            "duration": "12:40",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          },
+          {
+            "id": "capital-risk-management-m2-l2",
+            "title": "Stop-loss placement",
+            "duration": "15:57",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          },
+          {
+            "id": "capital-risk-management-m2-l3",
+            "title": "Risk-reward ratios",
+            "duration": "18:14",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": false
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "title": "Staying in the game",
+        "lessons": [
+          {
+            "id": "capital-risk-management-m3-l1",
+            "title": "Handling drawdowns",
+            "duration": "21:31",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": false
+          },
+          {
+            "id": "capital-risk-management-m3-l2",
+            "title": "Building a trading plan",
+            "duration": "10:48",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "technical-analysis-pro",
+    "title": "Technical Analysis Pro",
+    "type": "live",
     "level": "Intermediate",
+    "category": "Technical Analysis",
+    "price": 7999,
+    "mrp": 11999,
+    "mentorId": "market-educator",
+    "shortDescription": "A live six-week cohort covering trends, indicators, chart patterns and multi-timeframe analysis.",
+    "description": "A live six-week cohort covering trends, indicators, chart patterns and multi-timeframe analysis. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
     "duration": "6 weeks",
-    "icon": "chart",
-    "price": 49,
-    "description": "Read price charts and evaluate patterns using a consistent analysis process.",
-    "outcome": "Create a chart review that identifies trends, key levels and uncertainty.",
-    "lessons": [
-      {
-        "title": "Chart structure",
-        "text": "A candlestick summarizes the open, high, low and close for a period. Its body shows the open and close, while its wicks show the extremes. Compare several candles to describe the broader structure.",
-        "video": ""
-      },
-      {
-        "title": "Support and resistance",
-        "text": "Support and resistance describe areas where price previously found buying or selling interest. They are zones of past behavior and can fail when market conditions change.",
-        "video": ""
-      },
-      {
-        "title": "Indicators",
-        "text": "A moving average smooths past prices over a chosen period. It can help describe direction, but it lags price and does not establish what happens next. Compare it with the underlying chart.",
-        "video": ""
-      },
-      {
-        "title": "Analysis routine",
-        "text": "Choose a timeframe, describe the recent range and mark areas that deserve attention. Write down a possible scenario and what would invalidate it. Review the chart later to assess your reasoning.",
-        "video": ""
-      }
+    "lessonCount": 6,
+    "rating": 4.8,
+    "learners": 375,
+    "outcomes": [
+      "Understand trend structure",
+      "Apply rsi and macd",
+      "Practise live market walkthrough",
+      "Approach the markets with a risk-first mindset"
     ],
-    "syllabus": [
+    "requirements": [
+      "Basic market knowledge",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
       {
-        "title": "Introduction to technical analysis",
-        "points": [
-          "Purpose of chart analysis",
-          "Historical data limits",
-          "Choosing a timeframe"
+        "id": "m1",
+        "title": "Week 1–2: Structure",
+        "lessons": [
+          {
+            "id": "technical-analysis-pro-m1-l1",
+            "title": "Trend structure",
+            "duration": "13:05",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": true
+          },
+          {
+            "id": "technical-analysis-pro-m1-l2",
+            "title": "Trends and moving averages",
+            "duration": "16:22",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Candlestick charts",
-        "points": [
-          "Candle bodies",
-          "Upper and lower wicks",
-          "Bullish and bearish candles"
+        "id": "m2",
+        "title": "Week 3–4: Tools",
+        "lessons": [
+          {
+            "id": "technical-analysis-pro-m2-l1",
+            "title": "RSI and MACD",
+            "duration": "19:39",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          },
+          {
+            "id": "technical-analysis-pro-m2-l2",
+            "title": "Chart patterns",
+            "duration": "8:56",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Open, high, low and close",
-        "points": [
-          "Opening price",
-          "Highest and lowest prices",
-          "Closing price"
-        ]
-      },
-      {
-        "title": "Market trends",
-        "points": [
-          "Higher highs and lows",
-          "Lower highs and lows",
-          "Range-bound markets"
-        ]
-      },
-      {
-        "title": "Support and resistance",
-        "points": [
-          "Historical support zones",
-          "Historical resistance zones",
-          "Breaks and failed breaks"
-        ]
-      },
-      {
-        "title": "Chart patterns",
-        "points": [
-          "Common pattern shapes",
-          "Confirmation uncertainty",
-          "Documenting invalidation"
-        ]
-      },
-      {
-        "title": "Moving averages",
-        "points": [
-          "Simple moving averages",
-          "Exponential moving averages",
-          "Lag and limitations"
-        ]
-      },
-      {
-        "title": "RSI and MACD fundamentals",
-        "points": [
-          "Relative strength index",
-          "Moving average convergence divergence",
-          "Indicator limitations"
-        ]
-      },
-      {
-        "title": "Multiple timeframes",
-        "points": [
-          "Higher-timeframe context",
-          "Lower-timeframe detail",
-          "Conflicting observations"
-        ]
-      },
-      {
-        "title": "Chart analysis exercises",
-        "points": [
-          "Marking chart observations",
-          "Writing alternative scenarios",
-          "Reviewing the study"
+        "id": "m3",
+        "title": "Week 5–6: Putting it together",
+        "lessons": [
+          {
+            "id": "technical-analysis-pro-m3-l1",
+            "title": "Multi-timeframe analysis",
+            "duration": "11:13",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          },
+          {
+            "id": "technical-analysis-pro-m3-l2",
+            "title": "Live market walkthrough",
+            "duration": "14:30",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": false
+          }
         ]
       }
     ]
   },
   {
-    "slug": "fundamental-analysis",
-    "title": "Fundamental Analysis",
+    "id": "futures-options-fundamentals",
+    "title": "Futures & Options Fundamentals",
+    "type": "live",
     "level": "Intermediate",
-    "duration": "5 weeks",
-    "icon": "layers",
-    "price": 39,
-    "description": "Explore how economic conditions and central bank decisions relate to currencies.",
-    "outcome": "Read an economic release and summarize the factors that may influence market expectations.",
-    "lessons": [
-      {
-        "title": "Economic growth",
-        "text": "Gross domestic product measures the value of goods and services produced in an economy. Growth estimates are revised and can differ from expectations, which complicates market interpretation.",
-        "video": ""
-      },
-      {
-        "title": "Inflation",
-        "text": "Inflation measures changes in the general price level. Central banks consider inflation alongside other conditions when setting policy. The surprise relative to expectations can matter as much as the headline number.",
-        "video": ""
-      },
-      {
-        "title": "Interest rates",
-        "text": "Policy rates influence borrowing costs and can affect relative demand for currencies. Exchange rates also reflect expectations, risk sentiment and developments in other economies.",
-        "video": ""
-      },
-      {
-        "title": "Economic releases",
-        "text": "Before a scheduled release, record the expected figure and its source. Afterward compare the actual figure and any revisions. Avoid attributing every price move to a single event.",
-        "video": ""
-      }
+    "category": "Derivatives",
+    "price": 8999,
+    "mrp": 12999,
+    "mentorId": "financial-educator",
+    "shortDescription": "Contracts, margins, option Greeks and why leverage needs careful risk control.",
+    "description": "Contracts, margins, option Greeks and why leverage needs careful risk control. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "6 weeks",
+    "lessonCount": 7,
+    "rating": 4.9,
+    "learners": 460,
+    "outcomes": [
+      "Understand what derivatives are",
+      "Apply calls and puts",
+      "Practise live q&a recording",
+      "Approach the markets with a risk-first mindset"
     ],
-    "syllabus": [
+    "requirements": [
+      "Basic market knowledge",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
       {
-        "title": "Introduction to fundamental analysis",
-        "points": [
-          "Economic indicators",
-          "Relative currency strength",
-          "Expectations versus outcomes"
+        "id": "m1",
+        "title": "Derivatives basics",
+        "lessons": [
+          {
+            "id": "futures-options-fundamentals-m1-l1",
+            "title": "What derivatives are",
+            "duration": "17:47",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": true
+          },
+          {
+            "id": "futures-options-fundamentals-m1-l2",
+            "title": "Futures contracts and margin",
+            "duration": "20:04",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Gross domestic product",
-        "points": [
-          "Real and nominal GDP",
-          "Growth estimates",
-          "Revisions to past data"
+        "id": "m2",
+        "title": "Options",
+        "lessons": [
+          {
+            "id": "futures-options-fundamentals-m2-l1",
+            "title": "Calls and puts",
+            "duration": "9:21",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": false
+          },
+          {
+            "id": "futures-options-fundamentals-m2-l2",
+            "title": "Option pricing and Greeks",
+            "duration": "12:38",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": false
+          },
+          {
+            "id": "futures-options-fundamentals-m2-l3",
+            "title": "Basic option strategies",
+            "duration": "15:55",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Inflation and CPI",
-        "points": [
-          "Consumer price index",
-          "Headline and core measures",
-          "Inflation expectations"
-        ]
-      },
-      {
-        "title": "Interest rates",
-        "points": [
-          "Policy interest rates",
-          "Relative rate expectations",
-          "Borrowing costs"
-        ]
-      },
-      {
-        "title": "Central bank policies",
-        "points": [
-          "Central bank mandates",
-          "Policy announcements",
-          "Forward guidance"
-        ]
-      },
-      {
-        "title": "Employment reports",
-        "points": [
-          "Employment changes",
-          "Unemployment rates",
-          "Wage growth"
-        ]
-      },
-      {
-        "title": "Economic calendars",
-        "points": [
-          "Release dates and times",
-          "Forecast and previous values",
-          "Time zone conversion"
-        ]
-      },
-      {
-        "title": "Market expectations",
-        "points": [
-          "Consensus forecasts",
-          "Surprise relative to forecasts",
-          "Revisions and uncertainty"
-        ]
-      },
-      {
-        "title": "Currency reactions to news",
-        "points": [
-          "Initial price movement",
-          "Other simultaneous news",
-          "Limits of causal explanations"
-        ]
-      },
-      {
-        "title": "Economic release analysis",
-        "points": [
-          "Reading the release",
-          "Comparing actual and expected figures",
-          "Recording observations"
+        "id": "m3",
+        "title": "Risk",
+        "lessons": [
+          {
+            "id": "futures-options-fundamentals-m3-l1",
+            "title": "Leverage and risk",
+            "duration": "18:12",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          },
+          {
+            "id": "futures-options-fundamentals-m3-l2",
+            "title": "Live Q&A recording",
+            "duration": "21:29",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          }
         ]
       }
     ]
   },
   {
-    "slug": "risk-management",
-    "title": "Risk Management",
-    "level": "All levels",
-    "duration": "4 weeks",
-    "icon": "target",
-    "price": 0,
-    "description": "Understand exposure, potential losses and the limits of risk controls.",
-    "outcome": "Draft a personal risk checklist for educational practice.",
-    "lessons": [
-      {
-        "title": "Exposure",
-        "text": "Exposure is the value of a position affected by market moves. Leverage can magnify gains and losses relative to the funds committed. Understand the product terms before considering any position.",
-        "video": "https://www.youtube.com/watch?v=YqzljCdXmy4"
-      },
-      {
-        "title": "Position size",
-        "text": "Position size determines how much of an instrument is held. A risk estimate depends on the size, price movement and costs. A planned exit may execute at a different price during volatility.",
-        "video": "https://www.youtube.com/watch?v=wjHWc_i4QkU"
-      },
-      {
-        "title": "Drawdown",
-        "text": "Drawdown describes a decline from a previous peak in account value. Tracking it can reveal the effect of losses over time. Consider whether a loss could exceed your financial tolerance.",
-        "video": "https://www.youtube.com/watch?v=fSBQ_1p9NPk"
-      },
-      {
-        "title": "Risk checklist",
-        "text": "Document the instrument, exposure, possible loss, costs and conditions that would make you stop. Review the checklist before a simulated exercise and record what you learned afterward.",
-        "video": "https://www.youtube.com/watch?v=EB51HNjE7sI"
-      }
-    ],
-    "syllabus": [
-      {
-        "title": "Understanding trading risk",
-        "points": [
-          "Market risk",
-          "Execution risk",
-          "Counterparty and product terms"
-        ]
-      },
-      {
-        "title": "Capital exposure",
-        "points": [
-          "Position value",
-          "Exposure relative to capital",
-          "Concentration"
-        ]
-      },
-      {
-        "title": "Position sizing",
-        "points": [
-          "Position units",
-          "Potential loss estimates",
-          "Costs and uncertainty"
-        ]
-      },
-      {
-        "title": "Leverage and margin",
-        "points": [
-          "Leverage mechanics",
-          "Margin requirements",
-          "Forced liquidation risk"
-        ]
-      },
-      {
-        "title": "Stop orders and execution uncertainty",
-        "points": [
-          "Stop order types",
-          "Price gaps",
-          "Slippage"
-        ]
-      },
-      {
-        "title": "Risk-to-reward concepts",
-        "points": [
-          "Potential loss",
-          "Potential gain",
-          "Uncertainty in outcomes"
-        ]
-      },
-      {
-        "title": "Drawdown",
-        "points": [
-          "Peak-to-trough decline",
-          "Tracking a series of losses",
-          "Recovery uncertainty"
-        ]
-      },
-      {
-        "title": "Trading costs",
-        "points": [
-          "Spreads",
-          "Commissions",
-          "Overnight financing"
-        ]
-      },
-      {
-        "title": "Risk management checklists",
-        "points": [
-          "Instrument and exposure",
-          "Risk assumptions",
-          "Conditions for stopping an exercise"
-        ]
-      },
-      {
-        "title": "Reviewing simulated trades",
-        "points": [
-          "Recording decisions",
-          "Comparing plan and outcome",
-          "Lessons for future study"
-        ]
-      }
-    ]
-  },
-  {
-    "slug": "trading-psychology",
-    "title": "Trading Psychology",
-    "level": "All levels",
-    "duration": "3 weeks",
-    "icon": "layers",
-    "price": 0,
-    "description": "Recognize decision-making habits and build a reflective study routine.",
-    "outcome": "Develop a journal routine that separates observations from emotional reactions.",
-    "lessons": [
-      {
-        "title": "Decision habits",
-        "text": "People can give recent outcomes too much weight. Recording the reasons for a decision before reviewing the result helps separate process from outcome.",
-        "video": "https://www.youtube.com/watch?v=xbtLjVUSWY4"
-      },
-      {
-        "title": "Emotional triggers",
-        "text": "Uncertainty can prompt anxiety, urgency or overconfidence. Identify situations that make you rush and practice taking a pause before continuing an exercise.",
-        "video": "https://www.youtube.com/watch?v=z-AFO95QkYI"
-      },
-      {
-        "title": "Consistency",
-        "text": "A routine can make it easier to review decisions. Use the same questions for each chart study and note when you depart from your plan.",
-        "video": "https://www.youtube.com/watch?v=O_AqLrtE9sU"
-      },
-      {
-        "title": "Reflection",
-        "text": "Review journal entries for repeated patterns. Choose one study habit to improve and evaluate it over several sessions without treating a single result as proof.",
-        "video": "https://www.youtube.com/watch?v=gGApk-xVyIc"
-      }
-    ],
-    "syllabus": [
-      {
-        "title": "Emotional awareness",
-        "points": [
-          "Recognizing emotions",
-          "Separating facts from feelings",
-          "Recording reactions"
-        ]
-      },
-      {
-        "title": "Fear and uncertainty",
-        "points": [
-          "Uncertainty in markets",
-          "Stress responses",
-          "Taking a study pause"
-        ]
-      },
-      {
-        "title": "Overconfidence",
-        "points": [
-          "Confidence after wins",
-          "Small sample limitations",
-          "Checking assumptions"
-        ]
-      },
-      {
-        "title": "Impulsive decisions",
-        "points": [
-          "Recognizing urgency",
-          "Decision pauses",
-          "Reviewing the plan"
-        ]
-      },
-      {
-        "title": "Overtrading",
-        "points": [
-          "Frequent decisions",
-          "Costs of repeated trades",
-          "Identifying patterns in a journal"
-        ]
-      },
-      {
-        "title": "Building discipline",
-        "points": [
-          "Consistent review questions",
-          "Documenting exceptions",
-          "Building study habits"
-        ]
-      },
-      {
-        "title": "Decision journaling",
-        "points": [
-          "Reasons before an exercise",
-          "Emotions during a study",
-          "Reflection afterward"
-        ]
-      },
-      {
-        "title": "Reviewing mistakes",
-        "points": [
-          "Process and outcome",
-          "Repeated errors",
-          "One improvement at a time"
-        ]
-      },
-      {
-        "title": "Developing a study routine",
-        "points": [
-          "Scheduling study time",
-          "Setting learning goals",
-          "Weekly review"
-        ]
-      },
-      {
-        "title": "Managing expectations",
-        "points": [
-          "Realistic learning goals",
-          "Limits of predictions",
-          "Measuring progress through knowledge"
-        ]
-      }
-    ]
-  },
-  {
-    "slug": "advanced-market-skills",
-    "title": "Advanced Market Skills",
-    "level": "Advanced",
-    "duration": "8 weeks",
-    "icon": "target",
-    "price": 79,
-    "description": "Practice multi-timeframe analysis, scenario planning and performance review.",
-    "outcome": "Produce a structured market study with alternative scenarios and a review plan.",
-    "lessons": [
-      {
-        "title": "Multiple timeframes",
-        "text": "A longer timeframe provides context while a shorter one reveals more detail. The same market may appear to trend on one chart and range on another. Record both observations.",
-        "video": ""
-      },
-      {
-        "title": "Volatility regimes",
-        "text": "Volatility describes the extent of price variation. Compare recent ranges with earlier periods and consider the role of scheduled events. Past volatility does not fix future movement.",
-        "video": ""
-      },
-      {
-        "title": "Scenario planning",
-        "text": "Write a base scenario and an alternative. Identify observable conditions that would challenge each one. A scenario is a conditional explanation, not a prediction.",
-        "video": ""
-      },
-      {
-        "title": "Performance review",
-        "text": "Group journal entries by the conditions observed and review the quality of the process. Small samples and changing markets can make apparent patterns unreliable.",
-        "video": ""
-      }
-    ],
-    "syllabus": [
-      {
-        "title": "Advanced market structure",
-        "points": [
-          "Swing structure",
-          "Ranges and breakouts",
-          "Changing conditions"
-        ]
-      },
-      {
-        "title": "Multiple timeframe analysis",
-        "points": [
-          "Higher-timeframe context",
-          "Lower-timeframe observations",
-          "Reconciling differences"
-        ]
-      },
-      {
-        "title": "Price action",
-        "points": [
-          "Candle sequences",
-          "Historical zones",
-          "Failed price moves"
-        ]
-      },
-      {
-        "title": "Volatility analysis",
-        "points": [
-          "Range measurements",
-          "Changing volatility",
-          "Event-related uncertainty"
-        ]
-      },
-      {
-        "title": "Market liquidity concepts",
-        "points": [
-          "Bid and ask depth",
-          "Liquidity variation",
-          "Limitations of visible data"
-        ]
-      },
-      {
-        "title": "Economic event planning",
-        "points": [
-          "Scheduled releases",
-          "Alternative outcomes",
-          "Post-event review"
-        ]
-      },
-      {
-        "title": "Scenario development",
-        "points": [
-          "Base scenario",
-          "Alternative scenario",
-          "Invalidation conditions"
-        ]
-      },
-      {
-        "title": "Risk assessment",
-        "points": [
-          "Exposure assumptions",
-          "Potential loss scenarios",
-          "Execution limitations"
-        ]
-      },
-      {
-        "title": "Historical market studies",
-        "points": [
-          "Choosing a study period",
-          "Recording observations",
-          "Avoiding hindsight bias"
-        ]
-      },
-      {
-        "title": "Performance review",
-        "points": [
-          "Process quality",
-          "Sample size",
-          "Documented improvements"
-        ]
-      }
-    ]
-  },
-  {
-    "slug": "stock-market-basics",
-    "title": "Stock Market Basics",
+    "id": "forex-currency-markets",
+    "title": "Forex & Currency Markets",
+    "type": "recorded",
     "level": "Beginner",
-    "duration": "4 weeks",
-    "icon": "chart",
-    "price": 29,
-    "description": "Learn the language of equities, exchanges and company analysis.",
-    "outcome": "Describe how shares trade and identify basic company information.",
-    "lessons": [
-      {
-        "title": "Shares and ownership",
-        "text": "A share represents an ownership interest in a company. Shareholders may receive dividends, but payments are not guaranteed and prices can fall.",
-        "video": ""
-      },
-      {
-        "title": "Exchanges",
-        "text": "Exchanges provide venues for buying and selling listed securities. Trading hours, order rules and settlement arrangements vary by market.",
-        "video": ""
-      },
-      {
-        "title": "Company reports",
-        "text": "An income statement summarizes revenue and expenses over a period. A balance sheet shows assets and liabilities at a point in time. Read the notes for context.",
-        "video": ""
-      },
-      {
-        "title": "Diversification",
-        "text": "Diversification means spreading exposure across different assets. It can reduce some concentration risks, though it cannot eliminate losses.",
-        "video": ""
-      }
+    "category": "International",
+    "price": 2999,
+    "mrp": 4499,
+    "mentorId": "global-specialist",
+    "shortDescription": "Currency pairs, pips and lots, trading sessions and the economic events that move currencies.",
+    "description": "Currency pairs, pips and lots, trading sessions and the economic events that move currencies. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "4 hours",
+    "lessonCount": 6,
+    "rating": 4.5,
+    "learners": 545,
+    "outcomes": [
+      "Understand the global currency market",
+      "Apply pips, lots and leverage",
+      "Practise risk in forex",
+      "Approach the markets with a risk-first mindset"
     ],
-    "syllabus": [
+    "requirements": [
+      "No prior experience needed",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
       {
-        "title": "Introduction to stocks",
-        "points": [
-          "What a share represents",
-          "Company ownership",
-          "Price and valuation"
+        "id": "m1",
+        "title": "How forex works",
+        "lessons": [
+          {
+            "id": "forex-currency-markets-m1-l1",
+            "title": "The global currency market",
+            "duration": "10:46",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": true
+          },
+          {
+            "id": "forex-currency-markets-m1-l2",
+            "title": "Currency pairs",
+            "duration": "13:03",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Stock exchanges",
-        "points": [
-          "Listed markets",
-          "Trading sessions",
-          "Order and settlement basics"
+        "id": "m2",
+        "title": "Mechanics",
+        "lessons": [
+          {
+            "id": "forex-currency-markets-m2-l1",
+            "title": "Pips, lots and leverage",
+            "duration": "16:20",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": false
+          },
+          {
+            "id": "forex-currency-markets-m2-l2",
+            "title": "Trading sessions",
+            "duration": "19:37",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Shares and ownership",
-        "points": [
-          "Share classes",
-          "Voting rights",
-          "Shareholder risks"
-        ]
-      },
-      {
-        "title": "Market indices",
-        "points": [
-          "Index construction",
-          "Index weighting",
-          "Limits of index comparisons"
-        ]
-      },
-      {
-        "title": "Company financial statements",
-        "points": [
-          "Income statement",
-          "Balance sheet",
-          "Cash flow statement"
-        ]
-      },
-      {
-        "title": "Dividends",
-        "points": [
-          "Dividend announcements",
-          "Payment dates",
-          "Dividends can change"
-        ]
-      },
-      {
-        "title": "Market capitalization",
-        "points": [
-          "Share price times shares outstanding",
-          "Company size",
-          "Limitations of market capitalization"
-        ]
-      },
-      {
-        "title": "Investment risks",
-        "points": [
-          "Company-specific risk",
-          "Market risk",
-          "Liquidity risk"
-        ]
-      },
-      {
-        "title": "Diversification",
-        "points": [
-          "Concentration risk",
-          "Different asset exposures",
-          "Limits of diversification"
-        ]
-      },
-      {
-        "title": "Company research exercises",
-        "points": [
-          "Reading company reports",
-          "Comparing reporting periods",
-          "Recording unanswered questions"
+        "id": "m3",
+        "title": "Drivers",
+        "lessons": [
+          {
+            "id": "forex-currency-markets-m3-l1",
+            "title": "The economic calendar",
+            "duration": "8:54",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": false
+          },
+          {
+            "id": "forex-currency-markets-m3-l2",
+            "title": "Risk in forex",
+            "duration": "11:11",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          }
         ]
       }
     ]
   },
   {
-    "slug": "strategy-development",
-    "title": "Strategy Development",
-    "level": "Advanced",
-    "duration": "8 weeks",
-    "icon": "target",
-    "price": 89,
-    "description": "Learn how to document, test and review a market hypothesis.",
-    "outcome": "Write a testable study plan and explain the limitations of its results.",
-    "lessons": [
-      {
-        "title": "Define a hypothesis",
-        "text": "Describe the market conditions you want to study and the observation that would support or challenge your idea. Set the rules before examining results.",
-        "video": ""
-      },
-      {
-        "title": "Historical testing",
-        "text": "Historical tests apply rules to past data. Include realistic costs and record the data source. Results can be distorted by incomplete data and hindsight.",
-        "video": ""
-      },
-      {
-        "title": "Validation",
-        "text": "Reserve data that was not used to develop the rules. Evaluate the hypothesis on that separate period and document any changes you make.",
-        "video": ""
-      },
-      {
-        "title": "Review and revision",
-        "text": "Compare expected and observed behavior, record limitations and decide what to study next. Avoid treating a favorable test as a guarantee of future results.",
-        "video": ""
-      }
+    "id": "gold-oil-commodities",
+    "title": "Gold, Oil & Commodities",
+    "type": "recorded",
+    "level": "Intermediate",
+    "category": "International",
+    "price": 2499,
+    "mrp": 3999,
+    "mentorId": "global-specialist",
+    "shortDescription": "What drives gold, silver and crude oil prices, and how commodity markets are structured.",
+    "description": "What drives gold, silver and crude oil prices, and how commodity markets are structured. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "5 hours",
+    "lessonCount": 6,
+    "rating": 4.6,
+    "learners": 630,
+    "outcomes": [
+      "Understand commodity market structure",
+      "Apply gold and silver drivers",
+      "Practise managing commodity risk",
+      "Approach the markets with a risk-first mindset"
     ],
-    "syllabus": [
+    "requirements": [
+      "Basic market knowledge",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
       {
-        "title": "Defining a hypothesis",
-        "points": [
-          "Research question",
-          "Observable conditions",
-          "Falsifiable assumptions"
+        "id": "m1",
+        "title": "Commodity markets",
+        "lessons": [
+          {
+            "id": "gold-oil-commodities-m1-l1",
+            "title": "Commodity market structure",
+            "duration": "14:28",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": true
+          },
+          {
+            "id": "gold-oil-commodities-m1-l2",
+            "title": "MCX and global exchanges",
+            "duration": "17:45",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Setting study rules",
-        "points": [
-          "Entry and exit definitions",
-          "Study boundaries",
-          "Consistent measurement"
+        "id": "m2",
+        "title": "Key commodities",
+        "lessons": [
+          {
+            "id": "gold-oil-commodities-m2-l1",
+            "title": "Gold and silver drivers",
+            "duration": "20:02",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": false
+          },
+          {
+            "id": "gold-oil-commodities-m2-l2",
+            "title": "Crude oil and supply",
+            "duration": "9:19",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Historical data selection",
-        "points": [
-          "Data source",
-          "Missing observations",
-          "Time period selection"
+        "id": "m3",
+        "title": "Approach",
+        "lessons": [
+          {
+            "id": "gold-oil-commodities-m3-l1",
+            "title": "Seasonality",
+            "duration": "12:36",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": false
+          },
+          {
+            "id": "gold-oil-commodities-m3-l2",
+            "title": "Managing commodity risk",
+            "duration": "15:53",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trading-psychology-journaling",
+    "title": "Trading Psychology & Journaling",
+    "type": "live",
+    "level": "Advanced",
+    "category": "Risk",
+    "price": 5999,
+    "mrp": 7999,
+    "mentorId": "risk-coach",
+    "shortDescription": "Discipline, emotions and building a trading journal that helps you improve.",
+    "description": "Discipline, emotions and building a trading journal that helps you improve. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "6 weeks",
+    "lessonCount": 6,
+    "rating": 4.7,
+    "learners": 715,
+    "outcomes": [
+      "Understand fear, greed and bias",
+      "Apply journal templates",
+      "Practise your improvement plan",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "Basic market knowledge",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "The mind",
+        "lessons": [
+          {
+            "id": "trading-psychology-journaling-m1-l1",
+            "title": "Fear, greed and bias",
+            "duration": "18:10",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": true
+          },
+          {
+            "id": "trading-psychology-journaling-m1-l2",
+            "title": "Discipline routines",
+            "duration": "21:27",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Backtesting concepts",
-        "points": [
-          "Historical simulation",
-          "Realistic assumptions",
-          "Limitations of backtests"
+        "id": "m2",
+        "title": "The journal",
+        "lessons": [
+          {
+            "id": "trading-psychology-journaling-m2-l1",
+            "title": "Journal templates",
+            "duration": "10:44",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          },
+          {
+            "id": "trading-psychology-journaling-m2-l2",
+            "title": "Reviewing your trades",
+            "duration": "13:01",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Trading costs",
-        "points": [
-          "Spreads and commissions",
-          "Slippage assumptions",
-          "Financing costs"
+        "id": "m3",
+        "title": "Improvement",
+        "lessons": [
+          {
+            "id": "trading-psychology-journaling-m3-l1",
+            "title": "Group review session",
+            "duration": "16:18",
+            "videoUrl": "/media/videos/lesson-7.mp4",
+            "free": false
+          },
+          {
+            "id": "trading-psychology-journaling-m3-l2",
+            "title": "Your improvement plan",
+            "duration": "19:35",
+            "videoUrl": "/media/videos/lesson-8.mp4",
+            "free": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "algo-trading-python",
+    "title": "Algo Trading with Python",
+    "type": "recorded",
+    "level": "Advanced",
+    "category": "Technology",
+    "price": 4999,
+    "mrp": 7999,
+    "mentorId": "market-educator",
+    "shortDescription": "Use Python to fetch market data, test strategies on history and understand automation.",
+    "description": "Use Python to fetch market data, test strategies on history and understand automation. The course combines short video lessons, worked examples and practice exercises, so you understand the concept and see it applied to real charts.",
+    "thumbnail": null,
+    "trailerUrl": "/media/videos/trailer.mp4",
+    "language": "English",
+    "duration": "7 hours",
+    "lessonCount": 6,
+    "rating": 4.8,
+    "learners": 800,
+    "outcomes": [
+      "Understand setting up python",
+      "Apply indicators in code",
+      "Practise from backtest to paper trading",
+      "Approach the markets with a risk-first mindset"
+    ],
+    "requirements": [
+      "Basic market knowledge",
+      "A laptop or phone with internet"
+    ],
+    "modules": [
+      {
+        "id": "m1",
+        "title": "Python for markets",
+        "lessons": [
+          {
+            "id": "algo-trading-python-m1-l1",
+            "title": "Setting up Python",
+            "duration": "8:52",
+            "videoUrl": "/media/videos/lesson-1.mp4",
+            "free": true
+          },
+          {
+            "id": "algo-trading-python-m1-l2",
+            "title": "Working with price data",
+            "duration": "11:09",
+            "videoUrl": "/media/videos/lesson-2.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Validation methods",
-        "points": [
-          "Separate validation data",
-          "Out-of-sample review",
-          "Documenting rule changes"
+        "id": "m2",
+        "title": "Strategies",
+        "lessons": [
+          {
+            "id": "algo-trading-python-m2-l1",
+            "title": "Indicators in code",
+            "duration": "14:26",
+            "videoUrl": "/media/videos/lesson-3.mp4",
+            "free": false
+          },
+          {
+            "id": "algo-trading-python-m2-l2",
+            "title": "Backtesting in Python",
+            "duration": "17:43",
+            "videoUrl": "/media/videos/lesson-4.mp4",
+            "free": false
+          }
         ]
       },
       {
-        "title": "Overfitting",
-        "points": [
-          "Fitting historical noise",
-          "Too many parameters",
-          "Robustness checks"
-        ]
-      },
-      {
-        "title": "Performance metrics",
-        "points": [
-          "Drawdown",
-          "Sample size",
-          "Risk-adjusted measures and limitations"
-        ]
-      },
-      {
-        "title": "Study documentation",
-        "points": [
-          "Versioned rules",
-          "Data and assumptions",
-          "Reproducible study notes"
-        ]
-      },
-      {
-        "title": "Strategy review",
-        "points": [
-          "Comparing scenarios",
-          "Documenting limitations",
-          "Deciding what to investigate next"
+        "id": "m3",
+        "title": "Going further",
+        "lessons": [
+          {
+            "id": "algo-trading-python-m3-l1",
+            "title": "Avoiding overfitting",
+            "duration": "20:00",
+            "videoUrl": "/media/videos/lesson-5.mp4",
+            "free": false
+          },
+          {
+            "id": "algo-trading-python-m3-l2",
+            "title": "From backtest to paper trading",
+            "duration": "9:17",
+            "videoUrl": "/media/videos/lesson-6.mp4",
+            "free": false
+          }
         ]
       }
     ]
