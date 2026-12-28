@@ -1,0 +1,59 @@
+/* Old design (1 Dec): black + gold, Raleway/Roboto. Loaded last so it wins. */
+:root,html[data-theme="dark"]{
+  --page:#0b0b0b;--section-alt:#0f0f0f;--card:#121212;--card-border:rgba(255,255,255,.09);
+  --heading:#f6f6f6;--body-muted:#a2a2a2;--link:#f0d78c;--accent:#d4af37;--mint:#d4af37;--green:#d4af37;
+  --gold:#d4af37;--ease:cubic-bezier(.2,.7,.1,1);
+  --serif:"Raleway",-apple-system,"Segoe UI",sans-serif;--sans:"Roboto",-apple-system,"Segoe UI",sans-serif;
+}
+body,button,input,select,textarea{font-family:var(--sans)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--gold);color:#050505}
+h1,h2,h3,.brand-wordmark strong,.metrics-inner strong{font-family:var(--serif)}
+h1,.hero h1,.hero .hero-title{font-weight:600;letter-spacing:-.025em;line-height:1.1}
+h2{font-weight:500;letter-spacing:-.015em}
+
+/* header */
+.site-header{background:rgba(5,5,5,.82);border-color:rgba(255,255,255,.06)}
+.utility-bar{background:#050505;border-color:rgba(255,255,255,.08)}
+.site-header .main-nav .nav-group>a,.site-header .main-nav>a{padding:7px 12px;border-radius:6px}
+.site-header .main-nav a.active{background:var(--gold);color:#0b0b0b}
+.site-header .main-nav .active:after{display:none}
+.nav-expand{color:var(--gold)}
+.main-nav{gap:8px}
+
+/* buttons */
+.button{border-radius:8px}
+.site-header .nav-cta,.hero .primary,.contact-banner .primary,.button.primary,
+.utility-links .account-button.solid,.filter-buttons button[aria-pressed="true"],
+html[data-theme="light"] .filter-buttons button[aria-pressed="true"],.back-top{
+  background:var(--gold);border-color:var(--gold);color:#0b0b0b;box-shadow:0 8px 24px rgba(186,150,44,.28)}
+.site-header .nav-cta:hover,.hero .primary:hover,.contact-banner .primary:hover,.button.primary:hover{background:#b8932a}
+.nav-cta span{color:#0b0b0b}
+
+/* hero */
+.hero{background:#050505;text-align:center}
+.hero:before,.hero:after{display:none}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;pointer-events:none}
+.hero .hero-grid,.hero-controls{position:relative;z-index:2}
+.hero-controls{justify-content:center}
+.slide-arrows{margin-left:0}
+.hero-slide[data-slide="0"],.hero-slide .hero-copy{justify-content:center}
+.hero .hero-grid{grid-template-columns:1fr}
+.hero-slide .hero-copy{max-width:900px;margin:0 auto}
+.hero .hero-description{margin-left:auto;margin-right:auto}
+.hero-actions,.hero-features,.hero-note{justify-content:center}
+.slide-visual{width:100%;max-width:560px;margin:0 auto;text-align:left}
+.hero h1 span,.hero-title span{background:none;color:#f0d78c;font-style:italic}
+
+/* cards */
+.program-card,.service-grid article,.feature-item,.info-card,.topic-card{border-radius:16px}
+.program-card:hover,.topic-card:hover{border-color:rgba(212,175,55,.5)}
+.footer,footer.footer{background:#050505}
+@media(max-width:780px){.hero-video{opacity:.3}}
+
+/* topic links inside menus */
+[id^="topic-"],.nested-topics summary{scroll-margin-top:125px}
+.nav-subgroup{border-color:rgba(255,255,255,.08)}
+.nav-subgroup summary:hover,.nav-panel a:hover{background:rgba(212,175,55,.12)}
+.nav-subtopics{border-color:rgba(212,175,55,.4)}
