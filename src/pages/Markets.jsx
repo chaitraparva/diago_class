@@ -6,7 +6,7 @@ import { BulletList, Details, Page } from '../components/ui.jsx'
 export default function Markets() {
   return (
     <>
-      <Page id="market" kicker="MARKET OVERVIEW" title="Market education overview" intro="Explore the conditions that shape market activity. Prices shown are illustrative and are not suitable for trading decisions." />
+      <Page id="market" kicker="MARKET OVERVIEW" title="Market education overview" intro="Explore the conditions that shape market activity and the observations that help describe price behavior. Select a pair in the sample market watch to change the chart. Prices are illustrative and are not suitable for trading decisions." />
       <MarketWatch />
       <section className="section shell">
         <div className="outline-panel" id="conditions"><h3 className="subheading">Market conditions</h3>{market.conditions.map(([name, text]) => <Details key={name} title={name}><p>{text}</p></Details>)}</div>

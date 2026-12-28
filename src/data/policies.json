@@ -3,6 +3,10 @@
     "title": "Privacy notice",
     "sections": [
       [
+        "Information in this preview",
+        "The consultation form prepares a file on your device. This preview does not send the form to a server. Learning progress is stored in your browser when local storage is available."
+      ],
+      [
         "Student accounts",
         "In this version your name, email, a hashed form of your password and your lesson progress are stored in this browser only. They do not move to other devices."
       ],

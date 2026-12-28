@@ -4,7 +4,7 @@ import site from '../data/site.json'
 import { useAuth } from '../context/AuthContext.jsx'
 import { freeCourses } from '../services/courses.js'
 import { doneCount, getProgress, resetProgress } from '../services/progress.js'
-import { Details, Page, TopicList } from '../components/ui.jsx'
+import { BulletList, Details, Page, TopicList } from '../components/ui.jsx'
 
 export default function Dashboard() {
   const { user } = useAuth()
@@ -31,7 +31,8 @@ export default function Dashboard() {
       <p>{confirming
         ? <>Clear all completion marks? <button type="button" className="text-button" onClick={() => { setProgress(resetProgress(user.email)); setConfirming(false) }}>Yes, reset</button> <button type="button" className="text-button" onClick={() => setConfirming(false)}>Cancel</button></>
         : <button type="button" className="text-button" onClick={() => setConfirming(true)}>Reset progress</button>}</p>
-      <Details title="Student portal features"><TopicList topics={portal} /></Details>
+      <p>The learning dashboard preview allows visitors to open sample lessons and track progress on the current device. Free courses show the available sample lessons. Paid courses show an introductory preview and an enrollment enquiry.</p>
+      <Details title="Student portal features"><TopicList topics={portal} /><BulletList items={site.portalNotes} /><p className="fine-print">Account-based features, certificates and payments require additional integration.</p></Details>
     </Page>
   )
 }

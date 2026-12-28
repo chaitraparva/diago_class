@@ -208,5 +208,13 @@
     "GDP reports",
     "Central bank speeches",
     "Consumer confidence reports"
+  ],
+  "portalNotes": [
+    "My courses: Enrolled courses, descriptions and a continue learning button.",
+    "Learning progress: Completed lessons, remaining lessons and progress percentage.",
+    "Lesson viewer: Lesson title, educational content, practice prompt and completion status.",
+    "Study materials: Course notes, glossary and downloadable journal templates.",
+    "Mentor support: Consultation requests, learning questions and scheduling when available.",
+    "Certificates: Completion criteria and certificate downloads when available."
   ]
 }

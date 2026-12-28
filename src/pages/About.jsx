@@ -10,7 +10,7 @@ export default function About() {
         <div className="about-grid">
           <div>
             <p>Parva Academy helps learners understand currency markets through clear explanations, chart exercises and structured study. Our teaching approach connects market theory with practice and puts risk awareness at the center of the learning process.</p>
-            <p>Our mission is to make trading education approachable. Our vision is a community of informed learners who can evaluate markets independently and understand the limits of any strategy.</p>
+            <p>Our mission is to make trading education approachable. Our vision: Build a community of informed learners who can evaluate markets independently and understand the limits of any strategy.</p>
           </div>
           <article className="info-card">
             <div className="kicker">MENTOR PROFILE</div>

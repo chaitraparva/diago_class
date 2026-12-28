@@ -11,7 +11,7 @@ export default function Courses() {
   const type = params.get('type') || 'all'
   const list = allCourses.filter(c => type === 'all' || (type === 'free') === isFree(c))
   return (
-    <Page id="programs" kicker="LEARNING PATHS" title="Explore our courses" intro="Choose a structured path that fits your experience and learning goals.">
+    <Page id="programs" kicker="LEARNING PATHS" title="Explore our courses" intro="Choose a structured path that fits your experience and learning goals. Fees below are proposed and should be confirmed before publication.">
       <div className="course-filters" aria-label="Filter courses">
         <div className="filter-buttons">{filters.map(([key, label]) => <button type="button" key={key} aria-pressed={type === key} onClick={() => setParams(key === 'all' ? {} : { type: key }, { replace: true })}>{label}</button>)}</div>
         <p className="fine-print">Paid course fees are proposed in {site.settings.courseCurrency}. Confirm fees and availability before enrolling.</p>
