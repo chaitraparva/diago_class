@@ -533,6 +533,10 @@ html[data-theme="light"] #about .info-card p{color:#eff5ff}
 }
 @media(max-width:390px){.utility-contact{display:none}}
 
+.utility-links #account-links{display:flex;align-items:center;gap:8px}.utility-links .account-button{width:auto;height:auto;border:1px solid #525f86;border-radius:7px;background:transparent;color:inherit;padding:3px 10px;font:inherit;line-height:1.4;cursor:pointer;white-space:nowrap}.utility-links .account-button.solid{background:#6d6df0;border-color:#6d6df0;color:#fff}
+dialog.lesson{width:min(760px,calc(100% - 24px));max-height:92vh}.video-frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin:12px 0 6px}.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.lesson-nav,.locked-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.auth-error{color:#ff7b86;min-height:1em;font-size:13px}
+.welcome{margin:0 0 12px}.course-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.course-tab{text-align:left;background:transparent;color:inherit;border:1px solid #525f86;border-radius:12px;padding:12px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}.course-tab span{font-size:12px;opacity:.75}.course-tab.active{border-color:#8585ff;box-shadow:inset 0 0 0 1px #8585ff}.locked ul{padding-left:20px}
+@media(max-width:510px){.utility-tag{display:none}.utility-links>a[data-start-free],.utility-links>.utility-contact{display:none}}
 </style>
 </head>
 <body>
@@ -540,7 +544,7 @@ html[data-theme="light"] #about .info-card p{color:#eff5ff}
     <div class="utility-bar">
       <div class="utility-inner shell">
         <span class="utility-identity"><span class="utility-dot"></span> Parva Academy <span class="utility-tag"><span class="utility-divider">|</span> Trading education</span></span>
-        <div class="utility-links"><a href="#programs" data-start-free>Free courses</a><a class="utility-contact" href="#contact">Contact academy</a><button type="button" id="academy-search" aria-label="Search academy" title="Search academy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><button type="button" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme">☼</button></div>
+        <div class="utility-links"><a href="#programs" data-start-free>Free courses</a><a class="utility-contact" href="#contact">Contact academy</a><span id="account-links"></span><button type="button" id="academy-search" aria-label="Search academy" title="Search academy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><button type="button" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme">☼</button></div>
       </div>
     </div>
     <div class="nav-wrap shell">
@@ -555,10 +559,11 @@ html[data-theme="light"] #about .info-card p{color:#eff5ff}
       <div class="hero-grid shell hero-slide" data-slide="0" role="group" aria-roledescription="slide" aria-label="1 of 3">
         <div class="hero-copy">
           <div class="eyebrow"><span class="pulse"></span> PROFESSIONAL TRADING EDUCATION</div>
-          <h1>Learn forex with<br/><span>Parva Academy.</span></h1>
-          <p class="hero-description">Explore structured forex education, practical market analysis and guided learning from foundational to advanced topics.</p>
+          <h1>Trade with<br/><span>clarity.</span></h1>
+          <p class="hero-description">Explore forex and financial markets through structured courses, practical chart studies and guided learning at Parva Academy.</p>
           <div class="hero-features"><span>Structured courses</span><span>Mentor guidance</span><span>Risk awareness</span></div>
-          <div class="hero-actions"><a href="#programs" class="button primary" data-start-free>Start free training <span aria-hidden="true">→</span></a><button class="button secondary" data-contact="Consultation">Get a consultation</button></div>
+          <div class="hero-actions"><a href="#programs" class="button primary" >Explore courses <span aria-hidden="true">→</span></a><button class="button secondary" data-contact="Mentor support">Talk to a mentor</button></div>
+          <div class="hero-note"><span class="check-circle">✓</span> Beginner to advanced learning paths</div>
         </div>
       </div>
       <div class="hero-grid shell hero-slide" data-slide="1" role="group" aria-roledescription="slide" aria-label="2 of 3" hidden>
@@ -586,7 +591,7 @@ html[data-theme="light"] #about .info-card p{color:#eff5ff}
         </div>
         <div class="slide-visual mentor-visual" aria-label="Mentorship learning plan illustration">
           <div class="visual-heading"><span class="visual-symbol">P</span><div><small>PARVA ACADEMY</small><strong>Mentor support</strong></div></div>
-          <div class="mentor-plan"><div class="plan-line"><b>01</b><span>Discuss learning goals</span></div><div class="plan-line"><b>02</b><span>Review chart observations</span></div><div class="plan-line"><b>03</b><span>Plan your next study topics</span></div></div>
+          <div class="mentor-plan"><div class="plan-line"><b>01</b><span>Discuss learning goals</span></div><div class="plan-line"><b>02</b><span>Review chart observations</span></div><div class="plan-line"><b>03</b><span>Plan next study topics</span></div></div>
           <div class="visual-footer">Guided educational support</div>
         </div>
       </div>
@@ -663,7 +668,7 @@ html[data-theme="light"] #about .info-card p{color:#eff5ff}
       <article class="info-card"><span>GUIDED</span><h3>Mentor support</h3><p>Course study with scheduled discussion sessions and feedback on learning exercises.</p><p class="price">Fee on request</p><button class="button secondary" data-contact="Mentor support">Request pricing</button></article>
       <article class="info-card"><span>GROUP</span><h3>Team training</h3><p>Custom topic selection and group sessions planned around your team’s learning goals.</p><p class="price">Custom quote</p><button class="button secondary" data-contact="Team training">Request a quote</button></article>
     </div></section>
-    <section id="learning" class="section service-section"><div class="shell"><div class="kicker">STUDENT AREA</div><h2>Learning dashboard preview</h2><p class="section-intro">Open a sample lesson and track your study progress on this device. This preview does not create a student account.</p><div id="learning-dashboard" class="dashboard"></div></div></section>
+    <section id="learning" class="section service-section"><div class="shell"><div class="kicker">STUDENT AREA</div><h2>My courses</h2><p class="section-intro">Sign up or log in, watch the video lessons and track your progress.</p><div id="learning-dashboard" class="dashboard"></div></div></section>
     <section id="reviews" class="section shell"><div class="kicker">STUDENT VOICES</div><h2>Learning experiences</h2><div class="info-card review-note"><h3>Share your learning experience</h3><p>What helped you understand a difficult concept? What could we improve? Genuine student feedback can help future learners choose a course.</p><button class="button secondary" id="feedback">Prepare feedback</button><p class="fine-print">Student testimonials will appear here when verified reviews and permission to publish are available.</p></div></section>
     <section id="faq" class="section shell faq"><div class="kicker">COMMON QUESTIONS</div><h2>Frequently asked questions</h2>
       <details><summary>Do I need trading experience?</summary><p>No. Forex Fundamentals starts with currency pairs, quotes and the structure of the market.</p></details>
@@ -686,6 +691,21 @@ const academySettings = {
   courseCurrency:'USD',
   socialLinks:{Instagram:'',YouTube:'',Facebook:'',LinkedIn:'',WhatsApp:''},
   mentorName:'', mentorCredentials:'', mentorBio:''
+};
+// LESSON VIDEOS: to change a video, paste your YouTube link (or 11-character ID) in the same position.
+const lessonVideos={
+  'Forex Fundamentals':['w3AooTZwLjo',   // Currency pairs
+                        '4Ikh_oVGxxI',   // Bid, ask and spread
+                        'rVcFljogZVk',   // Market sessions
+                        'JRoS3Vc1a-o'],  // Demo practice
+  'Risk Management':   ['YqzljCdXmy4',   // Exposure
+                        'wjHWc_i4QkU',   // Position size
+                        'fSBQ_1p9NPk',   // Drawdown
+                        'EB51HNjE7sI'],  // Risk checklist
+  'Trading Psychology':['xbtLjVUSWY4',   // Decision habits
+                        'z-AFO95QkYI',   // Emotional triggers
+                        'O_AqLrtE9sU',   // Consistency
+                        'gGApk-xVyIc']   // Reflection
 };
 // Proposed course fees. Set these to your actual prices before publishing.
 const coursePricing={
@@ -1083,13 +1103,15 @@ function courseFee(i){
 }
 function showCourse(i){
   const c=courses[i];
-  content.innerHTML='<div class="kicker">'+c.level.toUpperCase()+' PROGRAM</div><h2>'+c.title+'</h2><p>'+c.description+'</p><p><strong>Proposed duration</strong> · '+c.duration+'</p><p class="course-fee">'+courseFee(i)+(isFreeCourse(i)?' · Free course':' · Proposed course fee')+'</p><h3>Learning outcome</h3><p>'+c.outcome+'</p><h3>Course syllabus</h3>'+courseOutline(i)+'<button class="button primary" id="enroll">'+(isFreeCourse(i)?'Start learning preview →':'Enquire about enrollment →')+'</button>';
+  content.innerHTML='<div class="kicker">'+c.level.toUpperCase()+' PROGRAM</div><h2>'+c.title+'</h2><p>'+c.description+'</p><p><strong>Proposed duration</strong> · '+c.duration+'</p><p class="course-fee">'+courseFee(i)+(isFreeCourse(i)?' · Free course':' · Proposed course fee')+'</p><h3>Learning outcome</h3><p>'+c.outcome+'</p><h3>Course syllabus</h3>'+courseOutline(i)+'<button class="button primary" id="enroll">'+(isFreeCourse(i)?'Start free course →':'Enquire about enrollment →')+'</button>';
   document.getElementById('enroll').onclick=()=>isFreeCourse(i)?startCoursePreview(i):showContact(c.title);
   openDialog();
 }
 function showContact(interest){
   content.innerHTML='<div class="kicker">GET STARTED</div><h2>Consultation request</h2><p>Prepare your details and download a copy of your request to share with your academy contact.</p><form id="contact-form"><label>Your name<input name="name" required autocomplete="name" maxlength="100"></label><label>Email address<input name="email" type="email" required autocomplete="email" maxlength="200"></label><label>Interested in<select name="interest"><option>Consultation</option>'+courses.map(c=>'<option>'+c.title+'</option>').join('')+'</select></label><label>Message<textarea name="message" rows="3" maxlength="1000" placeholder="Tell us about your learning goals"></textarea></label><button class="button primary" type="submit">Download request →</button></form>';
   const interestSelect=content.querySelector('select');
+  interestSelect.parentElement.firstChild.textContent='Course or service of interest';
+  ['Forex training','One-to-one mentorship','Demo account guidance','Market analysis education','Trading tools education','Corporate training'].forEach(name=>{const option=document.createElement('option');option.textContent=name;interestSelect.append(option)});
   interestSelect.parentElement.insertAdjacentHTML('beforebegin','<label>Phone number (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>');
   interestSelect.parentElement.insertAdjacentHTML('afterend','<label>Preferred format<select name="format"><option>Not specified</option><option>Self-paced</option><option>Mentor guided</option><option>Group training</option></select></label>');
   if(!Array.from(interestSelect.options).some(o=>o.value===interest)){
@@ -1146,7 +1168,7 @@ updateMarket();
 </script>
   <script>
 const policies = {
-  privacy:{title:'Privacy notice',sections:[['Information in this preview','The consultation form prepares a file on your device. This preview does not send the form to a server. Learning progress is stored in your browser when local storage is available.'],['Your choices','You can clear learning progress using the dashboard reset button or by clearing this site’s browser data. If you share a downloaded enquiry, check the recipient and contents first.'],['Before launch','The academy must publish its actual data practices, contact details, retention periods and applicable privacy rights before collecting information online.']]},
+  privacy:{title:'Privacy notice',sections:[['Student accounts','Your name, email, a scrambled (hashed) form of your password and your lesson progress are stored in this browser only. They are not sent to the academy and do not move to other devices.'],['Lesson videos','Videos are embedded from YouTube. Opening a lesson connects to YouTube, which has its own privacy terms.'],['Enquiry form','The consultation form prepares a file on your device and does not send it to a server.'],['Your choices','You can clear learning progress using the dashboard reset button, and remove your account by clearing this site’s browser data. If you share a downloaded enquiry, check the recipient and contents first.'],['Before launch','The academy must publish its actual data practices, contact details, retention periods and applicable privacy rights before collecting information online.']]},
   terms:{title:'Terms of use',sections:[['Educational purpose','The material is provided for learning and general information. It does not provide personalized financial advice or a recommendation to trade.'],['Course arrangements','Course scope, fees, access periods and mentor availability should be confirmed in a written offer before enrollment.'],['Before launch','These draft terms require review and completion by the academy for its actual services and jurisdiction.']]},
   refund:{title:'Refund information',sections:[['Before enrolling','Ask for the written refund and cancellation terms that apply to your course. Review eligibility, deadlines, any deductions and the method for making a request before paying.'],['Requesting a review','Contact the academy with your enrollment reference and the reason for your request. The academy should explain the applicable terms and next steps.'],['Policy status','The academy must supply its final refund policy before accepting payments.']]},
   risk:{title:'Trading risk notice',sections:[['Risk of loss','Currency and leveraged products involve substantial risk. Leverage can magnify losses, and some products can expose you to losses beyond your initial deposit.'],['Educational material','Examples and sample prices are illustrative. Past or simulated performance does not guarantee future results. Consider your circumstances and seek qualified independent advice when appropriate.']]},
@@ -1156,12 +1178,11 @@ if(academySettings.mentorName) document.getElementById('mentor-name').textConten
 if(academySettings.mentorBio) document.getElementById('mentor-bio').textContent=academySettings.mentorBio;
 if(academySettings.mentorCredentials) document.getElementById('mentor-credentials').textContent=academySettings.mentorCredentials;
 const contactDetails=document.getElementById('contact-details');
-const contactFields=[['Email',academySettings.businessEmail],['Phone',academySettings.phone],['WhatsApp',academySettings.whatsapp],['Business hours',academySettings.openingHours]].filter(([,value])=>value);
+const contactFields=[['Email',academySettings.businessEmail],['Phone',academySettings.phone],['WhatsApp',academySettings.whatsapp],['Address',academySettings.address],['Business hours',academySettings.openingHours]].map(([label,value])=>[label,value||'to be confirmed']);
 if(contactFields.length){
-  contactDetails.replaceChildren();
   contactFields.forEach(([label,value])=>{
     const item=document.createElement('p');item.textContent=label+' · ';
-    if(label==='Email'||label==='Phone'||label==='WhatsApp'){
+    if(value!=='to be confirmed'&&(label==='Email'||label==='Phone'||label==='WhatsApp')){
       const link=document.createElement('a');link.textContent=value;
       link.href=label==='Email'?'mailto:'+value:label==='Phone'?'tel:'+value.replace(/[^+\d]/g,''):'https://wa.me/'+value.replace(/\D/g,'');
       item.append(link);
@@ -1192,42 +1213,118 @@ document.querySelectorAll('[data-policy]').forEach(button=>button.onclick=()=>{
   content.innerHTML='<div class="kicker">PARVA ACADEMY</div><h2>'+p.title+'</h2>'+p.sections.map(([title,body])=>'<h3>'+title+'</h3><p>'+body+'</p>').join('');
   openDialog();
 });
-let progress={};
-try { progress=JSON.parse(localStorage.getItem('parva-learning-progress')||localStorage.getItem('pipline-learning-progress')||'{}')||{}; } catch(e) {}
+/* ---------- Student accounts and video lessons ----------
+   Accounts are stored in this browser only (no server). */
+const USERS_KEY='parva-users', SESSION_KEY='parva-session';
+function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch(e){return fallback}}
+function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+function esc(text){return String(text).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+let currentUser=null, progress={}, selectedCourse=0;
 const dashboard=document.getElementById('learning-dashboard');
-let selectedCourse=0;
-function saveProgress(){
-  try {localStorage.setItem('parva-learning-progress',JSON.stringify(progress));} catch(e) {}
+function loadSession(){
+  const email=readStore(SESSION_KEY,null), users=readStore(USERS_KEY,{});
+  currentUser=email&&Object.prototype.hasOwnProperty.call(users,email)?{email,name:users[email].name}:null;
+  progress=currentUser?readStore('parva-progress:'+currentUser.email,{}):{};
+}
+function saveProgress(){if(currentUser) writeStore('parva-progress:'+currentUser.email,progress)}
+async function hashPassword(password,salt){
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:100000,hash:'SHA-256'},key,256);
+  return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function renderAccountLinks(){
+  const box=document.getElementById('account-links');
+  box.innerHTML=currentUser
+    ?'<a href="#learning">My courses</a><button type="button" class="account-button" id="logout">Log out</button>'
+    :'<button type="button" class="account-button" data-auth="login">Log in</button><button type="button" class="account-button solid" data-auth="signup">Sign up</button>';
+  box.querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>openAuth(b.dataset.auth));
+  const out=document.getElementById('logout');
+  if(out) out.onclick=()=>{try{localStorage.removeItem(SESSION_KEY)}catch(e){};loadSession();selectedCourse=0;renderAccountLinks();renderDashboard()};
+}
+function signedIn(email,after){
+  writeStore(SESSION_KEY,email);loadSession();renderAccountLinks();renderDashboard();dialog.close();
+  if(after) after(); else location.hash='learning';
+}
+function openAuth(mode,after){
+  const signup=mode==='signup';
+  content.innerHTML='<div class="kicker">STUDENT ACCOUNT</div><h2>'+(signup?'Create your free account':'Log in')+'</h2><p>'+(signup?'Sign up to open the free courses and video lessons.':'Welcome back. Log in to continue your lessons.')+'</p><form id="auth-form">'+
+    (signup?'<label>Full name<input name="name" required maxlength="80" autocomplete="name"></label>':'')+
+    '<label>Email address<input name="email" type="email" required maxlength="200" autocomplete="email"></label>'+
+    '<label>Password<input name="password" type="password" required minlength="8" maxlength="100" autocomplete="'+(signup?'new-password':'current-password')+'"></label>'+
+    '<p class="auth-error" role="alert"></p><button class="button primary" type="submit">'+(signup?'Sign up':'Log in')+' →</button></form>'+
+    '<p class="fine-print">'+(signup?'Already registered?':'New student?')+' <button type="button" class="text-button" id="auth-switch">'+(signup?'Log in':'Create an account')+'</button><br>Your account is saved in this browser only. Use a password you do not use anywhere else.</p>';
+  document.getElementById('auth-switch').onclick=()=>openAuth(signup?'login':'signup',after);
+  const form=document.getElementById('auth-form'), error=form.querySelector('.auth-error');
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const data=new FormData(form), email=String(data.get('email')).trim().toLowerCase(), password=String(data.get('password'));
+    const users=readStore(USERS_KEY,{}), exists=Object.prototype.hasOwnProperty.call(users,email);
+    error.textContent='';
+    if(!window.crypto||!crypto.subtle){error.textContent='Sign-in needs a secure (https) connection.';return}
+    if(signup){
+      const name=String(data.get('name')).trim();
+      if(!name){error.textContent='Enter your name.';return}
+      if(exists){error.textContent='This email is already registered. Log in instead.';return}
+      const salt=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+      users[email]={name,salt,hash:await hashPassword(password,salt)};
+      if(!writeStore(USERS_KEY,users)){error.textContent='This browser is blocking storage, so the account could not be saved.';return}
+    } else if(!exists||users[email].hash!==await hashPassword(password,users[email].salt)){
+      error.textContent='Email or password is incorrect.';return;
+    }
+    signedIn(email,after);
+  };
+  openDialog();
 }
 function startCoursePreview(i){
+  if(!currentUser){openAuth('signup',()=>startCoursePreview(i));return}
   selectedCourse=i;renderDashboard();
   if(dialog.open) dialog.close();
   location.hash='learning';
 }
+function videoId(value){
+  const match=String(value||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)?([A-Za-z0-9_-]{11})(?:[?&#].*)?$/);
+  return match?match[1]:'';
+}
+function lessonsDone(i){return courses[i].lessons.filter((_,n)=>progress[i+'-'+n]===true).length}
 function renderDashboard(){
-  const course=courses[selectedCourse];
-  const visibleLessons=isFreeCourse(selectedCourse)?course.lessons:course.lessons.slice(0,1);
-  const count=visibleLessons.filter((_,i)=>progress[selectedCourse+'-'+i]===true).length;
-  dashboard.innerHTML='<div class="dashboard-head"><label for="course-select">Choose a course</label><select id="course-select">'+courses.map((c,i)=>'<option value="'+i+'">'+c.title+' · '+(isFreeCourse(i)?'Free':'Paid')+'</option>').join('')+'</select></div><div class="progress-line"><strong>'+count+' of '+visibleLessons.length+' preview lessons completed</strong><span>'+Math.round(count/visibleLessons.length*100)+'%</span></div><div class="progress-track"><div style="width:'+count/visibleLessons.length*100+'%"></div></div><div class="lesson-list">'+visibleLessons.map(([title],i)=>'<button class="lesson-row" data-lesson="'+i+'"><span class="lesson-number">'+(progress[selectedCourse+'-'+i]?'✓':String(i+1).padStart(2,'0'))+'</span><span>'+title+'</span><span class="lesson-action">Open →</span></button>').join('')+'</div>'+(isFreeCourse(selectedCourse)?'':'<p class="fine-print">Paid course preview · Enquire with the academy for enrollment.</p><button class="text-button" id="paid-enquiry">Enquire about this course →</button>')+'<button class="text-button" id="reset-progress">Reset preview progress</button>';
-  const select=document.getElementById('course-select');select.value=String(selectedCourse);
-  select.onchange=()=>{selectedCourse=Number(select.value);renderDashboard()};
+  const free=courses.map((_,i)=>i).filter(isFreeCourse);
+  if(!currentUser){
+    dashboard.innerHTML='<div class="locked"><h3>Sign up to start learning</h3><p>A free student account opens these courses with video lessons and progress tracking.</p><ul>'+free.map(i=>'<li>'+courses[i].title+' · '+courses[i].lessons.length+' video lessons</li>').join('')+'</ul><div class="locked-actions"><button class="button primary" data-auth="signup">Sign up free</button><button class="button secondary" data-auth="login">Log in</button></div></div>';
+    dashboard.querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>openAuth(b.dataset.auth));
+    return;
+  }
+  if(!isFreeCourse(selectedCourse)) selectedCourse=free[0];
+  const course=courses[selectedCourse], count=lessonsDone(selectedCourse), total=course.lessons.length;
+  dashboard.innerHTML='<h3 class="welcome">Welcome, '+esc(currentUser.name)+'</h3><div class="course-tabs">'+free.map(i=>'<button class="course-tab'+(i===selectedCourse?' active':'')+'" data-course="'+i+'" aria-pressed="'+(i===selectedCourse)+'"><strong>'+courses[i].title+'</strong><span>'+lessonsDone(i)+'/'+courses[i].lessons.length+' lessons</span></button>').join('')+'</div><div class="progress-line"><strong>'+count+' of '+total+' lessons completed</strong><span>'+Math.round(count/total*100)+'%</span></div><div class="progress-track"><div style="width:'+count/total*100+'%"></div></div><div class="lesson-list">'+course.lessons.map(([title],n)=>'<button class="lesson-row" data-lesson="'+n+'"><span class="lesson-number">'+(progress[selectedCourse+'-'+n]?'✓':String(n+1).padStart(2,'0'))+'</span><span>'+title+'</span><span class="lesson-action">▶ Watch</span></button>').join('')+'</div><button class="text-button" id="reset-progress">Reset progress</button>';
+  dashboard.querySelectorAll('[data-course]').forEach(b=>b.onclick=()=>{selectedCourse=Number(b.dataset.course);renderDashboard()});
   dashboard.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>showLesson(Number(b.dataset.lesson)));
-  const enquiry=document.getElementById('paid-enquiry');
-  if(enquiry) enquiry.onclick=()=>showContact(course.title);
   document.getElementById('reset-progress').onclick=()=>{
-    content.innerHTML='<div class="kicker">LEARNING PREVIEW</div><h2>Reset progress?</h2><p>This clears the lesson completion marks stored in this browser.</p><button class="button secondary" id="confirm-reset">Reset progress</button>';
+    content.innerHTML='<div class="kicker">MY COURSES</div><h2>Reset progress?</h2><p>This clears all your lesson completion marks.</p><button class="button secondary" id="confirm-reset">Reset progress</button>';
     document.getElementById('confirm-reset').onclick=()=>{progress={};saveProgress();renderDashboard();dialog.close()};
     openDialog();
   };
 }
-function showLesson(i){
-  const key=selectedCourse+'-'+i;
-  const lesson=courses[selectedCourse].lessons[i];
-  content.innerHTML='<div class="kicker">LESSON '+(i+1)+' · '+courses[selectedCourse].title.toUpperCase()+'</div><h2>'+lesson[0]+'</h2><p>'+lesson[1]+'</p><h3>Study prompt</h3><p>Summarize this concept in your own words and record one question in your learning journal.</p><button class="button primary" id="complete-lesson">'+(progress[key]?'Mark as incomplete':'Mark complete')+'</button>';
-  document.getElementById('complete-lesson').onclick=()=>{progress[key]=!progress[key];saveProgress();renderDashboard();dialog.close()};
-  openDialog();
+function showLesson(n){
+  if(!currentUser){openAuth('signup');return}
+  const course=courses[selectedCourse], key=selectedCourse+'-'+n, lesson=course.lessons[n];
+  const id=videoId((lessonVideos[course.title]||[])[n]);
+  content.innerHTML='<div class="kicker">LESSON '+(n+1)+' OF '+course.lessons.length+' · '+course.title.toUpperCase()+'</div><h2>'+lesson[0]+'</h2>'+
+    (id?'<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="'+esc(lesson[0])+' video lesson" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="fine-print">Sample video from YouTube, made by its own channel. <a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Open on YouTube</a></p>':'<p class="fine-print">Video coming soon.</p>')+
+    '<p>'+lesson[1]+'</p><h3>Study prompt</h3><p>Summarize this concept in your own words and record one question in your learning journal.</p><div class="lesson-nav">'+
+    (n>0?'<button class="button secondary" id="prev-lesson">← Previous</button>':'')+
+    '<button class="button primary" id="complete-lesson">'+(progress[key]?'Mark as incomplete':'Mark complete')+'</button>'+
+    (n<course.lessons.length-1?'<button class="button secondary" id="next-lesson">Next →</button>':'')+'</div>';
+  dialog.classList.add('lesson');
+  document.getElementById('complete-lesson').onclick=e=>{progress[key]=!progress[key];saveProgress();renderDashboard();e.target.textContent=progress[key]?'Mark as incomplete':'Mark complete'};
+  const prev=document.getElementById('prev-lesson'), next=document.getElementById('next-lesson');
+  if(prev) prev.onclick=()=>showLesson(n-1);
+  if(next) next.onclick=()=>showLesson(n+1);
+  openDialog();dialog.scrollTop=0;
 }
-renderDashboard();
+/* stop the video and restore the normal popup width when the popup closes */
+dialog.addEventListener('close',()=>{if(dialog.open) return;dialog.classList.remove('lesson');dialog.querySelectorAll('.video-frame').forEach(f=>f.remove())});
+loadSession();renderAccountLinks();renderDashboard();
+window.addEventListener('storage',e=>{if(e.key===SESSION_KEY){loadSession();renderAccountLinks();renderDashboard()}});
 document.getElementById('feedback').onclick=()=>{
   content.innerHTML='<div class="kicker">STUDENT FEEDBACK</div><h2>Share your experience</h2><p>Prepare feedback to share with the academy. Nothing is published automatically.</p><form id="feedback-form"><label>Course<select name="course">'+courses.map(c=>'<option>'+c.title+'</option>').join('')+'</select></label><label>Your feedback<textarea name="feedback" required maxlength="1500" rows="5" placeholder="What did you learn? What could improve?"></textarea></label><button class="button primary">Download feedback →</button></form>';
   document.getElementById('feedback-form').onsubmit=e=>{
@@ -1255,6 +1352,7 @@ document.getElementById('program-grid').insertAdjacentHTML('afterend',
 document.querySelector('#about .about-grid').insertAdjacentHTML('afterend',
   '<details class="guide-details about-details"><summary>Our values and teaching approach</summary>'+
   '<p class="fine-print">Founder and mentor profiles can include verified qualifications, experience, areas of expertise and an approved photograph.</p>'+
+  '<h3 class="subheading">Founder and mentor</h3>'+listMarkup(['Founder or mentor name: to be added','Professional designation: to be added','Relevant qualifications and experience: to be added','Areas of expertise: to be added','Biography and approved photograph: to be added'])+
   '<h3 class="subheading">Our values</h3>'+featureMarkup(academyDetails.values)+
   '<h3 class="subheading">Why choose Parva?</h3>'+listMarkup(['Courses organized by experience level','Practical chart-reading exercises','Dedicated risk management education','Clear learning objectives','Mentor support options','Downloadable study resources'])+'</details>');
 document.querySelectorAll('#services .service-grid article').forEach((card,i)=>{
@@ -1280,7 +1378,7 @@ document.querySelector('#pricing .service-grid').insertAdjacentHTML('beforebegin
   courses.map((course,i)=>'<div class="fee-row"><span>'+course.title+'</span><strong>'+courseFee(i)+'</strong><button class="text-button" data-fee-course="'+i+'">View →</button></div>').join('')+'</div>');
 document.querySelectorAll('[data-fee-course]').forEach(button=>button.onclick=()=>showCourse(Number(button.dataset.feeCourse)));
 document.querySelector('#learning .dashboard').insertAdjacentHTML('afterend',
-  '<details class="guide-details"><summary>Student portal features</summary><p>The preview supports local lesson progress. Account-based features can be added when a student platform is connected.</p>'+nestedTopics(portalDepth)+'</details>');
+  '<details class="guide-details"><summary>Student portal features</summary><p>Students can sign up, log in, watch free video lessons and track progress. Accounts are saved in the browser used to sign up.</p>'+nestedTopics(portalDepth)+'</details>');
 document.querySelector('#reviews .review-note').insertAdjacentHTML('beforeend',
   '<details class="card-details"><summary>Review information</summary>'+listMarkup(academyDetails.reviewFields)+'</details>');
 document.querySelector('#faq').insertAdjacentHTML('beforeend',
@@ -1348,7 +1446,7 @@ const socials=document.getElementById('social-links');
   socials.append(el);
 });
 if(!Object.values(academySettings.socialLinks||{}).some(Boolean)){
-  socials.closest('.social-section').hidden=true;
+  socials.closest('.social-section').hidden=false;
 }
 const footerBrand=document.querySelector('.site-header .brand').cloneNode(true);
 footerBrand.classList.add('footer-brand');
@@ -1357,7 +1455,7 @@ if(academySettings.businessName||academySettings.address){
   const details=document.getElementById('contact-details');
   const note=details.querySelector('.fine-print');
   if(note) note.textContent='Prepare an enquiry about courses, schedules or mentor availability.';
-  [['Business name',academySettings.businessName],['Address',academySettings.address]].forEach(([label,value])=>{
+  [['Business name',academySettings.businessName]].forEach(([label,value])=>{
     if(value){const p=document.createElement('p');p.textContent=label+' · '+value;details.append(p)}
   });
 }
@@ -1631,8 +1729,9 @@ document.getElementById('market').after(
   document.getElementById('benefits'),
   document.querySelector('.learning-banner')
 );
-document.querySelectorAll('[data-start-free]').forEach(link=>link.addEventListener('click',()=>{
-  document.querySelector('.filter-buttons [data-filter="free"]').click();
+document.querySelectorAll('[data-start-free]').forEach(link=>link.addEventListener('click',e=>{
+  e.preventDefault();
+  if(currentUser) location.hash='learning'; else openAuth('signup');
 }));
 document.querySelector('.ticker-items').addEventListener('click',e=>{
   if(e.target.closest('.ticker-item')) document.getElementById('market-chart').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
