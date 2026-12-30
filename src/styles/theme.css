@@ -1,9 +1,9 @@
-/* Old design (1 Dec): black + gold, Raleway/Roboto. Loaded last so it wins. */
+/* Old design (1 Dec): black + gold, Calibri. Loaded last so it wins. */
 :root,html[data-theme="dark"]{
   --page:#0b0b0b;--section-alt:#0f0f0f;--card:#121212;--card-border:rgba(255,255,255,.09);
   --heading:#f6f6f6;--body-muted:#a2a2a2;--link:#f0d78c;--accent:#d4af37;--mint:#d4af37;--green:#d4af37;
   --gold:#d4af37;--ease:cubic-bezier(.2,.7,.1,1);
-  --serif:"Fraunces",Georgia,serif;--sans:"Poppins",-apple-system,"Segoe UI",sans-serif;
+  --serif:Calibri,Carlito,sans-serif;--sans:Calibri,Carlito,sans-serif;
 }
 body,button,input,select,textarea{font-family:var(--sans)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.045;
@@ -82,19 +82,93 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
   .banner-hero .pill{min-width:0;width:100%;max-width:300px}
 }
 
-/* course pop-up, styled like the reference account cards */
-.course-modal{margin:auto;width:min(460px,calc(100% - 32px));max-height:90vh;overflow:auto;border:0;border-radius:24px;padding:0;background:#fffaf2;color:#1a1408}
-.course-modal::backdrop{background:#000b;backdrop-filter:blur(4px)}
-.course-modal-inner{padding:30px 28px;position:relative}
-.course-modal h3{font-size:30px;color:#1a1408;margin:0 36px 10px 0;line-height:1.2}
-.course-modal .course-modal-inner p{color:#4a4234;margin:0 0 16px}
-.course-modal-close{position:absolute;top:16px;right:18px;border:0;background:none;font-size:28px;color:#1a1408;cursor:pointer;line-height:1}
-.course-modal-pills{display:flex;gap:8px;margin-bottom:8px}
-.course-modal-pills span{border:1.5px solid #1a1408;border-radius:8px;padding:2px 12px;font-size:12px;font-weight:600}
-.course-modal dl{margin:0 0 20px}
-.course-modal dl div{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #eadfca;font-size:15px}
-.course-modal dd{margin:0;font-weight:600}
-.course-modal-cta{display:block;text-align:center;border-radius:999px;padding:15px;background:#8a6a12;color:#fff;font-weight:600}
-.course-modal-cta:hover{background:#705510}
-.course-modal-more{display:block;text-align:center;margin-top:14px;color:#705510;text-decoration:underline;font-size:14px}
+/* course pop-up, same layout as HR's reference */
+.course-modal{margin:auto;width:min(566px,calc(100% - 24px));max-height:86vh;overflow:auto;border:1px solid #d4af3766;border-radius:22px;padding:0;background:#121110;color:#f6f6f6}
+.course-modal::backdrop{background:#000c;backdrop-filter:blur(6px)}
+.course-modal-inner{padding:34px 32px;position:relative}
+.course-modal-label{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d4af37;margin-bottom:10px}
+.course-modal h2{font-size:34px;line-height:1.15;margin:0 34px 16px 0;color:#fff}
+.course-modal h3{font-size:19px;margin:26px 0 12px;color:#fff}
+.course-modal .course-modal-inner p{color:#c9c6bf;line-height:1.65;margin:0 0 14px}
+.course-modal-close{position:absolute;top:24px;right:24px;border:0;background:none;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.course-modal ol{margin:0;padding-left:26px;color:#c9c6bf}
+.course-modal li{margin-bottom:12px}
+.course-modal summary{cursor:pointer;font-weight:700;color:#f6f6f6}
+.course-modal li ul{margin:8px 0 0;padding-left:20px;color:#c9c6bf}
+.course-modal-cta{display:block;text-align:center;margin-top:24px;padding:17px;border-radius:12px;background:var(--gold);color:#0b0b0b;font-weight:700}
+.course-modal-cta:hover{filter:brightness(1.1)}
+.course-modal-more{display:block;text-align:center;margin-top:14px;color:#f0d78c;text-decoration:underline;font-size:14px}
 .program-card h3 a:hover{color:#f0d78c}
+
+/* header without the top bar: log in sits beside Start learning */
+.site-header .nav-wrap{width:calc(100% - 32px);max-width:1400px;gap:14px}
+.header-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.icon-button{width:34px;height:34px;display:grid;place-items:center;border:1px solid #d4af3755;border-radius:50%;background:transparent;color:#f0d78c;cursor:pointer;padding:0;font-size:16px}
+.icon-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.login-button{border:1.5px solid var(--leaf);border-radius:8px;background:transparent;color:var(--leaf);padding:9px 16px;font:700 14px var(--sans);white-space:nowrap;cursor:pointer}
+.login-button:hover{background:var(--leaf);color:#04140a}
+html[data-theme="light"] .icon-button{color:#7a5a08}
+@media(min-width:1101px) and (max-width:1439px){
+  .site-header .main-nav{gap:2px;font-size:13px}
+  .site-header .main-nav .nav-group>a,.site-header .main-nav>a{padding:6px 6px}
+  .site-header .nav-expand{padding-left:1px;padding-right:2px}
+  .header-actions{gap:6px}
+  .header-actions .nav-cta{padding:10px 12px;font-size:13px}
+  .login-button{padding:8px 11px;font-size:13px}
+  .brand-wordmark{display:none}
+}
+@media(max-width:480px){
+  .site-header .nav-wrap{gap:8px}
+  .brand-mark{width:50px;height:34px}
+  .header-actions{gap:5px}
+  .icon-button{width:30px;height:30px}
+  .login-button{padding:6px 9px;font-size:12px}
+}
+@media(max-width:350px){.brand-wordmark{display:none}}
+
+/* shiny gold with green, matched to the logo */
+:root,html[data-theme="dark"]{--leaf:#2fd36b;--mint:#2fd36b;--green:#2fd36b;--shine:linear-gradient(115deg,#a87b12 0%,#e8c45a 22%,#fff3b8 40%,#d4af37 58%,#f7de84 78%,#b8891a 100%)}
+html[data-theme="light"]{--leaf:#0f7a38}
+.site-header .nav-cta,.button.primary,.pill-solid,.course-modal-cta,.back-top,.contact-banner .primary,.filter-buttons button[aria-pressed="true"],.site-header .main-nav a.active{
+  background:var(--shine);background-size:220% 100%;border-color:#f0d78c;color:#141002;transition:background-position .5s,transform .2s}
+.site-header .nav-cta:hover,.button.primary:hover,.pill-solid:hover,.course-modal-cta:hover,.contact-banner .primary:hover{background:var(--shine);background-size:220% 100%;background-position:100% 0}
+.banner-copy h1 em,.brand-wordmark strong,.metrics-inner strong{background:var(--shine);-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner-copy h1 em{padding-right:.08em}
+.brand-wordmark span{color:var(--leaf)}
+.site-header{border-bottom:2px solid;border-image:linear-gradient(90deg,transparent,#d4af37,#2fd36b,#d4af37,transparent) 1}
+.pill-line{border-color:var(--leaf);color:var(--leaf)}
+.program-card{border-color:rgba(212,175,55,.45)}
+.program-card:hover{border-color:var(--leaf)}
+.course-fee{color:var(--leaf)}
+.course-modal{border-color:#d4af37}
+.course-modal-label,.course-modal strong{color:var(--leaf)}
+.course-modal summary::marker{color:var(--leaf)}
+.banner-dots button[aria-current]{background:var(--leaf)}
+.site-header .menu-toggle{margin-left:0}
+.program-card .course-fee{color:var(--leaf)}
+@media(max-width:1100px){.site-header .header-actions .nav-cta{display:inline-flex;padding:9px 14px;font-size:13px}}
+@media(max-width:600px){
+  .site-header .brand-wordmark{display:none}
+  .site-header .header-actions .nav-cta{padding:7px 9px;font-size:12px;gap:4px;white-space:nowrap}
+}
+@media(max-width:380px){.header-actions #theme-toggle{display:none}}
+@media(max-width:340px){.header-actions #academy-search{display:none}}
+
+/* Calibri: normal text, bold headings. Calibri runs small, so level its x-height up a little. */
+:root{font-size-adjust:.5}
+*,*::before,*::after{font-style:normal!important}
+body{font-weight:400}
+h1,h2,h3,.brand-wordmark strong,.metrics-inner strong{font-weight:700!important;letter-spacing:0!important}
+.button,.pill,.main-nav a,summary,.text-button{font-weight:700!important}
+
+/* plain log in link at the side */
+.login-button,.login-button:hover{border:0;background:transparent;color:var(--leaf);padding:8px 6px;font-size:14px}
+.login-button:hover{text-decoration:underline}
+
+button.pill{font:inherit;cursor:pointer}
+.course-modal-back{border:0;background:none;color:var(--leaf);padding:0;margin-bottom:12px;cursor:pointer;font:inherit}
+.course-list{display:grid;gap:10px}
+.course-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:14px 16px;border:1px solid #d4af3755;border-radius:12px;background:#ffffff08;color:#f6f6f6;font:inherit;cursor:pointer}
+.course-list button:hover{border-color:var(--leaf)}
+.course-list small{display:block;color:#a9a59c;font-size:13px}
+.course-list em{color:var(--leaf);white-space:nowrap}

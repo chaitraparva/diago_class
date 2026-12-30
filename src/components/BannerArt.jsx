@@ -27,8 +27,8 @@ function Path() {
   return <>
     {[['Foundations', 60, 320, 110], ['Specialist', 230, 250, 180], ['Advanced', 400, 170, 260]].map(([label, x, y, h], i) => <g key={label}>
       <rect x={x} y={y} width="150" height={h} rx="14" fill="#141414" stroke="#d4af37" strokeWidth="2" />
-      <text x={x + 75} y={y + 46} textAnchor="middle" fill="#f0d78c" fontSize="30" fontFamily="Fraunces, serif" fontWeight="700">0{i + 1}</text>
-      <text x={x + 75} y={y + 76} textAnchor="middle" fill="#f6f6f6" fontSize="17" fontFamily="Poppins, sans-serif">{label}</text>
+      <text x={x + 75} y={y + 46} textAnchor="middle" fill="#f0d78c" fontSize="30" fontFamily="Calibri, Carlito, sans-serif" fontWeight="700">0{i + 1}</text>
+      <text x={x + 75} y={y + 76} textAnchor="middle" fill="#f6f6f6" fontSize="17" fontFamily="Calibri, Carlito, sans-serif">{label}</text>
     </g>)}
     <path d="M40 280C180 250 290 190 530 70" fill="none" stroke="#f0d78c" strokeWidth="9" strokeLinecap="round" />
     <path d="M490 56l66-6-28 60Z" fill="#f0d78c" />

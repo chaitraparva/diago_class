@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import CourseModal from '../components/CourseModal.jsx'
 import site from '../data/site.json'
 import services from '../data/services.json'
 import { allCourses, freeCourses } from '../services/courses.js'
@@ -12,6 +14,7 @@ import { FeatureGrid } from '../components/ui.jsx'
 const topics = [[0, 4], [1, 4], [3, 2], [4, 0]].map(([c, t]) => ({ course: allCourses[c], title: allCourses[c].syllabus[t].title }))
 
 export default function Home() {
+  const [topic, setTopic] = useState(null)
   const metrics = [
     [allCourses.length, 'Learning programs'],
     [freeCourses.length, 'Free courses'],
@@ -32,8 +35,9 @@ export default function Home() {
       </section>
       <section id="learning-topics" className="section shell topic-section">
         <div className="section-heading"><div><div className="kicker">LEARNING LIBRARY</div><h2>Explore learning topics</h2></div><p>Open a topic to see the study points covered in its course.</p></div>
-        <div className="topic-grid">{topics.map(t => <article key={t.title} className="topic-card"><span className="topic-category">{t.course.title}</span><h3>{t.title}</h3><p>{t.course.level} · Study topic</p><Link className="text-button" to={`/courses/${t.course.slug}`}>View topic →</Link></article>)}</div>
+        <div className="topic-grid">{topics.map(t => <article key={t.title} className="topic-card"><span className="topic-category">{t.course.title}</span><h3>{t.title}</h3><p>{t.course.level} · Study topic</p><button type="button" className="text-button" onClick={() => setTopic(t)}>View topic →</button></article>)}</div>
       </section>
+      {topic && <CourseModal course={topic.course} openTopic={topic.title} onClose={() => setTopic(null)} />}
       <section id="services" className="section service-section">
         <div className="shell">
           <div className="kicker">OUR SERVICES</div><h2>Support beyond the classroom</h2>

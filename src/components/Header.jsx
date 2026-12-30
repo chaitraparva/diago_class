@@ -43,33 +43,8 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <div className="utility-bar">
-        <div className="utility-inner shell">
-          <span className="utility-identity"><span className="utility-dot" /> Parva Academy <span className="utility-tag"><span className="utility-divider">|</span> Trading education</span></span>
-          <div className="utility-links">
-            <Link className="utility-optional" to="/courses?type=free">Free courses</Link>
-            <Link className="utility-optional" to="/contact">Contact academy</Link>
-            {user ? (
-              <>
-                <Link to="/dashboard">My courses</Link>
-                <button type="button" className="account-button" onClick={async () => { await logOut(); navigate('/') }}>Log out</button>
-              </>
-            ) : (
-              <>
-                <Link className="account-button" to="/login">Log in</Link>
-                <Link className="account-button solid" to="/signup">Sign up</Link>
-              </>
-            )}
-            <button type="button" id="academy-search" aria-label="Search academy" onClick={() => setSearching(true)}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
-            </button>
-            <button type="button" id="theme-toggle" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? '☼' : '☾'}</button>
-          </div>
-        </div>
-      </div>
       <div className="nav-wrap shell">
         <Brand />
-        <button type="button" className="menu-toggle" aria-label="Open navigation" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
         <nav className={'main-nav' + (open ? ' open' : '')} aria-label="Main navigation">
           {menu.map(item => item.links ? (
             <div key={item.label} className={'nav-group' + (expanded === item.label ? ' expanded' : '')}>
@@ -90,7 +65,17 @@ export default function Header() {
             </div>
           ) : <NavLink key={item.label} to={item.to} end>{item.label}</NavLink>)}
         </nav>
-        <Link className="button nav-cta" to={user ? '/dashboard' : '/signup'}>{user ? 'My learning' : 'Start learning'} <span aria-hidden="true">↗</span></Link>
+        <div className="header-actions">
+          <button type="button" id="academy-search" className="icon-button" aria-label="Search academy" onClick={() => setSearching(true)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+          </button>
+          <button type="button" id="theme-toggle" className="icon-button" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{theme === 'dark' ? '☼' : '☾'}</button>
+          {user
+            ? <button type="button" className="login-button" onClick={async () => { await logOut(); navigate('/') }}>Log out</button>
+            : <Link className="login-button" to="/login">Log in</Link>}
+          <Link className="button nav-cta" to={user ? '/dashboard' : '/signup'}>{user ? 'My learning' : 'Start learning'} <span aria-hidden="true">↗</span></Link>
+        </div>
+        <button type="button" className="menu-toggle" aria-label="Open navigation" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
       </div>
       {searching && <SearchDialog onClose={() => setSearching(false)} />}
     </header>
