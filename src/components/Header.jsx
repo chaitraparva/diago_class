@@ -13,9 +13,9 @@ const menu = [
   { label: 'Courses', to: '/courses', links: allCourses.map(c => [`${c.title} · ${isFree(c) ? 'Free' : 'Paid'}`, `/courses/${c.slug}`, c.syllabus.map((t, i) => [t.title, `/courses/${c.slug}#topic-${i + 1}`])]) },
   { label: 'Services', to: '/services', links: services.map(s => [s.title, `/services#${s.slug}`, s.includes.map((t, i) => [t.title, `/services#${s.slug}-${i + 1}`])]) },
   { label: 'Markets', to: '/markets', links: [['Market overview', '/markets'], ['Market conditions', '/markets#conditions'], ['Market insights', '/markets#insights']] },
-  { label: 'Resources', to: '/resources', links: [...resources.items.map(r => [r.title, `/resources/${r.slug}`]), ['Forex glossary', '/resources#glossary']] },
+  { label: 'Resources', to: '/resources', links: [...resources.items.map(r => [r.title, `/resources/${r.slug}`]), ['Market glossary', '/resources#glossary']] },
   { label: 'More', to: '/pricing', links: [['Pricing', '/pricing'], ['Student dashboard', '/dashboard'], ['Student voices', '/student-voices'], ['FAQs', '/faq']] },
-  { label: 'Contact', to: '/contact', links: [['Contact details', '/contact'], ['Course enquiries', '/contact?interest=Forex Fundamentals'], ['Book a consultation', '/contact?interest=Consultation']] }
+  { label: 'Contact', to: '/contact', links: [['Contact details', '/contact'], ['Course enquiries', '/contact?interest=Market Fundamentals'], ['Book a consultation', '/contact?interest=Consultation']] }
 ]
 
 export default function Header() {
@@ -77,7 +77,7 @@ export default function Header() {
               <button type="button" className="nav-expand" aria-label={`Show ${item.label} menu`} aria-expanded={expanded === item.label} onClick={() => setExpanded(expanded === item.label ? '' : item.label)}><span aria-hidden="true">⌄</span></button>
               <div className="nav-panel" aria-label={`${item.label} links`}>
                 <div className="nav-panel-heading">{item.label}</div>
-                {item.links.map(([title, to, topics]) => topics ? (
+                {item.links.map(([title, to, topics]) => topics && item.label !== 'Courses' ? (
                   <details key={title} className="nav-subgroup">
                     <summary>{title}</summary>
                     <div className="nav-subtopics">

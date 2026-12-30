@@ -1,7 +1,7 @@
 [
   {
-    "slug": "forex-fundamentals",
-    "title": "Forex Fundamentals",
+    "slug": "market-fundamentals",
+    "title": "Market Fundamentals",
     "level": "Beginner",
     "duration": "4 weeks",
     "icon": "layers",
@@ -21,7 +21,7 @@
       },
       {
         "title": "Market sessions",
-        "text": "Forex activity is often grouped into Asian, European and North American sessions. Participation changes throughout the day and around holidays. Session hours can shift with daylight saving time.",
+        "text": "Market activity is often grouped into Asian, European and North American sessions. Participation changes throughout the day and around holidays. Session hours can shift with daylight saving time.",
         "video": "https://www.youtube.com/watch?v=rVcFljogZVk"
       },
       {
@@ -32,9 +32,9 @@
     ],
     "syllabus": [
       {
-        "title": "Introduction to forex",
+        "title": "Introduction to the market",
         "points": [
-          "What forex means",
+          "What the market means",
           "Why currencies exchange",
           "Common market participants"
         ]
@@ -119,7 +119,7 @@
     "level": "Intermediate",
     "duration": "6 weeks",
     "icon": "chart",
-    "price": 49,
+    "price": 99,
     "description": "Read price charts and evaluate patterns using a consistent analysis process.",
     "outcome": "Create a chart review that identifies trends, key levels and uncertainty.",
     "lessons": [
@@ -233,7 +233,7 @@
     "level": "Intermediate",
     "duration": "5 weeks",
     "icon": "layers",
-    "price": 39,
+    "price": 99,
     "description": "Explore how economic conditions and central bank decisions relate to currencies.",
     "outcome": "Read an economic release and summarize the factors that may influence market expectations.",
     "lessons": [
@@ -575,7 +575,7 @@
     "level": "Advanced",
     "duration": "8 weeks",
     "icon": "target",
-    "price": 79,
+    "price": 149,
     "description": "Practice multi-timeframe analysis, scenario planning and performance review.",
     "outcome": "Produce a structured market study with alternative scenarios and a review plan.",
     "lessons": [
@@ -689,7 +689,7 @@
     "level": "Beginner",
     "duration": "4 weeks",
     "icon": "chart",
-    "price": 29,
+    "price": 149,
     "description": "Learn the language of equities, exchanges and company analysis.",
     "outcome": "Describe how shares trade and identify basic company information.",
     "lessons": [
@@ -803,7 +803,7 @@
     "level": "Advanced",
     "duration": "8 weeks",
     "icon": "target",
-    "price": 89,
+    "price": 199,
     "description": "Learn how to document, test and review a market hypothesis.",
     "outcome": "Write a testable study plan and explain the limitations of its results.",
     "lessons": [

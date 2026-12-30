@@ -1,8 +1,8 @@
 {
   "items": [
     {
-      "slug": "forex-glossary",
-      "title": "Forex glossary",
+      "slug": "market-glossary",
+      "title": "Market glossary",
       "type": "Glossary",
       "summary": "Understand the terms used throughout the academy.",
       "sections": [
@@ -161,10 +161,10 @@
   ],
   "guides": [
     {
-      "title": "Beginner’s forex guide",
+      "title": "Beginner’s market guide",
       "topics": [
         {
-          "title": "What forex is",
+          "title": "What the market is",
           "points": [
             "Currency exchange",
             "Decentralized market"
@@ -308,7 +308,7 @@
     "Questions for review"
   ],
   "videoTopics": [
-    "Forex introduction",
+    "Market introduction",
     "Currency pairs explained",
     "Candlestick basics",
     "Technical analysis introduction",

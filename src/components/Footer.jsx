@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import site from '../data/site.json'
 import policies from '../data/policies.json'
-import Brand from './Brand.jsx'
 
 export default function Footer() {
   return (
@@ -17,9 +16,9 @@ export default function Footer() {
       </section>
       <footer className="shell footer">
         <div>
-          <Brand className="footer-brand" />
+          <Link to="/" aria-label="Parva Academy home"><img className="footer-logo" src="/logo-full.png" alt="Parva Academy: learn, practice, trade, grow" width="230" /></Link>
           <span>© {new Date().getFullYear()} Parva Academy</span>
-          <p>Educational content only. Forex trading involves risk.</p>
+          <p>Educational content only. Market trading involves risk.</p>
         </div>
         <div className="footer-links">
           {[['Home', '/'], ['Courses', '/courses'], ['Services', '/services'], ['Markets', '/markets'], ['Resources', '/resources'], ['Pricing', '/pricing'], ['Student area', '/dashboard'], ['About', '/about'], ['Student voices', '/student-voices'], ['FAQ', '/faq'], ['Contact', '/contact']].map(([label, to]) => <Link key={to} to={to}>{label}</Link>)}

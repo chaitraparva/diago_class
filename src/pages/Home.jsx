@@ -26,8 +26,8 @@ export default function Home() {
       </section>
       <Banner className="announcement-banner" label="Academy updates" messages={site.banners.announcements} to="/courses" linkText="View courses" />
       <section className="section shell">
-        <div className="section-heading"><div><div className="kicker">LEARNING PATHS</div><h2>Popular courses</h2></div><p>Start free, then move to specialist study when you are ready.</p></div>
-        <div className="program-grid">{[...freeCourses, ...allCourses.filter(c => c.price).slice(0, 3)].map(c => <CourseCard key={c.slug} course={c} />)}</div>
+        <div className="section-heading"><div><div className="kicker">LEARNING PATHS</div><h2>All courses</h2></div><p>Start free, then move to specialist study when you are ready.</p></div>
+        <div className="program-grid">{allCourses.map(c => <CourseCard key={c.slug} course={c} />)}</div>
         <p><Link className="text-button" to="/courses">See all courses →</Link></p>
       </section>
       <section id="learning-topics" className="section shell topic-section">

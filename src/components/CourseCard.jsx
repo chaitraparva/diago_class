@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import CourseModal from './CourseModal.jsx'
 import { fee, isFree } from '../services/courses.js'
 
 const icons = {
@@ -8,17 +10,19 @@ const icons = {
 }
 
 export default function CourseCard({ course }) {
+  const [open, setOpen] = useState(false)
   return (
     <article className="program-card">
       <div className="card-top">
         <span className="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[course.icon]}</svg></span>
         <span className="level">{course.level}</span>
       </div>
-      <h3>{course.title}</h3>
+      <h3><Link to={`/courses/${course.slug}`}>{course.title}</Link></h3>
       <p>{course.description}</p>
       <div className={'course-fee ' + (isFree(course) ? 'free-fee' : 'paid-fee')}>{isFree(course) ? 'Free course' : `Paid · ${fee(course)}`}</div>
       <div className="card-meta">{course.duration} · Self-paced learning</div>
-      <Link className="text-button" to={`/courses/${course.slug}`}>View program →</Link>
+      <button type="button" className="text-button" onClick={() => setOpen(true)}>View program →</button>
+      {open && <CourseModal course={course} onClose={() => setOpen(false)} />}
     </article>
   )
 }
