@@ -1,37 +1,32 @@
 // Original banner artwork, drawn in SVG so it stays sharp on every screen.
-const candles = (n, x0, y0, step, rise, w) => Array.from({ length: n }, (_, i) => {
-  const up = i % 4 !== 2
-  const h = 22 + (i * 37) % 34
-  const y = y0 - i * rise - Math.sin(i * 1.3) * 16 - h / 2
-  const color = up ? '#2fbf71' : '#e5484d'
-  return <g key={i} stroke={color} fill={color}>
-    <line x1={x0 + i * step + w / 2} y1={y - 14} x2={x0 + i * step + w / 2} y2={y + h + 14} strokeWidth="2" />
-    <rect x={x0 + i * step} y={y} width={w} height={h} rx="2" />
-  </g>
-})
+const gold = <linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#b8891a" /><stop offset=".5" stopColor="#fff1b0" /><stop offset="1" stopColor="#d4af37" /></linearGradient>
+const heights = [58, 72, 64, 88, 80, 104, 96, 122, 112, 140, 132, 164, 186]
 
 function Desk() {
+  const line = heights.map((h, i) => `${i ? 'L' : 'M'}${40 + i * 36.6} ${312 - h}`).join(' ')
   return <>
-    <rect x="70" y="70" width="440" height="280" rx="16" fill="#0d0d0d" stroke="#d4af37" strokeWidth="3" />
-    {[130, 190, 250].map(y => <line key={y} x1="90" y1={y} x2="490" y2={y} stroke="#262626" />)}
-    {candles(17, 100, 290, 23, 9, 12)}
-    <path d="M30 352h520l-24 24H54Z" fill="#d4af37" />
-    <rect x="440" y="180" width="130" height="240" rx="22" fill="#111" stroke="#f0d78c" strokeWidth="3" />
-    <rect x="485" y="192" width="40" height="7" rx="3.5" fill="#333" />
-    {candles(6, 454, 330, 18, 11, 9)}
-    <rect x="456" y="370" width="45" height="24" rx="12" fill="#2fbf71" /><rect x="509" y="370" width="45" height="24" rx="12" fill="#e5484d" />
+    <rect x="8" y="30" width="504" height="340" rx="26" fill="#101010" stroke="url(#g)" strokeWidth="2" />
+    <text x="40" y="76" fill="#f4f1e6" fontSize="22" fontWeight="700">Chart study</text>
+    <text x="40" y="100" fill="#a7a49b" fontSize="14">Illustrative example</text>
+    <rect x="404" y="58" width="76" height="30" rx="15" fill="#2fd36b22" />
+    <text x="442" y="78" textAnchor="middle" fill="#2fd36b" fontSize="14" fontWeight="700">Practice</text>
+    {[150, 200, 250, 300].map(y => <line key={y} x1="40" y1={y} x2="480" y2={y} stroke="#ffffff14" />)}
+    <path d={`${line} L479 320 L40 320 Z`} fill="url(#area)" />
+    <path d={line} fill="none" stroke="url(#g)" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+    {heights.map((h, i) => <rect key={i} x={34 + i * 36.6} y={348 - h / 6} width="12" height={h / 6} rx="3" fill={i % 4 === 2 ? '#ff6b6f' : '#2fd36b'} />)}
+    <circle cx="479" cy="126" r="8" fill="#fff1b0" stroke="#d4af37" strokeWidth="4" />
   </>
 }
 
 function Path() {
   return <>
-    {[['Foundations', 60, 320, 110], ['Specialist', 230, 250, 180], ['Advanced', 400, 170, 260]].map(([label, x, y, h], i) => <g key={label}>
-      <rect x={x} y={y} width="150" height={h} rx="14" fill="#141414" stroke="#d4af37" strokeWidth="2" />
-      <text x={x + 75} y={y + 46} textAnchor="middle" fill="#f0d78c" fontSize="30" fontFamily="Calibri, Carlito, sans-serif" fontWeight="700">0{i + 1}</text>
-      <text x={x + 75} y={y + 76} textAnchor="middle" fill="#f6f6f6" fontSize="17" fontFamily="Calibri, Carlito, sans-serif">{label}</text>
+    {[['01', 'Foundations', 'Start free', 30, 40], ['02', 'Specialist', 'Technical and fundamental', 70, 160], ['03', 'Advanced', 'Scenario planning', 110, 280]].map(([n, title, sub, x, y]) => <g key={n}>
+      <rect x={x} y={y} width="380" height="96" rx="22" fill="#101010" stroke="#d4af3766" />
+      <circle cx={x + 52} cy={y + 48} r="28" fill="url(#g)" />
+      <text x={x + 52} y={y + 55} textAnchor="middle" fill="#1a1400" fontSize="19" fontWeight="700">{n}</text>
+      <text x={x + 100} y={y + 43} fill="#f4f1e6" fontSize="24" fontWeight="700">{title}</text>
+      <text x={x + 100} y={y + 70} fill="#a7a49b" fontSize="16">{sub}</text>
     </g>)}
-    <path d="M40 280C180 250 290 190 530 70" fill="none" stroke="#f0d78c" strokeWidth="9" strokeLinecap="round" />
-    <path d="M490 56l66-6-28 60Z" fill="#f0d78c" />
   </>
 }
 
@@ -40,7 +35,10 @@ export default function BannerArt({ type }) {
     <div className="banner-art" aria-hidden="true">
       {type === 'mentor'
         ? <img src="/logo-mark.png" alt="" />
-        : <svg viewBox="0 0 600 440">{type === 'desk' ? <Desk /> : <Path />}</svg>}
+        : <svg viewBox="0 0 520 400" fontFamily="Calibri, Carlito, sans-serif">
+            <defs>{gold}<linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#d4af37" stopOpacity=".35" /><stop offset="1" stopColor="#d4af37" stopOpacity="0" /></linearGradient></defs>
+            {type === 'desk' ? <Desk /> : <Path />}
+          </svg>}
     </div>
   )
 }

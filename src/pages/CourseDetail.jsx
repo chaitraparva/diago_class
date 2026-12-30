@@ -9,7 +9,7 @@ export default function CourseDetail() {
   const free = isFree(course)
   return (
     <Page kicker={`${course.level.toUpperCase()} PROGRAM`} title={course.title} intro={course.description}>
-      <p><strong>Proposed duration</strong> · {course.duration}</p>
+      <p><strong>Duration</strong> · {course.duration}</p>
       <p className="course-fee">{fee(course)}{free ? ' · Free course' : ' · Course fee'}</p>
       <Link className="button primary" to={free ? `/learn/${course.slug}/1` : `/contact?interest=${encodeURIComponent(course.title)}`}>{free ? 'Start free course →' : 'Enquire about enrollment →'}</Link>
       <h3 className="subheading">Learning outcome</h3><p>{course.outcome}</p>

@@ -23,13 +23,13 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [expanded, setExpanded] = useState('')
   const [searching, setSearching] = useState(false)
-  const [theme, setTheme] = useState(() => { try { return localStorage.getItem('parva-theme') || 'dark' } catch { return 'dark' } })
+  const [theme, setTheme] = useState(() => { try { return localStorage.getItem('parva-theme-v3') || 'dark' } catch { return 'dark' } })
   const location = useLocation()
   const navigate = useNavigate()
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    try { localStorage.setItem('parva-theme', theme) } catch { /* storage blocked */ }
+    try { localStorage.setItem('parva-theme-v3', theme) } catch { /* storage blocked */ }
   }, [theme])
 
   useEffect(() => { setOpen(false); setExpanded(''); setSearching(false) }, [location.key])
